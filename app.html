@@ -23835,7 +23835,12 @@ const HoldOnAiCoach = {
         HoldOnVoiceEngine.speak(agentResult.reply);
         logCoachReply(agentResult.reply, agentResult.agent || agentRoleLabel);
       } else {
-        const hasLocalMatch = (routing.route === 'NUTRITION_AGENT' || routing.intent === 'SKIP_OR_REST' || routing.intent === 'GENERAL_CHAT')
+        const allowGeneralRpe = routing.intent === 'GENERAL_CHAT'
+          && typeof HoldOnMcpTools !== 'undefined'
+          && HoldOnMcpTools.get_workout_state().inWorkout
+          && typeof STRENGTH_COACH_RAG !== 'undefined'
+          && STRENGTH_COACH_RAG.query(text)?.type === 'rpe_eval';
+        const hasLocalMatch = (routing.route === 'NUTRITION_AGENT' || routing.intent === 'SKIP_OR_REST' || (routing.intent === 'GENERAL_CHAT' && !allowGeneralRpe))
           ? false
           : this.runHeuristicCoach(text, true, routing, memCtx, traceIdx);
         if (!hasLocalMatch) {

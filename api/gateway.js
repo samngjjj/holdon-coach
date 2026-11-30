@@ -34,12 +34,12 @@ const VALID_ACTION_TYPES = new Set([
   'NONE',
 ]);
 
-function normalizeWorkoutAction(raw) {
+function normalizeWorkoutAction(raw, userMessage = '') {
   if (!raw || typeof raw !== 'object') {
     return { type: 'NONE' };
   }
   const rawType = String(raw.type || 'NONE').trim().toUpperCase();
-  const type = VALID_ACTION_TYPES.has(rawType) ? rawType : 'NONE';
+  let type = VALID_ACTION_TYPES.has(rawType) ? rawType : 'NONE';
   if (type === 'NONE') {
     return { type: 'NONE' };
   }
@@ -48,6 +48,15 @@ function normalizeWorkoutAction(raw) {
     const n = Number(v);
     return Number.isFinite(n) ? n : null;
   };
+  const hasExplicitCompletion = /(?:做完|搞掂|推完|蹲完|拉完|舉完|完成|done|finish|complete)/i.test(String(userMessage || ''));
+  if ((type === 'COMPLETE_SET' || type === 'COMPLETE_AND_ADJUST') && !hasExplicitCompletion) {
+    const hasLoad = toOptNum(raw.weightDelta) !== null || toOptNum(raw.targetWeight) !== null || toOptNum(raw.targetReps) !== null;
+    if (type === 'COMPLETE_AND_ADJUST' && hasLoad) {
+      type = 'ADJUST_WEIGHT';
+    } else {
+      return { type: 'NONE' };
+    }
+  }
   return {
     type,
     actualReps: toOptNum(raw.actualReps),
@@ -97,8 +106,9 @@ async function handleCoachRoute(req, res) {
       '- SKIP_OR_REST: explicitly refuse/skip training today or ask for a rest day.',
       '- GENERAL_CHAT: greetings, pure why/how questions ("為什麼/點解/可以嗎/好不好"), or general chat.',
       'workoutAction rules (when user gives a workout control/feedback statement, NOT a pure question):',
-      '- Reporting set finished ("我做完第一組了/做完呢組/推完了/finished set"): type="COMPLETE_SET" (fill actualReps/actualWeight only if stated).',
+      '- Reporting set finished ONLY when current message explicitly states finishing a set ("我做完第一組了/做完呢組/推完了/finished set"): type="COMPLETE_SET" (fill actualReps/actualWeight only if stated). NEVER use COMPLETE_SET or COMPLETE_AND_ADJUST for standalone effort replies like "還好吧", "剛剛好", "還行", "有點重" that do not explicitly state completing a set.',
       '- Finished set + subjective difficulty ("做完覺得太重/好重/吃力"): type="COMPLETE_AND_ADJUST", weightDelta=-2.5, applyAllRemaining=true. ("做完好輕鬆/太輕"): type="COMPLETE_AND_ADJUST", weightDelta=2.5, applyAllRemaining=true.',
+      '- Neutral post-set effort feedback ("還好吧/剛剛好/還行/唔錯/正常"): MUST use type="NONE" (do NOT complete another set or change weight).',
       '- Subjective/explicit load or rep change ("太重了幫我調輕一點/減5公斤/加2.5公斤/改成65公斤"): type="ADJUST_WEIGHT" (if no number given for too heavy/lighter -> weightDelta=-2.5, applyAllRemaining=true; too light/heavier -> weightDelta=2.5, applyAllRemaining=true; explicit delta/target -> fill weightDelta or targetWeight and applyAllRemaining=true unless single set specified).',
       '- "再加一組" -> type="ADD_SET"; "減一組/少一組" -> type="REMOVE_SET".',
       '- "換動作/換成..." -> type="SWAP_EXERCISE" (fill replacementQuery if named).',
@@ -126,7 +136,7 @@ async function handleCoachRoute(req, res) {
       t_jev_done: tJev,
       intent_latency_ms: Math.max(0, tJev - tIn),
       ...intentToAgentRouting(parsed),
-      workoutAction: normalizeWorkoutAction(parsed.workoutAction),
+      workoutAction: normalizeWorkoutAction(parsed.workoutAction, msg),
     });
   } catch {
     const tJev = Date.now();
