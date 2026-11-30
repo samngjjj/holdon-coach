@@ -393,12 +393,37 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 920px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 24px;
-      display: flex;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
+      gap: 28px;
+    }
+
+    .hero-callouts-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-callouts-col.left {
+      align-items: flex-end;
+    }
+
+    .hero-callouts-col.right {
+      align-items: flex-start;
+    }
+
+    .hero-callouts-col.left .hero-callout:nth-child(2) {
+      margin-right: 24px;
+    }
+
+    .hero-callouts-col.right .hero-callout:nth-child(2) {
+      margin-left: 24px;
     }
 
     .device-ambient-glow {
@@ -734,45 +759,42 @@
       box-shadow: 0 4px 14px rgba(59, 130, 246, 0.5);
     }
 
-    /* Floating glass callouts flanking Hero iPhone (desktop) */
+    /* Floating glass callouts flanking Hero iPhone */
     .hero-callout {
-      position: absolute;
+      position: relative;
       z-index: 3;
-      padding: 14px 18px;
-      border-radius: 18px;
-      background: rgba(16, 21, 32, 0.84);
+      padding: 15px 18px;
+      border-radius: 20px;
+      background: rgba(16, 21, 32, 0.86);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-      max-width: 240px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+      width: 100%;
+      max-width: 268px;
+      transition: border-color 0.25s ease, background 0.25s ease;
     }
 
-    .hero-callout-left {
-      left: 0;
-      top: 10%;
-    }
-
-    .hero-callout-right {
-      right: 0;
-      top: 24%;
+    .hero-callout:hover {
+      border-color: rgba(41, 151, 255, 0.35);
+      background: rgba(20, 27, 42, 0.92);
     }
 
     .callout-label {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--accent-blue);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
     .callout-text {
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 700;
       color: var(--text-primary);
-      line-height: 1.4;
+      line-height: 1.42;
     }
 
     .callout-sub {
@@ -781,7 +803,7 @@
       margin-top: 4px;
     }
 
-    /* ==================== ACT 2: PAIN-TO-RELIEF MANIFESTO ==================== */
+    /* ==================== ACT 2: APPLE VISUAL MOMENTS ==================== */
     .manifesto-section {
       position: relative;
       padding: 132px 0 120px;
@@ -796,16 +818,16 @@
     }
 
     .manifesto-head {
-      margin-bottom: 56px;
+      margin-bottom: 52px;
       max-width: 780px;
     }
 
     .manifesto-statement {
-      font-size: clamp(2.1rem, 4.6vw, 3.65rem);
+      font-size: clamp(2.15rem, 4.7vw, 3.7rem);
       font-weight: 800;
-      line-height: 1.16;
+      line-height: 1.15;
       letter-spacing: -0.035em;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       text-wrap: balance;
     }
 
@@ -821,151 +843,139 @@
 
     .manifesto-lead {
       font-size: clamp(1rem, 1.5vw, 1.18rem);
-      line-height: 1.6;
+      line-height: 1.58;
       color: var(--text-secondary);
-      max-width: 660px;
+      max-width: 640px;
       font-weight: 500;
     }
 
-    .pain-list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .pain-row {
-      display: grid;
-      grid-template-columns: 1fr 44px 1fr;
-      align-items: stretch;
-      gap: 16px;
-    }
-
-    .pain-card {
-      border-radius: 24px;
-      padding: 28px 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      transition: border-color 0.3s var(--ease-apple), transform 0.3s var(--ease-apple);
-    }
-
-    .pain-card.is-pain {
-      background: #0c0e14;
-      border: 1px solid rgba(255, 107, 53, 0.18);
-    }
-
-    .pain-card.is-relief {
-      background: linear-gradient(180deg, rgba(22, 30, 46, 0.92) 0%, #101520 100%);
-      border: 1px solid rgba(41, 151, 255, 0.28);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(41, 151, 255, 0.08) inset;
-    }
-
-    .pain-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .pain-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      width: fit-content;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .pain-badge.pain {
-      background: rgba(255, 107, 53, 0.12);
-      border: 1px solid rgba(255, 107, 53, 0.26);
-      color: #ff9a76;
-    }
-
-    .pain-badge.relief {
-      background: rgba(41, 151, 255, 0.14);
-      border: 1px solid rgba(41, 151, 255, 0.3);
-      color: #60a5fa;
-    }
-
-    .pain-quote {
-      font-size: clamp(1.06rem, 1.5vw, 1.24rem);
-      font-weight: 700;
-      line-height: 1.5;
-      color: #f5f5f7;
-      letter-spacing: -0.015em;
-    }
-
-    .pain-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pain-tag {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .relief-title {
-      font-size: clamp(1.12rem, 1.6vw, 1.32rem);
-      font-weight: 800;
-      line-height: 1.35;
-      color: #ffffff;
-      letter-spacing: -0.02em;
-    }
-
-    .relief-desc {
-      font-size: 0.92rem;
-      line-height: 1.58;
-      color: var(--text-secondary);
-      margin-top: 8px;
-    }
-
-    .relief-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      width: fit-content;
-      max-width: 100%;
-      padding: 8px 14px;
-      border-radius: 12px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      color: #6ee7b7;
-      font-size: 0.78rem;
-      font-weight: 700;
-      line-height: 1.45;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pain-arrow {
-      align-self: center;
-      justify-self: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(41, 151, 255, 0.12);
-      border: 1px solid rgba(41, 151, 255, 0.3);
-      color: var(--accent-blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .pain-proof-strip {
+    .moment-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
-      margin-top: 36px;
-      padding-top: 28px;
+    }
+
+    .moment-card {
+      border-radius: 28px;
+      background: #0d111a;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.3s var(--ease-apple), transform 0.35s var(--ease-apple);
+    }
+
+    .moment-card:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .moment-card:hover .moment-photo {
+      transform: scale(1.04);
+    }
+
+    .moment-media {
+      position: relative;
+      height: 300px;
+      overflow: hidden;
+      background: #070a10;
+    }
+
+    .moment-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-apple);
+    }
+
+    .moment-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 10, 16, 0.08) 0%, rgba(13, 17, 26, 0.55) 58%, #0d111a 100%);
+      pointer-events: none;
+    }
+
+    .moment-hud {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 2;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(16, 21, 32, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .moment-hud-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 5px;
+    }
+
+    .moment-hud-main {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .moment-hud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #6ee7b7;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .moment-hud-chip.blue {
+      background: rgba(41, 151, 255, 0.14);
+      border-color: rgba(41, 151, 255, 0.34);
+      color: #93c5fd;
+    }
+
+    .moment-body {
+      padding: 22px 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .moment-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .moment-desc {
+      font-size: 0.92rem;
+      line-height: 1.58;
+      color: var(--text-secondary);
+    }
+
+    .moment-proof-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 32px;
+      padding-top: 26px;
       border-top: 1px solid var(--border-hairline);
     }
 
@@ -2083,8 +2093,37 @@
 
     /* ==================== RESPONSIVE ==================== */
     @media (max-width: 1024px) {
+      .hero-device-stage {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 20px;
+      }
+      #hero-iphone {
+        order: -1;
+      }
+      .hero-callouts-col {
+        width: 100%;
+        max-width: 680px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        align-items: stretch !important;
+      }
+      .hero-callouts-col.left .hero-callout:nth-child(2),
+      .hero-callouts-col.right .hero-callout:nth-child(2) {
+        margin-left: 0;
+        margin-right: 0;
+      }
       .hero-callout {
-        display: none;
+        max-width: none;
+      }
+      .moment-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+      }
+      .moment-proof-strip {
+        grid-template-columns: 1fr;
+        gap: 14px;
       }
       .story-pin-wrapper {
         grid-template-columns: 1fr;
@@ -2106,28 +2145,16 @@
       }
     }
 
-    @media (max-width: 900px) {
-      .pain-row {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-      .pain-arrow {
-        width: 34px;
-        height: 34px;
-        transform: rotate(90deg);
-      }
-      .pain-proof-strip {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-    }
-
     @media (max-width: 768px) {
       .nav-links {
         display: none;
       }
       .hero-section {
         padding-top: calc(var(--nav-height) + 36px);
+      }
+      .hero-callouts-col {
+        grid-template-columns: 1fr;
+        max-width: 380px;
       }
       .iphone-frame,
       .story-phone {
@@ -2139,8 +2166,11 @@
       .manifesto-head {
         margin-bottom: 36px;
       }
-      .pain-card {
-        padding: 22px 20px;
+      .moment-media {
+        height: 260px;
+      }
+      .moment-body {
+        padding: 20px 22px 24px;
       }
       .bento-section,
       .pricing-section,
@@ -2222,15 +2252,35 @@
       <div class="hero-device-stage">
         <div class="device-ambient-glow" aria-hidden="true"></div>
 
-        <!-- Desktop Left Floating Callout -->
-        <aside class="hero-callout hero-callout-left hero-anim" aria-label="語音指令範例">
-          <div class="callout-label">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
-            <span>免動手語音微調</span>
-          </div>
-          <div class="callout-text">「下一組幫我加 2.5 公斤，計時 90 秒。」</div>
-          <div class="callout-sub">支援廣東話 · 國語 · 英文即時指令</div>
-        </aside>
+        <!-- Left Floating Glass HUD Cards (3) -->
+        <div class="hero-callouts-col left">
+          <aside class="hero-callout hero-anim" data-parallax="-26" aria-label="免動手語音微調">
+            <div class="callout-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+              <span>免動手語音微調</span>
+            </div>
+            <div class="callout-text">「下一組幫我加 2.5 公斤，計時 90 秒。」</div>
+            <div class="callout-sub">支援廣東話 · 國語 · 英文即時指令</div>
+          </aside>
+
+          <aside class="hero-callout hero-anim" data-parallax="-42" aria-label="熱身遞增感知">
+            <div class="callout-label" style="color:#fbbf24;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              <span>熱身遞增感知</span>
+            </div>
+            <div class="callout-text">熱身 35 kg ➔ 52.5 kg</div>
+            <div class="callout-sub">自動區分熱身與正式組遞增節奏</div>
+          </aside>
+
+          <aside class="hero-callout hero-anim" data-parallax="-18" aria-label="拍照算飲食">
+            <div class="callout-label" style="color:#34d399;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <span>拍照算飲食</span>
+            </div>
+            <div class="callout-text">酪梨鷹嘴豆碗 · 520 kcal</div>
+            <div class="callout-sub">蛋白質 38 g · 一拍即記</div>
+          </aside>
+        </div>
 
         <!-- Hero iPhone Hardware Mockup with real Hold On Coach UI -->
         <div class="iphone-frame" id="hero-iphone">
@@ -2329,114 +2379,107 @@
           </div>
         </div>
 
-        <!-- Desktop Right Floating Callout -->
-        <aside class="hero-callout hero-callout-right hero-anim" aria-label="體感配重回饋">
-          <div class="callout-label" style="color:#34d399;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-            <span>自動配重建議</span>
-          </div>
-          <div class="callout-text">體感 2 分（游刃有餘）<br>下一組 60 kg ➔ 62.5 kg</div>
-          <div class="callout-sub">直覺 1–5 分回報，告別猜重量</div>
-        </aside>
+        <!-- Right Floating Glass HUD Cards (3) -->
+        <div class="hero-callouts-col right">
+          <aside class="hero-callout hero-anim" data-parallax="-36" aria-label="自動配重建議">
+            <div class="callout-label" style="color:#34d399;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              <span>自動配重建議</span>
+            </div>
+            <div class="callout-text">體感 2 分（游刃有餘）<br>下一組 60 kg ➔ 62.5 kg</div>
+            <div class="callout-sub">直覺 1–5 分回報，告別猜重量</div>
+          </aside>
+
+          <aside class="hero-callout hero-anim" data-parallax="-22" aria-label="雙教練即時把關">
+            <div class="callout-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>雙教練即時把關</span>
+            </div>
+            <div class="callout-text">訓練 × 恢復同步協調</div>
+            <div class="callout-sub">睡眠不足自動建議安全減量</div>
+          </aside>
+
+          <aside class="hero-callout hero-anim" data-parallax="-46" aria-label="9:16 透明完訓貼紙">
+            <div class="callout-label" style="color:#ff8a5c;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 13 3 3 5-6"/></svg>
+              <span>9:16 透明完訓貼紙</span>
+            </div>
+            <div class="callout-text">80 kg × 6 · NEW PR</div>
+            <div class="callout-sub">直拍不擋身，一鍵匯出分享</div>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== ACT 2: PAIN-TO-RELIEF MANIFESTO ==================== -->
+    <!-- ==================== ACT 2: APPLE VISUAL MOMENTS ==================== -->
     <section class="manifesto-section" id="manifesto">
       <div class="manifesto-wrap">
         <div class="manifesto-head">
-          <div class="section-eyebrow">為什麼你需要 Hold On Coach</div>
+          <div class="section-eyebrow">為訓練現場而生</div>
           <h2 class="manifesto-statement" id="manifesto-text">
-            <span class="manifesto-phrase">獨自重訓最消耗人的，</span><br>
-            <span class="manifesto-phrase accent">從來不只是槓片重量。</span>
+            <span class="manifesto-phrase">雙手握著槓鈴時，</span><br>
+            <span class="manifesto-phrase accent">你的教練已經就位。</span>
           </h2>
-          <p class="manifesto-lead">組間手忙腳亂翻筆記、不知道該加重還降重、練完懶得一格一格查熱量——那些打斷專注的瑣事，不該再由你一個人扛。</p>
+          <p class="manifesto-lead">沒有多餘打斷，從熱身第一組到完訓補餐，一切順著你的節奏自然發生。</p>
         </div>
 
-        <div class="pain-list">
-          <!-- Pain 01 -->
-          <div class="pain-row">
-            <div class="pain-card is-pain">
-              <div>
-                <div class="pain-badge pain">痛點 01 · 組間斷節奏</div>
-                <p class="pain-quote" style="margin-top:14px;">「推完力竭組滿手是汗，還要解鎖手機改重量、按計時器，按完手感都冷了。」</p>
-              </div>
-              <div class="pain-tags">
-                <span class="pain-tag">滿手汗難打字</span>
-                <span class="pain-tag">休息節奏被打斷</span>
+        <div class="moment-grid">
+          <article class="moment-card">
+            <div class="moment-media">
+              <img src="./assets/onboarding/showcase-voice.jpg" alt="佩戴耳機專注訓練中的健身者" class="moment-photo">
+              <div class="moment-hud">
+                <div class="moment-hud-top">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                  <span>語音直控</span>
+                </div>
+                <div class="moment-hud-main">「做完第一組了，這組有點重」</div>
+                <div class="moment-hud-chip">✓ 第 1 組完成 · 60 ➔ 57.5 kg</div>
               </div>
             </div>
+            <div class="moment-body">
+              <h3 class="moment-title">開口，就好。</h3>
+              <p class="moment-desc">滿手是汗也不必解鎖打字，說一句就同步完組、調重並開始倒數。</p>
+            </div>
+          </article>
 
-            <div class="pain-arrow" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </div>
-
-            <div class="pain-card is-relief">
-              <div>
-                <div class="pain-badge relief">Hold On Coach 現場化解</div>
-                <h3 class="relief-title" style="margin-top:14px;">開口一句，完組、改重、倒數一次完成</h3>
-                <p class="relief-desc">免動手支援廣東話、國語與英文對講，直接說出體感或目標公斤數，背後課表與計時器即時同步更新。</p>
-              </div>
-              <div class="relief-pill">✓ 第 1 組完成 · 後續 60 kg ➔ 57.5 kg · 休息 02:00</div>
-            </div>
-          </div>
-
-          <!-- Pain 02 -->
-          <div class="pain-row">
-            <div class="pain-card is-pain">
-              <div>
-                <div class="pain-badge pain">痛點 02 · 重量盲猜與卡關</div>
-                <p class="pain-quote" style="margin-top:14px;">「昨晚沒睡好、今天推起來特別沉，該硬撐還是降重？器材被佔課表直接卡死。」</p>
-              </div>
-              <div class="pain-tags">
-                <span class="pain-tag">憑感覺盲猜重量</span>
-                <span class="pain-tag">器材被佔無從接續</span>
+          <article class="moment-card">
+            <div class="moment-media">
+              <img src="./assets/onboarding/goal-strength.jpg" alt="健身房槓鈴硬舉起槓準備" class="moment-photo">
+              <div class="moment-hud">
+                <div class="moment-hud-top" style="color:#fbbf24;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  <span>智能節奏</span>
+                </div>
+                <div class="moment-hud-main">熱身 35 kg ➔ 52.5 kg</div>
+                <div class="moment-hud-chip blue">狀態把關 · 器材被佔秒換動作</div>
               </div>
             </div>
-
-            <div class="pain-arrow" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <div class="moment-body">
+              <h3 class="moment-title">每一公斤，都有依據。</h3>
+              <p class="moment-desc">區分熱身遞增與正式組，結合睡眠準備度即時微調，不靠猜也不硬撐。</p>
             </div>
+          </article>
 
-            <div class="pain-card is-relief">
-              <div>
-                <div class="pain-badge relief">Hold On Coach 現場化解</div>
-                <h3 class="relief-title" style="margin-top:14px;">體感 × 熱身遞增 × 恢復雙把關</h3>
-                <p class="relief-desc">自動區分熱身遞增與正式組，結合睡眠準備度即時給出安全配重與同肌群替代動作，不硬撐也不白練。</p>
-              </div>
-              <div class="relief-pill">熱身遞增 35 kg ➔ 52.5 kg · 狀態把關 · 一鍵換安全動作</div>
-            </div>
-          </div>
-
-          <!-- Pain 03 -->
-          <div class="pain-row">
-            <div class="pain-card is-pain">
-              <div>
-                <div class="pain-badge pain">痛點 03 · 記餐繁瑣、數據分散</div>
-                <p class="pain-quote" style="margin-top:14px;">「吃個便當要手動查五樣菜熱量，三天就放棄；訓練、飲食、睡眠散在不同 App。」</p>
-              </div>
-              <div class="pain-tags">
-                <span class="pain-tag">查表算熱量太耗時</span>
-                <span class="pain-tag">練吃睡各自零散</span>
+          <article class="moment-card">
+            <div class="moment-media">
+              <img src="./assets/onboarding/goal-lean.jpg" alt="清晨戶外跑步與體能恢復" class="moment-photo">
+              <div class="moment-hud">
+                <div class="moment-hud-top" style="color:#34d399;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>訓練 × 飲食 × 睡眠</span>
+                </div>
+                <div class="moment-hud-main">520 kcal · 蛋白質 38 g</div>
+                <div class="moment-hud-chip">10 秒打卡 · 月曆自動同步</div>
               </div>
             </div>
-
-            <div class="pain-arrow" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <div class="moment-body">
+              <h3 class="moment-title">練、吃、睡，一氣呵成。</h3>
+              <p class="moment-desc">拍張照記完外食熱量，訓練量與睡眠恢復自動收斂在同一張日曆。</p>
             </div>
-
-            <div class="pain-card is-relief">
-              <div>
-                <div class="pain-badge relief">Hold On Coach 現場化解</div>
-                <h3 class="relief-title" style="margin-top:14px;">拍張照算完熱量，一張月曆全看懂</h3>
-                <p class="relief-desc">對準餐點拍照立即帶出熱量與蛋白質，搭配 10 秒睡眠打卡，完整收斂在同一張恢復日曆。</p>
-              </div>
-              <div class="relief-pill">拍照辨識 520 kcal · 蛋白質 38 g · 恢復日曆同步</div>
-            </div>
-          </div>
+          </article>
         </div>
 
-        <div class="pain-proof-strip">
+        <div class="moment-proof-strip">
           <div class="proof-item">
             <div class="proof-num"><span class="count-up" data-target="24">24</span><span>組</span></div>
             <div class="proof-label">依性別、目標與訓練經歷設計的科學課表，一鍵套用開練</div>
@@ -3237,7 +3280,23 @@
           }
         });
 
-        // 2. Apple Manifesto Phrase-by-Phrase Scrub Illumination + Pain-to-Relief Cards
+        mm.add('(min-width: 1025px)', () => {
+          document.querySelectorAll('.hero-callout[data-parallax]').forEach((card) => {
+            const dist = Number(card.dataset.parallax || -24);
+            gsap.to(card, {
+              y: dist,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#overview',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 0.9
+              }
+            });
+          });
+        });
+
+        // 2. Apple Manifesto Phrase-by-Phrase Scrub Illumination + Visual Moment Cards
         const phrases = gsap.utils.toArray('.manifesto-phrase');
         gsap.set(phrases, { opacity: 0.25 });
 
@@ -3254,26 +3313,37 @@
           manifestoTl.to(phrase, { opacity: 1, duration: 0.45, ease: 'none' }, i * 0.22);
         });
 
-        gsap.utils.toArray('.pain-row').forEach((row) => {
-          const painCard = row.querySelector('.is-pain');
-          const arrow = row.querySelector('.pain-arrow');
-          const reliefCard = row.querySelector('.is-relief');
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: row,
-              start: 'top 84%',
-              once: true
-            }
+        gsap.from('.moment-card', {
+          opacity: 0,
+          y: 28,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.moment-grid',
+            start: 'top 84%',
+            once: true
+          }
+        });
+
+        mm.add('(min-width: 1025px)', () => {
+          document.querySelectorAll('.moment-hud').forEach((hud) => {
+            gsap.fromTo(
+              hud,
+              { y: 10 },
+              {
+                y: -10,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: hud.closest('.moment-card'),
+                  start: 'top 88%',
+                  end: 'bottom 20%',
+                  scrub: 0.8
+                }
+              }
+            );
           });
-          if (painCard) {
-            tl.from(painCard, { opacity: 0, x: -18, duration: 0.55, ease: 'power3.out', clearProps: 'transform,opacity' }, 0);
-          }
-          if (arrow) {
-            tl.from(arrow, { opacity: 0, scale: 0.78, duration: 0.42, ease: 'power2.out', clearProps: 'transform,opacity' }, 0.12);
-          }
-          if (reliefCard) {
-            tl.from(reliefCard, { opacity: 0, x: 18, duration: 0.6, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.16);
-          }
         });
 
         // Proof Strip Count-up
@@ -3285,7 +3355,7 @@
             duration: 1.0,
             ease: 'power2.out',
             scrollTrigger: {
-              trigger: '.pain-proof-strip',
+              trigger: '.moment-proof-strip',
               start: 'top 88%',
               once: true
             },
