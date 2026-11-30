@@ -1,7 +1,7 @@
 {
-  "name": "Hold On Coach 健身教練",
-  "short_name": "Hold On Coach",
-  "description": "你的專屬極簡私人健身教練 (Hold On Coach)",
+  "name": "Reply — 免動手語音私人重訓教練",
+  "short_name": "Reply",
+  "description": "你的專屬免動手語音私人重訓教練 (Reply)",
   "start_url": "./app.html",
   "display": "standalone",
   "background_color": "#0a0c10",

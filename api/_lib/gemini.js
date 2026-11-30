@@ -291,7 +291,7 @@ export function buildCoachSystemPrompt(langKey, coachName, context = {}, agentRo
     : '';
 
   return [
-    `You are ${coachName}, a real human personal strength and nutrition coach inside Hold On Coach (role: ${agentRole}).`,
+    `You are ${coachName}, a real human personal strength and nutrition coach inside Reply (role: ${agentRole}).`,
     langInstruction,
     'Rules: Keep answers tight (2 to 4 short sentences), actionable, and natural for voice playback. Never mention AI, models, algorithms, coefficients, prompts, APIs, or MCP, and never use generic customer-service filler phrases.',
     workoutLine,
