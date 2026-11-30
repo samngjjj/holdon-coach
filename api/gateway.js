@@ -1,10 +1,11 @@
 import {
   buildCoachSystemPrompt,
   callGeminiGenerate,
+  discoverFlashModels,
   extractJsonObject,
   formatGeminiHistory,
+  getActiveModel,
   getGeminiKey,
-  getGeminiModel,
   intentToAgentRouting,
   normalizeLang,
   readJsonBody,
@@ -331,12 +332,18 @@ export default async function handler(req, res) {
   const pathname = getPathname(req);
 
   if (pathname === '/api/health') {
-    return res.status(200).json({
+    const apiKey = getGeminiKey();
+    const urlObj = new URL(req.url, 'http://localhost');
+    const payload = {
       ok: true,
       tts: 'edge-tts',
-      geminiConfigured: Boolean(getGeminiKey()),
-      model: getGeminiModel(),
-    });
+      geminiConfigured: Boolean(apiKey),
+      model: getActiveModel(),
+    };
+    if (urlObj.searchParams.get('models') === '1' && apiKey) {
+      payload.discoveredModels = await discoverFlashModels(apiKey);
+    }
+    return res.status(200).json(payload);
   }
 
   if (pathname === '/api/coach/route') {

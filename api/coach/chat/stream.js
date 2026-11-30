@@ -2,7 +2,7 @@ import {
   buildCoachSystemPrompt,
   formatGeminiHistory,
   getGeminiKey,
-  getGeminiModel,
+  openGeminiStream,
   readJsonBody,
   resolvePersona,
   setCors,
@@ -76,7 +76,6 @@ export default async function handler(req, res) {
   }
 
   try {
-    const model = getGeminiModel();
     const systemInstruction = buildCoachSystemPrompt(
       langKey,
       coachName,
@@ -89,22 +88,11 @@ export default async function handler(req, res) {
       { role: 'user', parts: [{ text: msg }] },
     ];
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
-    const upstream = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemInstruction }] },
-        contents,
-        generationConfig: { temperature: 0.45 },
-      }),
+    const { upstream, model } = await openGeminiStream({
+      systemInstruction,
+      contents,
+      temperature: 0.45,
     });
-
-    if (!upstream.ok || !upstream.body) {
-      const errText = await upstream.text().catch(() => '');
-      writeSse(res, 'error', { error: `Gemini stream HTTP ${upstream.status}: ${errText.slice(0, 160)}` });
-      return res.end();
-    }
 
     const reader = upstream.body.getReader();
     const decoder = new TextDecoder('utf-8');
@@ -147,6 +135,7 @@ export default async function handler(req, res) {
       traceId,
       coachName,
       lang: langKey,
+      model,
     });
     return res.end();
   } catch (err) {

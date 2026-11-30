@@ -27,12 +27,102 @@ export const VALID_SEMANTIC_INTENTS = new Set([
   'GENERAL_CHAT',
 ]);
 
+const STATIC_FALLBACK_MODELS = [
+  'gemini-2.5-flash-lite',
+  'gemini-flash-lite-latest',
+  'gemini-flash-latest',
+  'gemini-3.8-flash',
+  'gemini-2.0-flash',
+  'gemini-2.0-flash-lite',
+];
+
+const EXCLUDE_MODEL_TOKENS = [
+  'embedding',
+  'imagen',
+  'veo',
+  'aqa',
+  'tts',
+  'audio',
+  'image',
+  'robotics',
+  'computer-use',
+  'deep-research',
+  'learnlm',
+  'pro',
+];
+
+let _lastWorkingModel = '';
+let _discoveredModels = [];
+let _discoveredAt = 0;
+
 export function getGeminiKey() {
   return (process.env.GEMINI_API_KEY || '').trim();
 }
 
 export function getGeminiModel() {
   return (process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim();
+}
+
+export function getActiveModel() {
+  return _lastWorkingModel || getGeminiModel();
+}
+
+export async function discoverFlashModels(apiKey) {
+  if (!apiKey) return [];
+  if (_discoveredModels.length > 0 && Date.now() - _discoveredAt < 600000) {
+    return _discoveredModels;
+  }
+  const ctrl = new AbortController();
+  const tid = setTimeout(() => ctrl.abort(), 5000);
+  try {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}&pageSize=100`;
+    const resp = await fetch(url, { signal: ctrl.signal });
+    if (!resp.ok) return _discoveredModels;
+    const data = await resp.json().catch(() => ({}));
+    const rawList = Array.isArray(data?.models) ? data.models : [];
+
+    const filtered = rawList
+      .filter((m) => Array.isArray(m?.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+      .map((m) => String(m.name || '').replace(/^models\//, ''))
+      .filter((id) => id && !EXCLUDE_MODEL_TOKENS.some((tok) => id.toLowerCase().includes(tok)));
+
+    const scoreModel = (id) => {
+      const s = id.toLowerCase();
+      if (s.includes('flash-lite') && !s.includes('preview') && !s.includes('exp')) return 0;
+      if (s.includes('flash-lite')) return 1;
+      if (s === 'gemini-flash-latest' || s === 'gemini-flash-lite-latest') return 2;
+      if (s.includes('flash') && !s.includes('preview') && !s.includes('exp')) return 3;
+      if (s.includes('flash')) return 4;
+      return 5;
+    };
+
+    filtered.sort((a, b) => scoreModel(a) - scoreModel(b) || b.localeCompare(a));
+    _discoveredModels = filtered;
+    _discoveredAt = Date.now();
+    return filtered;
+  } catch {
+    return _discoveredModels;
+  } finally {
+    clearTimeout(tid);
+  }
+}
+
+async function getCandidateModels(apiKey) {
+  const discovered = await discoverFlashModels(apiKey);
+  const envExplicit = (process.env.GEMINI_MODEL || '').trim();
+  const ordered = [
+    _lastWorkingModel,
+    envExplicit,
+    ...discovered,
+    ...STATIC_FALLBACK_MODELS,
+  ].filter(Boolean);
+
+  const unique = [];
+  for (const m of ordered) {
+    if (!unique.includes(m)) unique.push(m);
+    if (unique.length >= 6) break;
+  }
+  return unique;
 }
 
 export function setCors(res) {
@@ -221,6 +311,10 @@ export function formatGeminiHistory(history) {
   }));
 }
 
+function isRetryableStatus(status) {
+  return status === 404 || status === 429 || status === 500 || status === 503;
+}
+
 export async function callGeminiGenerate({ contents, systemInstruction, temperature = 0.4, responseMimeType }) {
   const apiKey = getGeminiKey();
   if (!apiKey) {
@@ -228,10 +322,9 @@ export async function callGeminiGenerate({ contents, systemInstruction, temperat
     err.code = 'NO_KEY';
     throw err;
   }
-  const model = getGeminiModel();
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-  const payload = {
+  const candidates = await getCandidateModels(apiKey);
+  const basePayload = {
     contents,
     generationConfig: {
       temperature,
@@ -239,20 +332,74 @@ export async function callGeminiGenerate({ contents, systemInstruction, temperat
     },
   };
   if (systemInstruction) {
+    basePayload.systemInstruction = { parts: [{ text: systemInstruction }] };
+  }
+
+  let lastError = new Error('No Gemini model available');
+  for (const model of candidates) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(basePayload),
+    });
+
+    const data = await resp.json().catch(() => ({}));
+    if (resp.ok) {
+      _lastWorkingModel = model;
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      return parts.map((p) => p.text || '').join('').trim();
+    }
+
+    const msg = data?.error?.message || `Gemini HTTP ${resp.status}`;
+    lastError = new Error(`${model}: ${msg}`);
+    if (isRetryableStatus(resp.status)) {
+      if (_lastWorkingModel === model) _lastWorkingModel = '';
+      continue;
+    }
+    throw lastError;
+  }
+  throw lastError;
+}
+
+export async function openGeminiStream({ contents, systemInstruction, temperature = 0.45 }) {
+  const apiKey = getGeminiKey();
+  if (!apiKey) {
+    const err = new Error('GEMINI_API_KEY is not configured');
+    err.code = 'NO_KEY';
+    throw err;
+  }
+
+  const candidates = await getCandidateModels(apiKey);
+  const payload = {
+    contents,
+    generationConfig: { temperature },
+  };
+  if (systemInstruction) {
     payload.systemInstruction = { parts: [{ text: systemInstruction }] };
   }
 
-  const resp = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
+  let lastError = new Error('No Gemini stream model available');
+  for (const model of candidates) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
+    const upstream = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
 
-  const data = await resp.json().catch(() => ({}));
-  if (!resp.ok) {
-    const msg = data?.error?.message || `Gemini HTTP ${resp.status}`;
-    throw new Error(msg);
+    if (upstream.ok && upstream.body) {
+      _lastWorkingModel = model;
+      return { upstream, model };
+    }
+
+    const errText = await upstream.text().catch(() => '');
+    lastError = new Error(`Gemini stream HTTP ${upstream.status} (${model}): ${errText.slice(0, 180)}`);
+    if (isRetryableStatus(upstream.status)) {
+      if (_lastWorkingModel === model) _lastWorkingModel = '';
+      continue;
+    }
+    throw lastError;
   }
-  const parts = data?.candidates?.[0]?.content?.parts || [];
-  return parts.map((p) => p.text || '').join('').trim();
+  throw lastError;
 }
