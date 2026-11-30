@@ -12722,7 +12722,7 @@ function buildWarmupSetsForExercise(baseWeight, baseReps = 10, forSession = fals
     const w2 = Math.max(w1, Math.min(w, Math.round((w * 0.75) / 2.5) * 2.5));
     warmups = [
       { tag: 'W', weight: w1, reps: 10 },
-      ...(w2 < w ? [{ tag: 'W', weight: w2, reps: 6 }] : [])
+      ...(w2 > w1 && w2 < w ? [{ tag: 'W', weight: w2, reps: 6 }] : [])
     ];
   } else if (w > 0) {
     const w1 = Math.max(1, Math.round(w * 0.5));
@@ -23085,7 +23085,18 @@ const HoldOnAiCoach = {
     if (!this.autoAskEnabled) return;
     const ex = currentWorkout.exercises[exIndex];
     const set = ex.sets[setIndex];
-    const prompt = `第 ${setIndex + 1} 組 ${set.weight} 公斤漂亮！剛推完感覺怎麼樣——會太吃力還是算輕鬆？`;
+    const nextSet = ex.sets.slice(setIndex + 1).find(s => !s.completed) || null;
+    const workNum = ex.sets.slice(0, setIndex + 1).filter(s => s.tag !== 'W').length || (setIndex + 1);
+    let prompt;
+    if (set.tag === 'W' && nextSet && nextSet.tag === 'W') {
+      prompt = `熱身組 ${set.weight} 公斤活動開了！下一組熱身重量會升到 ${nextSet.weight} 公斤（${nextSet.reps} 下），這組關節跟手感還順嗎？`;
+    } else if (set.tag === 'W' && nextSet) {
+      prompt = `熱身組 ${set.weight} 公斤完成！下一組準備進正式組 ${nextSet.weight} 公斤（${nextSet.reps} 下），剛才熱身手感還順嗎？`;
+    } else if (nextSet && Number(nextSet.weight) > Number(set.weight)) {
+      prompt = `第 ${workNum} 組 ${set.weight} 公斤漂亮！下一組預計升到 ${nextSet.weight} 公斤（${nextSet.reps} 下），剛推完感覺怎麼樣——會太吃力還是算輕鬆？`;
+    } else {
+      prompt = `第 ${workNum} 組 ${set.weight} 公斤漂亮！剛推完感覺怎麼樣——會太吃力還是算輕鬆？`;
+    }
 
     this.updateBarSpeech(`「${prompt}」`);
     this.appendMessage('coach', prompt);
@@ -24106,19 +24117,33 @@ const HoldOnAiCoach = {
       coachReply = `以你現在 ${userProfile.weight} 公斤的體重來看，中階水準大約是臥推 ${b.targetKg} 公斤、深蹲 ${s.targetKg} 公斤、硬舉 ${d.targetKg} 公斤，照現在節奏穩穩往上加就行。`;
       ragCitationText = `NSCA / Rippetoe 體重力量比對標準 (BW Bench: ${b.ratio}x, Squat: ${s.ratio}x)`;
     }
-    // 10. RPE Auto-regulation
+    // 10. RPE Auto-regulation (Warm-up & ramp-up aware)
     else if (ragResult && ragResult.type === 'rpe_eval') {
       matchedSpecificIntent = true;
       const proto = ragResult.protocol;
+      const wStateRpe = (typeof HoldOnMcpTools !== 'undefined') ? HoldOnMcpTools.get_workout_state() : { inWorkout: false };
+      const lastDone = wStateRpe.inWorkout ? wStateRpe.lastCompletedSet : null;
+      const nextUp = wStateRpe.inWorkout ? wStateRpe.upcomingSet : null;
+      const isWarmupPhase = Boolean((lastDone && lastDone.tag === 'W') || (nextUp && nextUp.tag === 'W'));
+      const isRampingUp = Boolean(lastDone && nextUp && Number(nextUp.weight) > Number(lastDone.weight));
+
       if (proto.action.type === 'increase_weight') {
-        const res = HoldOnMcpTools.adjust_next_set({ weightDelta: 2.5, applyAllRemaining: true, reason: 'RPE<7 儲備充沛進階' });
-        if (res && res.success && res.updated) {
-          const scopeLbl = res.updatedCount > 1 ? `接下來 ${res.updatedCount} 組` : '下一組';
-          coachReply = `看來這組對你滿輕鬆的！${scopeLbl}幫你加到 ${res.updated.weight} 公斤，試試更有感的刺激。`;
-          mcpTitleText = 'RPE 自覺量表微調';
-          mcpActionText = `${scopeLbl}加重至 ${res.updated.weight}kg (+2.5kg) ✓`;
+        if (isWarmupPhase && nextUp) {
+          coachReply = nextUp.tag === 'W'
+            ? `熱身組推起來輕鬆很正常！下一組是進階熱身，重量已安排升到 ${nextUp.weight} 公斤 × ${nextUp.reps} 下，先把關節和神經喚醒，進正式組再看手感調整。`
+            : `熱身組推起來輕鬆代表今天狀態很棒！接下來直接照課表上正式組 ${nextUp.weight} 公斤 × ${nextUp.reps} 下，推完第一組正式組我們再看要不要加重。`;
+          mcpTitleText = '熱身遞增提示';
+          mcpActionText = `下一組依課表升至 ${nextUp.weight}kg × ${nextUp.reps}下 ✓`;
         } else {
-          coachReply = `這組對你還滿輕鬆的話，下一組可以加上 2.5 公斤維持 RPE 7–8。先從課表開始訓練，我就能直接幫你改重量！`;
+          const res = HoldOnMcpTools.adjust_next_set({ weightDelta: 2.5, applyAllRemaining: true, reason: 'RPE<7 儲備充沛進階' });
+          if (res && res.success && res.updated) {
+            const scopeLbl = res.updatedCount > 1 ? `接下來 ${res.updatedCount} 組` : '下一組';
+            coachReply = `看來這組對你滿輕鬆的！${scopeLbl}幫你加到 ${res.updated.weight} 公斤，試試更有感的刺激。`;
+            mcpTitleText = 'RPE 自覺量表微調';
+            mcpActionText = `${scopeLbl}加重至 ${res.updated.weight}kg (+2.5kg) ✓`;
+          } else {
+            coachReply = `這組對你還滿輕鬆的話，下一組可以加上 2.5 公斤維持 RPE 7–8。先從課表開始訓練，我就能直接幫你改重量！`;
+          }
         }
       } else if (proto.action.type === 'extend_rest_or_deload') {
         const res = HoldOnMcpTools.adjust_next_set({ weightDelta: -2.5, applyAllRemaining: true, reason: '高疲勞強度安全微調' });
@@ -24142,9 +24167,25 @@ const HoldOnAiCoach = {
           coachReply = `已經推到極限就別硬撐，下一組直接減 5 公斤做退階組，專注把離心控制穩穩做完。`;
         }
       } else {
-        coachReply = `這組強度抓得超漂亮！下一組重量不用變，照著剛剛的節奏穩穩推完就好。`;
+        if (nextUp && nextUp.tag === 'W' && isRampingUp) {
+          coachReply = `熱身手感不錯！下一組還是熱身遞增組，重量會從 ${lastDone.weight} 公斤升到 ${nextUp.weight} 公斤 × ${nextUp.reps} 下，把動作軌跡踩穩就好。`;
+          mcpTitleText = '熱身遞增進階';
+          mcpActionText = `下一組熱身遞增：${lastDone.weight}kg ➔ ${nextUp.weight}kg × ${nextUp.reps}下 ✓`;
+        } else if (lastDone && lastDone.tag === 'W' && nextUp && nextUp.tag !== 'W' && isRampingUp) {
+          coachReply = `熱身做得剛剛好！接下來正式組重量會從 ${lastDone.weight} 公斤升到 ${nextUp.weight} 公斤 × ${nextUp.reps} 下，深呼吸把核心收緊再開推。`;
+          mcpTitleText = '進入正式組';
+          mcpActionText = `熱身完成，正式組準備：${nextUp.weight}kg × ${nextUp.reps}下 ✓`;
+        } else if (isRampingUp) {
+          coachReply = `這組狀態抓得很穩！下一組照課表升到 ${nextUp.weight} 公斤 × ${nextUp.reps} 下，照剛剛的發力節奏穩穩推就行。`;
+          mcpTitleText = '依課表遞增重量';
+          mcpActionText = `下一組遞增：${lastDone.weight}kg ➔ ${nextUp.weight}kg × ${nextUp.reps}下 ✓`;
+        } else if (nextUp) {
+          coachReply = `這組強度抓得超漂亮！下一組維持 ${nextUp.weight} 公斤 × ${nextUp.reps} 下，照著剛剛的節奏穩穩推完就好。`;
+        } else {
+          coachReply = `這組強度抓得超漂亮！下一組重量不用變，照著剛剛的節奏穩穩推完就好。`;
+        }
       }
-      ragCitationText = proto.action.citation;
+      ragCitationText = isWarmupPhase ? '漸進熱身遞增原則' : proto.action.citation;
     }
 
     if (checkMatchOnly && !matchedSpecificIntent) {
@@ -24307,8 +24348,17 @@ const HoldOnAiCoach = {
 
       const repTag = actualReps !== null ? ` × ${res.reps} 下` : '';
       const setHead = res.tag === 'W' ? '熱身組' : `第 ${res.workingSetNumber || res.completedSetNumber} 組`;
+      let rampCue = '';
+      if (res.tag === 'W' && res.remainingSets > 0 && !extraReply) {
+        const nextUp = HoldOnMcpTools.get_workout_state().upcomingSet;
+        if (nextUp && nextUp.tag === 'W') {
+          rampCue = `，下一組熱身升到 ${nextUp.weight} 公斤 × ${nextUp.reps} 下`;
+        } else if (nextUp) {
+          rampCue = `，下一組準備上正式組 ${nextUp.weight} 公斤 × ${nextUp.reps} 下`;
+        }
+      }
       const nextMsg = res.remainingSets > 0
-        ? `${setHead}已記錄 ${res.weight} 公斤${repTag}完成${extraReply}，先休息一下！`
+        ? `${setHead}已記錄 ${res.weight} 公斤${repTag}完成${extraReply}${rampCue}，先休息一下！`
         : `【${res.exercise}】最後一組 ${res.weight} 公斤${repTag}漂亮收工${extraReply}，準備換下個動作！`;
       return {
         agent: 'TrainingAgent',
@@ -24561,8 +24611,17 @@ const HoldOnAiCoach = {
         }
       }
       const setHead = done.tag === 'W' ? '熱身組' : `第 ${done.workingSetNumber || done.completedSetNumber} 組`;
+      let rampCue = '';
+      if (done.tag === 'W' && done.remainingSets > 0 && !extraReply) {
+        const nextUp = HoldOnMcpTools.get_workout_state().upcomingSet;
+        if (nextUp && nextUp.tag === 'W') {
+          rampCue = `，下一組熱身升到 ${nextUp.weight} 公斤 × ${nextUp.reps} 下`;
+        } else if (nextUp) {
+          rampCue = `，下一組準備上正式組 ${nextUp.weight} 公斤 × ${nextUp.reps} 下`;
+        }
+      }
       const reply = done.remainingSets > 0
-        ? `${setHead}已記錄 ${done.weight} 公斤 × ${done.reps} 下完成${extraReply}，先休息一下！`
+        ? `${setHead}已記錄 ${done.weight} 公斤 × ${done.reps} 下完成${extraReply}${rampCue}，先休息一下！`
         : `【${done.exercise}】最後一組 ${done.weight} 公斤 × ${done.reps} 下完成${extraReply}，準備下一個動作！`;
       return wrap(reply, '免動手完組與課表調整', done.message + extraAction);
     }

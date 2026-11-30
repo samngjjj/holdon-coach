@@ -277,11 +277,13 @@ export function buildCoachSystemPrompt(langKey, coachName, context = {}, agentRo
   const workout = context?.workout && typeof context.workout === 'object' ? context.workout : null;
   let workoutLine = 'User is currently outside an active set or browsing.';
   if (workout?.inWorkout) {
+    const last = workout.lastCompletedSet && typeof workout.lastCompletedSet === 'object' ? workout.lastCompletedSet : null;
+    const lastTxt = last ? `, last set: ${last.tag === 'W' ? 'warm-up' : 'working'} ${last.weight ?? '?'} kg x ${last.reps ?? '?'}` : '';
     const up = workout.upcomingSet && typeof workout.upcomingSet === 'object' ? workout.upcomingSet : null;
-    const upTxt = up ? `, next set: ${up.weight ?? '?'} kg x ${up.reps ?? '?'}` : '';
+    const upTxt = up ? `, next set: ${up.tag === 'W' ? 'warm-up' : 'working'} ${up.weight ?? '?'} kg x ${up.reps ?? '?'}` : '';
     const remTxt = workout.remainingSets !== undefined ? `, remaining sets: ${workout.remainingSets}` : '';
     const restTxt = workout.exerciseRestSetting ? `, rest: ${workout.exerciseRestSetting}s` : '';
-    workoutLine = `Active workout: ${workout.exerciseName || 'strength session'} (sets done: ${workout.completedSets ?? 0}${upTxt}${remTxt}${restTxt}).`;
+    workoutLine = `Active workout: ${workout.exerciseName || 'strength session'} (sets done: ${workout.completedSets ?? 0}${lastTxt}${upTxt}${remTxt}${restTxt}).`;
   }
 
   const rxLine = mcpPrescription
