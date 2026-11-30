@@ -22,6 +22,45 @@ function getPathname(req) {
   }
 }
 
+const VALID_ACTION_TYPES = new Set([
+  'COMPLETE_SET',
+  'ADJUST_WEIGHT',
+  'COMPLETE_AND_ADJUST',
+  'ADD_SET',
+  'REMOVE_SET',
+  'SWAP_EXERCISE',
+  'SKIP_REST',
+  'SET_REST',
+  'NONE',
+]);
+
+function normalizeWorkoutAction(raw) {
+  if (!raw || typeof raw !== 'object') {
+    return { type: 'NONE' };
+  }
+  const rawType = String(raw.type || 'NONE').trim().toUpperCase();
+  const type = VALID_ACTION_TYPES.has(rawType) ? rawType : 'NONE';
+  if (type === 'NONE') {
+    return { type: 'NONE' };
+  }
+  const toOptNum = (v) => {
+    if (v === null || v === undefined || v === '') return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  };
+  return {
+    type,
+    actualReps: toOptNum(raw.actualReps),
+    actualWeight: toOptNum(raw.actualWeight),
+    weightDelta: toOptNum(raw.weightDelta),
+    targetWeight: toOptNum(raw.targetWeight),
+    targetReps: toOptNum(raw.targetReps),
+    restSeconds: toOptNum(raw.restSeconds),
+    applyAllRemaining: Boolean(raw.applyAllRemaining),
+    replacementQuery: raw.replacementQuery ? String(raw.replacementQuery).trim() : null,
+  };
+}
+
 async function handleCoachRoute(req, res) {
   const tIn = Date.now();
   const data = await readJsonBody(req);
@@ -40,21 +79,32 @@ async function handleCoachRoute(req, res) {
       t_jev_done: tJev,
       intent_latency_ms: Math.max(0, tJev - tIn),
       ...intentToAgentRouting({ intent: 'GENERAL_CHAT', confidence: 0.5 }),
+      workoutAction: { type: 'NONE' },
     });
   }
 
   try {
     const workout = data.context?.workout || {};
     const workoutStatus = workout.inWorkout ? 'ACTIVE' : 'NONE';
+    const exName = workout.exerciseName ? `, exercise=${workout.exerciseName}` : '';
     const sysPrompt = [
       'Classify the user fitness message (Mandarin/Cantonese/English/Code-switching) into ONE JSON object:',
-      '{"intent":"CREATE_WORKOUT|MODIFY_ACTIVE_WORKOUT|LOG_MEAL|SKIP_OR_REST|GENERAL_CHAT","confidence":0.9}',
-      '- CREATE_WORKOUT: plan/build/schedule a workout or ask for a routine.',
-      '- MODIFY_ACTIVE_WORKOUT: change sets/reps/weight, swap exercise, or report pain/fatigue during a workout.',
+      '{"intent":"CREATE_WORKOUT|MODIFY_ACTIVE_WORKOUT|LOG_MEAL|SKIP_OR_REST|GENERAL_CHAT","confidence":0.95,"workoutAction":{"type":"COMPLETE_SET|ADJUST_WEIGHT|COMPLETE_AND_ADJUST|ADD_SET|REMOVE_SET|SWAP_EXERCISE|SKIP_REST|SET_REST|NONE","actualReps":null,"actualWeight":null,"weightDelta":null,"targetWeight":null,"targetReps":null,"restSeconds":null,"applyAllRemaining":false,"replacementQuery":null}}',
+      'Intent rules:',
+      '- CREATE_WORKOUT: plan/build/schedule a new workout or ask for a routine.',
+      '- MODIFY_ACTIVE_WORKOUT: report finishing a set, change sets/reps/weight, subjective too-heavy/too-light feedback during workout, swap exercise, skip rest, or report pain/fatigue during workout.',
       '- LOG_MEAL: log food/protein shake or ask about calories/macros.',
-      '- SKIP_OR_REST: refuse or skip training today / ask for rest day.',
-      '- GENERAL_CHAT: greetings, general form tips, or anything else.',
-      `Current workout status: ${workoutStatus}`,
+      '- SKIP_OR_REST: explicitly refuse/skip training today or ask for a rest day.',
+      '- GENERAL_CHAT: greetings, pure why/how questions ("為什麼/點解/可以嗎/好不好"), or general chat.',
+      'workoutAction rules (when user gives a workout control/feedback statement, NOT a pure question):',
+      '- Reporting set finished ("我做完第一組了/做完呢組/推完了/finished set"): type="COMPLETE_SET" (fill actualReps/actualWeight only if stated).',
+      '- Finished set + subjective difficulty ("做完覺得太重/好重/吃力"): type="COMPLETE_AND_ADJUST", weightDelta=-2.5, applyAllRemaining=true. ("做完好輕鬆/太輕"): type="COMPLETE_AND_ADJUST", weightDelta=2.5, applyAllRemaining=true.',
+      '- Subjective/explicit load or rep change ("太重了幫我調輕一點/減5公斤/加2.5公斤/改成65公斤"): type="ADJUST_WEIGHT" (if no number given for too heavy/lighter -> weightDelta=-2.5, applyAllRemaining=true; too light/heavier -> weightDelta=2.5, applyAllRemaining=true; explicit delta/target -> fill weightDelta or targetWeight and applyAllRemaining=true unless single set specified).',
+      '- "再加一組" -> type="ADD_SET"; "減一組/少一組" -> type="REMOVE_SET".',
+      '- "換動作/換成..." -> type="SWAP_EXERCISE" (fill replacementQuery if named).',
+      '- "跳過休息" -> type="SKIP_REST"; "休息改90秒" -> type="SET_REST" (fill restSeconds).',
+      '- Pure questions ("為什麼/點解/可以嗎/好唔好/?") or unrelated chat -> type="NONE".',
+      `Current workout status: ${workoutStatus}${exName}`,
     ].join('\n');
 
     const raw = await callGeminiGenerate({
@@ -76,6 +126,7 @@ async function handleCoachRoute(req, res) {
       t_jev_done: tJev,
       intent_latency_ms: Math.max(0, tJev - tIn),
       ...intentToAgentRouting(parsed),
+      workoutAction: normalizeWorkoutAction(parsed.workoutAction),
     });
   } catch {
     const tJev = Date.now();
@@ -86,6 +137,7 @@ async function handleCoachRoute(req, res) {
       t_jev_done: tJev,
       intent_latency_ms: Math.max(0, tJev - tIn),
       ...intentToAgentRouting({ intent: 'GENERAL_CHAT', confidence: 0.5 }),
+      workoutAction: { type: 'NONE' },
     });
   }
 }

@@ -22476,7 +22476,8 @@ const JevIntentRouter = {
             requires_prescription: ['CREATE_WORKOUT', 'MODIFY_ACTIVE_WORKOUT'].includes(data.intent),
             route: data.route || 'SUPERVISOR_AGENT',
             involvedAgents: Array.isArray(data.involvedAgents) ? data.involvedAgents : ['recovery'],
-            flags: Array.isArray(data.flags) ? data.flags : []
+            flags: Array.isArray(data.flags) ? data.flags : [],
+            workoutAction: (data.workoutAction && typeof data.workoutAction === 'object') ? data.workoutAction : null
           };
         }
       }
@@ -23803,6 +23804,10 @@ const HoldOnAiCoach = {
         }
       }
 
+      if (!agentResult && routing && routing.workoutAction && routing.workoutAction.type && routing.workoutAction.type !== 'NONE' && typeof this.executeSemanticWorkoutAction === 'function') {
+        agentResult = this.executeSemanticWorkoutAction(routing.workoutAction, text);
+      }
+
       if (!agentResult && routing.intent !== 'LOG_MEAL' && !/(?:不去|不練|唔去|唔練|休息一天|休一天|先休)/.test(text) && (HoldOnMultiAgentSystem.SupervisorAgent.checkDiagnosticAmbiguity(text, routing) || HoldOnMultiAgentSystem.SupervisorAgent.hasClearJointPainSignal(text))) {
         agentResult = HoldOnMultiAgentSystem.SupervisorAgent.execute(text, routing, memCtx);
       }
@@ -24244,9 +24249,14 @@ const HoldOnAiCoach = {
           weightDelta: nextNumeric.weightDelta !== null ? nextNumeric.weightDelta : undefined,
           targetWeight: nextNumeric.targetWeight !== null ? nextNumeric.targetWeight : undefined,
           targetReps: (nextClauseMatch && nextNumeric.targetReps !== null) ? nextNumeric.targetReps : undefined,
-          applyAllRemaining: nextNumeric.applyAllRemaining
+          applyAllRemaining: !/(?:只改這組|只調這組|僅下一組|只改下一組)/.test(t) || nextNumeric.applyAllRemaining
         });
-        if (adj.success) extraReply = `，下一組順手幫你改成 ${adj.updated.weight} 公斤`;
+        if (adj.success) {
+          const prevW = adj.previous ? adj.previous.weight : res.weight;
+          const scopeTxt = adj.updatedCount > 1 ? `後面 ${adj.updatedCount} 組` : '下一組';
+          extraReply = `，${scopeTxt}已由 ${prevW} 公斤調成 ${adj.updated.weight} 公斤`;
+          extraAction = ` | ${scopeTxt} ${prevW}kg ➔ ${adj.updated.weight}kg`;
+        }
       } else if (res.tag !== 'W' && res.remainingSets > 0 && actualReps !== null && res.plannedReps && actualReps < res.plannedReps) {
         if (actualReps < 8 && res.weight > 2.5) {
           const adj = HoldOnMcpTools.adjust_next_set({
@@ -24496,6 +24506,116 @@ const HoldOnAiCoach = {
     return null;
   },
 
+  executeSemanticWorkoutAction(action, userInput = '') {
+    if (!action || !action.type || action.type === 'NONE') return null;
+    if (typeof HoldOnMcpTools === 'undefined') return null;
+    const type = String(action.type).toUpperCase();
+    const state = HoldOnMcpTools.get_workout_state();
+    if (!state.inWorkout && ['COMPLETE_SET', 'ADJUST_WEIGHT', 'COMPLETE_AND_ADJUST', 'ADD_SET', 'REMOVE_SET', 'SWAP_EXERCISE', 'SKIP_REST', 'SET_REST'].includes(type)) {
+      return {
+        agent: 'TrainingAgent',
+        reply: '目前尚未開始即時訓練——請先點選一張課表開始訓練，我就能用語音直接幫你記組數和調整重量！',
+        mcpTitle: '組數狀態',
+        mcpAction: '目前沒有進行中的訓練',
+        thinkingSteps: [
+          { roleKey: 'router', agentLabel: '語意路由', text: `識別為即時課表動作 (${type})` },
+          { roleKey: 'training', agentLabel: '訓練顧問', text: '尚未進入進行中訓練，提示先開啟課表' }
+        ]
+      };
+    }
+
+    const wrap = (reply, mcpTitle, mcpAction) => ({
+      agent: 'TrainingAgent',
+      reply,
+      mcpTitle,
+      mcpAction,
+      thinkingSteps: [
+        { roleKey: 'router', agentLabel: '語意路由', text: `語意判讀動作：${type}` },
+        { roleKey: 'training', agentLabel: '訓練顧問', text: mcpAction }
+      ]
+    });
+
+    if (type === 'COMPLETE_SET' || type === 'COMPLETE_AND_ADJUST') {
+      const done = HoldOnMcpTools.complete_current_set({
+        actualReps: action.actualReps !== null && action.actualReps !== undefined ? Number(action.actualReps) : undefined,
+        actualWeight: action.actualWeight !== null && action.actualWeight !== undefined ? Number(action.actualWeight) : undefined
+      });
+      if (!done.success) return wrap(done.error, '組數狀態', done.error);
+
+      let extraReply = '';
+      let extraAction = '';
+      const hasAdj = action.weightDelta !== null || action.targetWeight !== null || action.targetReps !== null;
+      if (type === 'COMPLETE_AND_ADJUST' && hasAdj && done.remainingSets > 0) {
+        const adj = HoldOnMcpTools.adjust_next_set({
+          weightDelta: action.weightDelta !== null ? Number(action.weightDelta) : undefined,
+          targetWeight: action.targetWeight !== null ? Number(action.targetWeight) : undefined,
+          targetReps: action.targetReps !== null ? Number(action.targetReps) : undefined,
+          applyAllRemaining: action.applyAllRemaining !== undefined ? Boolean(action.applyAllRemaining) : true,
+          reason: '語意完組與體感配重同步調整'
+        });
+        if (adj.success) {
+          const prevW = adj.previous ? adj.previous.weight : done.weight;
+          const scopeTxt = adj.updatedCount > 1 ? `後面 ${adj.updatedCount} 組` : '下一組';
+          extraReply = `，${scopeTxt}已由 ${prevW} 公斤調成 ${adj.updated.weight} 公斤`;
+          extraAction = ` | ${scopeTxt} ${prevW}kg ➔ ${adj.updated.weight}kg`;
+        }
+      }
+      const setHead = done.tag === 'W' ? '熱身組' : `第 ${done.workingSetNumber || done.completedSetNumber} 組`;
+      const reply = done.remainingSets > 0
+        ? `${setHead}已記錄 ${done.weight} 公斤 × ${done.reps} 下完成${extraReply}，先休息一下！`
+        : `【${done.exercise}】最後一組 ${done.weight} 公斤 × ${done.reps} 下完成${extraReply}，準備下一個動作！`;
+      return wrap(reply, '免動手完組與課表調整', done.message + extraAction);
+    }
+
+    if (type === 'ADJUST_WEIGHT') {
+      const hasDelta = action.weightDelta !== null && action.weightDelta !== undefined;
+      const hasTarget = action.targetWeight !== null && action.targetWeight !== undefined;
+      const hasReps = action.targetReps !== null && action.targetReps !== undefined;
+      if (!hasDelta && !hasTarget && !hasReps) return null;
+      const adj = HoldOnMcpTools.adjust_next_set({
+        weightDelta: hasDelta ? Number(action.weightDelta) : undefined,
+        targetWeight: hasTarget ? Number(action.targetWeight) : undefined,
+        targetReps: hasReps ? Number(action.targetReps) : undefined,
+        applyAllRemaining: (hasDelta || hasTarget) ? (action.applyAllRemaining !== false) : Boolean(action.applyAllRemaining),
+        reason: '語意課表配重調整'
+      });
+      if (!adj.success) return null;
+      const prevW = adj.previous ? adj.previous.weight : adj.updated.weight;
+      const scopeTxt = adj.updatedCount > 1 ? `後面 ${adj.updatedCount} 組` : `第 ${adj.setIndex} 組`;
+      const reply = `收到，已幫你把【${adj.exercise}】${scopeTxt}從 ${prevW} 公斤調成 ${adj.updated.weight} 公斤 × ${adj.updated.reps} 下。`;
+      const act = `${adj.exercise} ${scopeTxt}：${prevW}kg ➔ ${adj.updated.weight}kg × ${adj.updated.reps}下 ✓`;
+      return wrap(reply, '免動手配重微調', act);
+    }
+
+    if (type === 'ADD_SET' || type === 'REMOVE_SET') {
+      const res = HoldOnMcpTools.modify_sets_count({ delta: type === 'ADD_SET' ? 1 : -1 });
+      if (!res.success) return wrap(res.error, '組數調整', res.error);
+      const reply = type === 'ADD_SET'
+        ? `好，幫你多加第 ${res.setsCount} 組【${res.exercise}】，照剛才手感穩穩做完！`
+        : `幫你把【${res.exercise}】減掉最後一組了，剩 ${res.setsCount} 組把品質顧好！`;
+      return wrap(reply, type === 'ADD_SET' ? '課表加組' : '課表減組', res.message);
+    }
+
+    if (type === 'SWAP_EXERCISE') {
+      const res = HoldOnMcpTools.swap_exercise({ replacementQuery: action.replacementQuery || '' });
+      if (!res.success) return null;
+      return wrap(`好，把「${res.previousExercise}」換成【${res.swappedExercise}】，軌跡對好就能繼續練！`, '免動手替換動作', res.message);
+    }
+
+    if (type === 'SKIP_REST') {
+      HoldOnMcpTools.adjust_rest_timer({ action: 'skip', reason: '語音跳過休息' });
+      return wrap('休息先切掉囉——吸氣準備好就能直接起槓！', '計時控制', '休息倒數已跳過 ✓');
+    }
+
+    if (type === 'SET_REST' && action.restSeconds) {
+      const sec = Math.max(15, Math.min(600, Math.round(Number(action.restSeconds))));
+      HoldOnMcpTools.adjust_rest_timer({ setSeconds: sec, reason: '語音調整休息時間' });
+      return wrap(`已將組間休息調整為 ${sec} 秒！`, '計時控制', `休息倒數調為 ${sec} 秒 ✓`);
+    }
+
+    return null;
+  },
+
   parseNumericAdjustIntent(text) {
     const pre = (typeof JevIntentRouter !== 'undefined' && typeof JevIntentRouter.zhNumToArabic === 'function')
       ? JevIntentRouter.zhNumToArabic(text)
@@ -24514,8 +24634,8 @@ const HoldOnAiCoach = {
     if (plusMatch && !/加1組|加一組/.test(t)) weightDelta = parseFloat(plusMatch[1]);
 
     if (weightDelta === null && targetWeight === null) {
-      if (/(?:整輕|輕啲|輕少少|減啲|減少少|重得滯|有啲重)/.test(t)) weightDelta = -2.5;
-      else if (/(?:加重啲|重啲|重少少|加少少|輕得滯|太輕啦?)/.test(t)) weightDelta = 2.5;
+      if (/(?:整輕|輕啲|輕少少|減啲|減少少|重得滯|有啲重|太重|有點重|好重|太吃力|調輕|輕一點|降一點|減一點|降重)/.test(t)) weightDelta = -2.5;
+      else if (/(?:加重啲|重啲|重少少|加少少|輕得滯|太輕啦?|很輕鬆|好輕鬆|太容易|調重|重一點|加一點|加重一點)/.test(t)) weightDelta = 2.5;
     }
 
     const targetMatch = t.match(/(?:改為|改成|調整為|設定為|調到|調成|轉做|轉成|加重到|減到|用|做到|換成|set\s*to)\s*([0-9]+(?:\.[0-9]+)?)\s*(?:kg|公斤|磅)/i);

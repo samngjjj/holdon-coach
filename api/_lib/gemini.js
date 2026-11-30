@@ -275,9 +275,14 @@ export function buildCoachSystemPrompt(langKey, coachName, context = {}, agentRo
       : '請以自然親切的台灣繁體中文口語回覆（絕不使用簡體字），語氣像身旁的真人私人健身教練一樣簡潔有力。';
 
   const workout = context?.workout && typeof context.workout === 'object' ? context.workout : null;
-  const workoutLine = workout?.inWorkout
-    ? `Active workout: ${workout.exerciseName || 'strength session'} (sets done: ${workout.completedSets ?? 0}).`
-    : 'User is currently outside an active set or browsing.';
+  let workoutLine = 'User is currently outside an active set or browsing.';
+  if (workout?.inWorkout) {
+    const up = workout.upcomingSet && typeof workout.upcomingSet === 'object' ? workout.upcomingSet : null;
+    const upTxt = up ? `, next set: ${up.weight ?? '?'} kg x ${up.reps ?? '?'}` : '';
+    const remTxt = workout.remainingSets !== undefined ? `, remaining sets: ${workout.remainingSets}` : '';
+    const restTxt = workout.exerciseRestSetting ? `, rest: ${workout.exerciseRestSetting}s` : '';
+    workoutLine = `Active workout: ${workout.exerciseName || 'strength session'} (sets done: ${workout.completedSets ?? 0}${upTxt}${remTxt}${restTxt}).`;
+  }
 
   const rxLine = mcpPrescription
     ? `Safety/prescription guidance to respect verbatim: ${JSON.stringify(mcpPrescription)}`
