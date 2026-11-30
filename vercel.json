@@ -2,6 +2,27 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "",
-  "outputDirectory": ".",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/api/stt", "destination": "/api/gateway" },
+    { "source": "/api/stt/(.*)", "destination": "/api/gateway" },
+    { "source": "/api/coach/route", "destination": "/api/gateway" },
+    { "source": "/api/coach/chat", "destination": "/api/gateway" },
+    { "source": "/api/vision/(.*)", "destination": "/api/gateway" },
+    { "source": "/api/nutrition/(.*)", "destination": "/api/gateway" },
+    { "source": "/api/health", "destination": "/api/gateway" },
+    { "source": "/api/user/(.*)", "destination": "/api/gateway" },
+    { "source": "/api/snapshot/(.*)", "destination": "/api/gateway" },
+    { "source": "/api/workouts/(.*)", "destination": "/api/gateway" },
+    { "source": "/api/meals/(.*)", "destination": "/api/gateway" },
+    { "source": "/api/recovery/(.*)", "destination": "/api/gateway" },
+    { "source": "/api/memory/(.*)", "destination": "/api/gateway" },
+    { "source": "/api/mcp/(.*)", "destination": "/api/gateway" },
+    { "source": "/api/telemetry/(.*)", "destination": "/api/gateway" }
+  ]
 }
