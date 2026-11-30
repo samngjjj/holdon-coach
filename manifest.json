@@ -1,0 +1,17 @@
+{
+  "name": "Hold On Coach 健身教練",
+  "short_name": "Hold On Coach",
+  "description": "你的專屬極簡私人健身教練 (Hold On Coach)",
+  "start_url": "./app.html",
+  "display": "standalone",
+  "background_color": "#0a0c10",
+  "theme_color": "#0a0c10",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

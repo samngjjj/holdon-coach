@@ -1,0 +1,3103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hold On Coach — 專注每一組，其餘交給教練</title>
+  <meta name="description" content="Hold On Coach 專為重訓者打造的極簡私人健身教練。免動手語音改重、自動配重建議、拍照算熱量與 9:16 透明完訓貼紙，把注意力完整還給訓練。">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-pure: #000000;
+      --bg-elevated: #0a0c10;
+      --bg-surface: #11151e;
+      --bg-surface-2: #161c28;
+      --bg-card: #101520;
+      --border-hairline: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --text-tertiary: #6e6e73;
+      --accent-blue: #2997ff;
+      --accent-blue-btn: #0071e3;
+      --accent-blue-btn-hover: #0077ed;
+      --accent-cobalt: #3b82f6;
+      --accent-green: #10b981;
+      --accent-orange: #ff6b35;
+      --accent-amber: #f59e0b;
+      --accent-purple: #8b5cf6;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Manrope", "Noto Sans TC", sans-serif;
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1120px;
+      --nav-height: 52px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg-pure);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      background: var(--bg-pure);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 3px;
+    }
+
+    /* Custom sleek dark scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #000; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.28); }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==================== STICKY APPLE LOCAL NAV ==================== */
+    .local-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .local-nav-inner {
+      max-width: var(--container-max);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .nav-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: rgba(245, 245, 247, 0.72);
+      transition: color 0.2s ease;
+      white-space: nowrap;
+      padding: 6px 0;
+      position: relative;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #ffffff;
+    }
+
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1.5px;
+      background: #fff;
+      border-radius: 2px;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      min-height: 30px;
+      border-radius: 980px;
+      background: var(--accent-blue-btn);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-blue-btn-hover);
+    }
+
+    .nav-cta:active {
+      transform: scale(0.97);
+    }
+
+    .scroll-progress-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 1.5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent-cobalt), var(--accent-blue));
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    /* ==================== SHARED BUTTONS & TYPOGRAPHY ==================== */
+    .btn-apple-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 28px;
+      border-radius: 980px;
+      background: var(--accent-blue-btn);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: background 0.22s var(--ease-apple), transform 0.18s var(--ease-apple), box-shadow 0.22s ease;
+    }
+
+    .btn-apple-primary:hover {
+      background: var(--accent-blue-btn-hover);
+      box-shadow: 0 10px 30px rgba(0, 113, 227, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-apple-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-apple-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: 980px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      font-weight: 500;
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
+    }
+
+    .btn-apple-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.34);
+      transform: translateY(-1px);
+    }
+
+    .section-eyebrow {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 14px;
+    }
+
+    .section-headline {
+      font-size: clamp(2.25rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .section-subcopy {
+      font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 640px;
+      font-weight: 500;
+    }
+
+    /* ==================== ACT 1: HERO ==================== */
+    .hero-section {
+      position: relative;
+      min-height: 100svh;
+      padding-top: calc(var(--nav-height) + 34px);
+      padding-bottom: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-backdrop img {
+      width: 100%;
+      height: 112%;
+      object-fit: cover;
+      object-position: center 22%;
+      opacity: 0.34;
+      filter: contrast(1.08) saturate(0.85);
+      transform-origin: center center;
+    }
+
+    .hero-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% 18%, rgba(41, 151, 255, 0.16), transparent 65%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.45) 38%, rgba(0, 0, 0, 0.94) 82%, #000000 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      box-shadow: 0 0 10px var(--accent-blue);
+    }
+
+    .hero-title {
+      font-size: clamp(2.85rem, 6.8vw, 5.4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 62%, #9ca3af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      text-wrap: balance;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.06rem, 1.8vw, 1.32rem);
+      line-height: 1.55;
+      color: rgba(245, 245, 247, 0.78);
+      max-width: 600px;
+      margin-bottom: 32px;
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    /* ==================== TITANIUM IPHONE HARDWARE STAGE ==================== */
+    .hero-device-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .device-ambient-glow {
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.24) 0%, rgba(16, 185, 129, 0.08) 45%, transparent 72%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .iphone-frame {
+      position: relative;
+      z-index: 2;
+      width: 328px;
+      border-radius: 48px;
+      padding: 11px;
+      background: linear-gradient(145deg, #3c4048 0%, #1c1f26 35%, #2b2f38 70%, #15181e 100%);
+      box-shadow:
+        0 40px 100px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.14) inset,
+        0 1px 0 rgba(255, 255, 255, 0.28) inset;
+      will-change: transform;
+    }
+
+    .iphone-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 19.2;
+      border-radius: 38px;
+      background: #05070b;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92px;
+      height: 24px;
+      border-radius: 99px;
+      background: #000000;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+    }
+
+    .dynamic-island-lens {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #1e3a5f, #06090f);
+    }
+
+    /* Authentic Hold On Coach App UI inside Hero iPhone */
+    .mock-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 22px 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .mock-app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mock-app-brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .mock-finish-pill {
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: #10b981;
+      color: #032219;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .mock-workout-body {
+      flex: 1;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .mock-workout-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: -0.02em;
+    }
+
+    .mock-workout-timer {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .mock-metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 14px;
+      background: #101520;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .mock-metric-lbl {
+      font-size: 0.56rem;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+
+    .mock-metric-val {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mock-metric-val.blue { color: #60a5fa; }
+
+    .mock-rest-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.34);
+    }
+
+    .mock-rest-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #dbeafe;
+    }
+
+    .mock-rest-time {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #60a5fa;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mock-ex-card {
+      border-radius: 16px;
+      background: #101520;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mock-ex-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mock-ex-name {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .mock-ex-tag {
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 107, 53, 0.18);
+      color: #ff8a5c;
+    }
+
+    .mock-set-cols {
+      display: grid;
+      grid-template-columns: 30px 1fr 56px 46px 30px;
+      gap: 6px;
+      font-size: 0.58rem;
+      color: #64748b;
+      text-align: center;
+      padding: 0 2px;
+    }
+
+    .mock-set-row {
+      display: grid;
+      grid-template-columns: 30px 1fr 56px 46px 30px;
+      gap: 6px;
+      align-items: center;
+      padding: 5px 4px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mock-set-row.done {
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .mock-set-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.64rem;
+      font-weight: 800;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+    }
+
+    .mock-set-badge.w { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .mock-set-badge.n { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+
+    .mock-input-box {
+      padding: 4px 0;
+      border-radius: 7px;
+      background: #131926;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+    }
+
+    .mock-check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.07);
+      color: #64748b;
+    }
+
+    .mock-check-box.checked {
+      background: #10b981;
+      color: #032219;
+    }
+
+    .mock-floating-orb {
+      position: absolute;
+      right: 14px;
+      bottom: 66px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #60a5fa, #2563eb 58%, #1d4ed8 100%);
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.65), 0 0 0 4px rgba(59, 130, 246, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 12;
+      animation: orbPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes orbPulse {
+      0%, 100% { box-shadow: 0 0 22px rgba(59, 130, 246, 0.6), 0 0 0 4px rgba(59, 130, 246, 0.16); transform: scale(1); }
+      50% { box-shadow: 0 0 32px rgba(96, 165, 250, 0.85), 0 0 0 9px rgba(59, 130, 246, 0.08); transform: scale(1.04); }
+    }
+
+    .mock-bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      padding: 8px 6px 14px;
+      background: rgba(10, 12, 16, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.56rem;
+      color: #64748b;
+      text-align: center;
+    }
+
+    .mock-nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .mock-nav-tab.active {
+      color: #60a5fa;
+      font-weight: 700;
+    }
+
+    .mock-nav-center-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -12px;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.5);
+    }
+
+    /* Floating glass callouts flanking Hero iPhone (desktop) */
+    .hero-callout {
+      position: absolute;
+      z-index: 3;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: rgba(16, 21, 32, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      max-width: 240px;
+    }
+
+    .hero-callout-left {
+      left: 0;
+      top: 10%;
+    }
+
+    .hero-callout-right {
+      right: 0;
+      top: 24%;
+    }
+
+    .callout-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .callout-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .callout-sub {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* ==================== ACT 2: MANIFESTO SCRUB REVEAL ==================== */
+    .manifesto-section {
+      position: relative;
+      padding: 140px 0 120px;
+      background: #000000;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .manifesto-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .manifesto-statement {
+      font-size: clamp(2rem, 4.8vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      margin-bottom: 72px;
+    }
+
+    .manifesto-phrase {
+      display: inline;
+      color: #f5f5f7;
+      transition: color 0.15s linear;
+    }
+
+    .manifesto-phrase.accent {
+      color: var(--accent-blue);
+    }
+
+    .manifesto-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stat-num {
+      font-size: clamp(2.6rem, 4.4vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .stat-num .stat-unit {
+      font-size: 0.42em;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .stat-desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      max-width: 260px;
+    }
+
+    /* ==================== ACT 3: PINNED SCROLL-STORYTELLING STAGE ==================== */
+    .story-section {
+      position: relative;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .story-header {
+      padding: 112px 0 48px;
+      text-align: center;
+    }
+
+    .story-header .section-subcopy {
+      margin: 18px auto 0;
+    }
+
+    .story-pin-wrapper {
+      position: relative;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 16px 24px 80px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .story-chapters {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .story-chapter {
+      position: relative;
+      padding: 18px 22px;
+      border-radius: 20px;
+      border: 1px solid transparent;
+      background: transparent;
+      text-align: left;
+      transition: background 0.3s var(--ease-apple), border-color 0.3s ease, opacity 0.3s ease;
+      opacity: 0.45;
+      width: 100%;
+    }
+
+    .story-chapter:hover {
+      opacity: 0.8;
+    }
+
+    .story-chapter.active {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(41, 151, 255, 0.38);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .story-chapter-idx {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .story-chapter-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .story-chapter-desc {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .story-stage-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .story-phone {
+      width: 308px;
+    }
+
+    .story-phone .iphone-screen {
+      aspect-ratio: 9 / 17.8;
+    }
+
+    .story-screen-layer {
+      position: absolute;
+      inset: 0;
+      padding: 44px 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.985);
+      transition: opacity 0.45s var(--ease-apple), transform 0.45s var(--ease-apple);
+    }
+
+    .story-screen-layer.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Screen 1: Voice Bottom Sheet (70% semi-transparent) */
+    .voice-bg-peek {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(16, 21, 32, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .voice-sheet {
+      background: rgba(16, 21, 32, 0.95);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 24px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .sheet-grabber {
+      width: 34px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.2);
+      margin: 0 auto 2px;
+    }
+
+    .voice-bubble-user {
+      align-self: flex-end;
+      padding: 10px 13px;
+      border-radius: 16px 16px 4px 16px;
+      background: var(--accent-blue-btn);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      max-width: 88%;
+      line-height: 1.45;
+    }
+
+    .voice-bubble-coach {
+      align-self: flex-start;
+      padding: 11px 13px;
+      border-radius: 16px 16px 16px 4px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      max-width: 92%;
+    }
+
+    .voice-action-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      color: #34d399;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .waveform-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 30px;
+      padding: 4px 0;
+    }
+
+    .waveform-bar-row span {
+      width: 3.5px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #60a5fa, #2563eb);
+      animation: waveBounce 1.15s ease-in-out infinite;
+    }
+
+    .waveform-bar-row span:nth-child(1) { height: 10px; animation-delay: 0.0s; }
+    .waveform-bar-row span:nth-child(2) { height: 22px; animation-delay: 0.12s; }
+    .waveform-bar-row span:nth-child(3) { height: 28px; animation-delay: 0.24s; }
+    .waveform-bar-row span:nth-child(4) { height: 16px; animation-delay: 0.36s; }
+    .waveform-bar-row span:nth-child(5) { height: 26px; animation-delay: 0.48s; }
+    .waveform-bar-row span:nth-child(6) { height: 18px; animation-delay: 0.60s; }
+    .waveform-bar-row span:nth-child(7) { height: 12px; animation-delay: 0.72s; }
+
+    @keyframes waveBounce {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
+      50% { transform: scaleY(1.1); opacity: 1; }
+    }
+
+    /* Screen 2: Before -> After Effort & Weight Adjustment */
+    .ba-card {
+      border-radius: 18px;
+      background: #101520;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .effort-scale-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .effort-pill {
+      padding: 8px 4px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    .effort-pill.selected {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: #3b82f6;
+      color: #fff;
+    }
+
+    .ba-compare {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .ba-side {
+      text-align: center;
+    }
+
+    .ba-tag {
+      font-size: 0.62rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .ba-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ba-val.after {
+      color: #34d399;
+    }
+
+    .ba-arrow {
+      color: var(--accent-blue);
+      font-weight: 800;
+    }
+
+    /* Screen 3: Dual Coach Sync */
+    .dual-orb-stage {
+      position: relative;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .dual-orb {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .dual-orb.train {
+      background: radial-gradient(circle at 30% 30%, #60a5fa, #2563eb);
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.55);
+    }
+
+    .dual-orb.recover {
+      background: radial-gradient(circle at 30% 30%, #34d399, #059669);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.5);
+    }
+
+    .dual-sync-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      align-self: center;
+    }
+
+    /* Screen 4: Coach Voice Picker (Interactive!) */
+    .coach-voice-card {
+      padding: 13px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .coach-voice-card.active {
+      background: rgba(41, 151, 255, 0.14);
+      border-color: var(--accent-blue);
+    }
+
+    .coach-avatar-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent-blue);
+    }
+
+    /* ==================== ACT 4: APPLE BENTO GRID ==================== */
+    .bento-section {
+      padding: 128px 0;
+      background: #000000;
+    }
+
+    .bento-header {
+      margin-bottom: 56px;
+      max-width: 720px;
+    }
+
+    .bento-header .section-subcopy {
+      margin-top: 16px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .bento-card {
+      position: relative;
+      border-radius: 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.3s ease, transform 0.35s var(--ease-apple);
+    }
+
+    .bento-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .bento-card:hover .bento-photo {
+      transform: scale(1.03);
+    }
+
+    .col-span-8 { grid-column: span 8; }
+    .col-span-7 { grid-column: span 7; }
+    .col-span-5 { grid-column: span 5; }
+    .col-span-4 { grid-column: span 4; }
+    .col-span-12 { grid-column: span 12; }
+
+    .bento-pad {
+      padding: 32px 32px 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .bento-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-blue);
+      margin-bottom: 10px;
+    }
+
+    .bento-title {
+      font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .bento-desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      max-width: 460px;
+    }
+
+    .bento-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-apple);
+    }
+
+    /* Card 1: Set Types Interactive Demo */
+    .set-demo-visual {
+      position: relative;
+      height: 260px;
+      margin: 0 24px 24px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .set-demo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 7, 11, 0.35) 0%, rgba(5, 7, 11, 0.92) 100%);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 14px;
+    }
+
+    .set-type-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .set-pill-btn {
+      padding: 7px 14px;
+      min-height: 36px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      transition: all 0.2s ease;
+    }
+
+    .set-pill-btn.active {
+      background: var(--accent-blue-btn);
+      border-color: var(--accent-blue);
+      color: #fff;
+    }
+
+    .set-live-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(16, 21, 32, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      flex-wrap: wrap;
+    }
+
+    /* Card 2: 24 Plans Interactive Goal Switcher */
+    .goal-card-media {
+      position: relative;
+      height: 230px;
+      margin: 0 20px 20px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .goal-card-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(5, 7, 11, 0.92) 100%);
+    }
+
+    .goal-card-caption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      z-index: 2;
+    }
+
+    .goal-pills {
+      display: flex;
+      gap: 6px;
+      padding: 0 24px 16px;
+      flex-wrap: wrap;
+    }
+
+    .goal-pill {
+      padding: 6px 12px;
+      min-height: 34px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .goal-pill.active {
+      background: #f5f5f7;
+      color: #000;
+      border-color: #f5f5f7;
+    }
+
+    /* Card 3: Nutrition Photo HUD */
+    .nutrition-stage {
+      position: relative;
+      height: 280px;
+      margin: 0 20px 20px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .nutrition-hud {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(10, 12, 16, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .macro-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Card 4: 9:16 Share Sticker Interactive Viewfinder */
+    .share-layout-bar {
+      display: flex;
+      gap: 8px;
+      padding: 0 32px 16px;
+    }
+
+    .share-stage {
+      position: relative;
+      height: 280px;
+      margin: 0 24px 24px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .share-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.68) 100%);
+      pointer-events: none;
+    }
+
+    .sticker-overlay {
+      position: absolute;
+      z-index: 3;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      transition: all 0.4s var(--ease-apple);
+    }
+
+    .sticker-overlay[data-pos="side"] {
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 196px;
+    }
+
+    .sticker-overlay[data-pos="corner"] {
+      right: 18px;
+      top: 18px;
+      width: 196px;
+    }
+
+    .sticker-overlay[data-pos="bottom"] {
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pr-tag {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--accent-orange);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Card 5: Recovery Calendar Split */
+    .recovery-split {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      padding: 36px;
+      align-items: center;
+    }
+
+    .calendar-mock {
+      border-radius: 22px;
+      background: #090c12;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 22px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .cal-weekday {
+      font-size: 0.68rem;
+      color: var(--text-tertiary);
+      text-align: center;
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .cal-day:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .cal-day.selected {
+      background: rgba(41, 151, 255, 0.16);
+      border-color: var(--accent-blue);
+      color: #fff;
+    }
+
+    .cal-dots {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      height: 7px;
+    }
+
+    .dot-workout {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3b82f6;
+    }
+
+    .dot-sleep-good {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #8b5cf6;
+    }
+
+    .dot-sleep-low {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1.5px solid #a78bfa;
+      background: transparent;
+    }
+
+    .cal-legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .cal-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cal-detail-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ==================== ACT 5: PRICING (DARK CARD CONSISTENCY) ==================== */
+    .pricing-section {
+      padding: 128px 0 112px;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .pricing-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .pricing-header .section-subcopy {
+      margin: 14px auto 0;
+    }
+
+    .billing-toggle-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+
+    .billing-segmented {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 4px;
+    }
+
+    .billing-btn {
+      padding: 9px 22px;
+      min-height: 40px;
+      border-radius: 980px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.25s var(--ease-apple);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .billing-btn.active {
+      background: #1c2434;
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .save-pill {
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(41, 151, 255, 0.2);
+      color: #60a5fa;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Strictly dark background for ALL cards; Pro uses crisp blue border & glow */
+    .plan-card {
+      position: relative;
+      border-radius: 26px;
+      padding: 32px 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s var(--ease-apple), border-color 0.3s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .plan-card.featured {
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent-blue);
+      box-shadow: 0 0 0 1px rgba(41, 151, 255, 0.22) inset, 0 24px 60px rgba(0, 113, 227, 0.18);
+    }
+
+    .plan-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      width: fit-content;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-secondary);
+    }
+
+    .plan-card.featured .plan-badge {
+      background: rgba(41, 151, 255, 0.18);
+      color: #60a5fa;
+    }
+
+    .plan-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .plan-tagline {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      min-height: 44px;
+      margin-bottom: 24px;
+    }
+
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .plan-currency {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .plan-price-num {
+      font-size: 2.65rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .plan-unit {
+      font-size: 0.82rem;
+      color: var(--text-tertiary);
+    }
+
+    .plan-perks {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 30px;
+      flex: 1;
+    }
+
+    .plan-perk {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    .plan-perk.muted {
+      color: var(--text-tertiary);
+    }
+
+    .perk-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--accent-blue);
+    }
+
+    .plan-perk.muted .perk-icon {
+      color: #475569;
+    }
+
+    .plan-cta {
+      width: 100%;
+    }
+
+    /* Comparison Accordion */
+    .compare-toggle-wrap {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .compare-table-wrap {
+      margin-top: 24px;
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      overflow-x: auto;
+      display: none;
+    }
+
+    .compare-table-wrap.open {
+      display: block;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 15px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.88rem;
+    }
+
+    .compare-table th {
+      color: var(--text-secondary);
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .compare-table td:first-child {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-highlight {
+      color: #60a5fa;
+      font-weight: 700;
+    }
+
+    /* ==================== FINAL CTA & FOOTER ==================== */
+    .closing-section {
+      position: relative;
+      padding: 136px 0;
+      background: #000000;
+      text-align: center;
+      overflow: hidden;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .closing-glow {
+      position: absolute;
+      width: 680px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(41, 151, 255, 0.2) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .closing-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .closing-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      background: #000000;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.78rem;
+      color: var(--text-tertiary);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1024px) {
+      .hero-callout {
+        display: none;
+      }
+      .story-pin-wrapper {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .story-stage-right {
+        order: -1;
+      }
+      .col-span-8, .col-span-7, .col-span-5, .col-span-4 {
+        grid-column: span 12;
+      }
+      .recovery-split {
+        grid-template-columns: 1fr;
+      }
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-section {
+        padding-top: calc(var(--nav-height) + 36px);
+      }
+      .iphone-frame,
+      .story-phone {
+        width: 296px;
+      }
+      .manifesto-section {
+        padding: 96px 0 84px;
+      }
+      .manifesto-stats {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .bento-section,
+      .pricing-section,
+      .closing-section {
+        padding: 84px 0;
+      }
+      .bento-pad {
+        padding: 24px 22px 18px;
+      }
+      .recovery-split {
+        padding: 24px 22px;
+      }
+      .share-layout-bar {
+        padding: 0 22px 14px;
+      }
+      .hero-actions .btn-apple-primary,
+      .hero-actions .btn-apple-ghost {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .mock-floating-orb,
+      .waveform-bar-row span {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY APPLE LOCAL NAV ==================== -->
+  <header class="local-nav" role="banner">
+    <div class="local-nav-inner">
+      <a href="#overview" class="nav-brand">
+        <img src="./icon.svg" alt="Hold On Coach 標誌">
+        <span>Hold On Coach</span>
+      </a>
+      <nav class="nav-links" aria-label="產品頁面導覽">
+        <a href="#overview" class="nav-link active">概覽</a>
+        <a href="#voice-coach" class="nav-link">語音私教</a>
+        <a href="#features" class="nav-link">核心體驗</a>
+        <a href="#recovery" class="nav-link">恢復與日曆</a>
+        <a href="#pricing" class="nav-link">方案價格</a>
+      </nav>
+      <a href="./app.html" class="nav-cta">立即開練</a>
+    </div>
+    <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- ==================== ACT 1: CINEMATIC HERO ==================== -->
+    <section class="hero-section" id="overview">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="./assets/onboarding/hero-lift.jpg" alt="" id="hero-bg-img">
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-kicker hero-anim">
+          <span class="hero-kicker-dot" aria-hidden="true"></span>
+          <span>Hold On Coach · 專屬極簡私人健身教練</span>
+        </div>
+        <h1 class="hero-title hero-anim">專注每一組。<br>其餘，交給教練。</h1>
+        <p class="hero-subtitle hero-anim">
+          免動手廣東話、國語與英文語音對講，組間自動配重建議與休息計時。把低頭滑手機的時間，完整還給下一次推舉。
+        </p>
+        <div class="hero-actions hero-anim">
+          <a href="./app.html" class="btn-apple-primary">
+            <span>立即免費體驗</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#voice-coach" class="btn-apple-ghost">
+            <span>探索語音私教</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-device-stage">
+        <div class="device-ambient-glow" aria-hidden="true"></div>
+
+        <!-- Desktop Left Floating Callout -->
+        <aside class="hero-callout hero-callout-left hero-anim" aria-label="語音指令範例">
+          <div class="callout-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            <span>免動手語音微調</span>
+          </div>
+          <div class="callout-text">「下一組幫我加 2.5 公斤，計時 90 秒。」</div>
+          <div class="callout-sub">支援廣東話 · 國語 · 英文即時指令</div>
+        </aside>
+
+        <!-- Hero iPhone Hardware Mockup with real Hold On Coach UI -->
+        <div class="iphone-frame" id="hero-iphone">
+          <div class="iphone-screen">
+            <div class="dynamic-island" aria-hidden="true"><div class="dynamic-island-lens"></div></div>
+            <div class="mock-status-bar">
+              <span>19:38</span>
+              <span>5G · 100%</span>
+            </div>
+            <div class="mock-app-header">
+              <div class="mock-app-brand">
+                <img src="./icon.svg" alt="" style="width:18px;height:18px;border-radius:4px;">
+                <span>Hold On Coach</span>
+              </div>
+              <span class="mock-finish-pill">完成訓練</span>
+            </div>
+
+            <div class="mock-workout-body">
+              <div>
+                <div class="mock-workout-title">胸肩推力強化日 · Push A</div>
+                <div class="mock-workout-timer">進行中 28:14 · 下次訓練 週三 Pull</div>
+              </div>
+
+              <div class="mock-metrics-strip">
+                <div>
+                  <div class="mock-metric-lbl">總容量</div>
+                  <div class="mock-metric-val">2,850 kg</div>
+                </div>
+                <div>
+                  <div class="mock-metric-lbl">已完成組</div>
+                  <div class="mock-metric-val">6 組</div>
+                </div>
+                <div>
+                  <div class="mock-metric-lbl">預估 1RM</div>
+                  <div class="mock-metric-val blue">79.2 kg</div>
+                </div>
+              </div>
+
+              <div class="mock-rest-banner">
+                <div class="mock-rest-left">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>組間休息倒數</span>
+                </div>
+                <div class="mock-rest-time">01:28</div>
+              </div>
+
+              <div class="mock-ex-card">
+                <div class="mock-ex-head">
+                  <div class="mock-ex-name">平躺槓鈴臥推</div>
+                  <span class="mock-ex-tag">胸部 · 槓鈴</span>
+                </div>
+                <div class="mock-set-cols">
+                  <span>組</span><span>前次</span><span>KG</span><span>次數</span><span>完成</span>
+                </div>
+                <div class="mock-set-row done">
+                  <span class="mock-set-badge w">W</span>
+                  <span style="color:#64748b;">40×12</span>
+                  <span class="mock-input-box">40</span>
+                  <span class="mock-input-box">12</span>
+                  <span class="mock-check-box checked">✓</span>
+                </div>
+                <div class="mock-set-row done">
+                  <span class="mock-set-badge n">1</span>
+                  <span style="color:#64748b;">60×8</span>
+                  <span class="mock-input-box">62.5</span>
+                  <span class="mock-input-box">8</span>
+                  <span class="mock-check-box checked">✓</span>
+                </div>
+                <div class="mock-set-row">
+                  <span class="mock-set-badge n">2</span>
+                  <span style="color:#60a5fa;">建議 +2.5</span>
+                  <span class="mock-input-box" style="border-color:#3b82f6;">62.5</span>
+                  <span class="mock-input-box">8</span>
+                  <span class="mock-check-box">✓</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating AI Orb -->
+            <div class="mock-floating-orb" aria-label="懸浮 AI 語音光球">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+            </div>
+
+            <div class="mock-bottom-nav" aria-hidden="true">
+              <div class="mock-nav-tab"><span>記錄</span></div>
+              <div class="mock-nav-tab"><span>飲食</span></div>
+              <div class="mock-nav-tab active">
+                <div class="mock-nav-center-dot">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 5v14M18 5v14M6 12h12"/></svg>
+                </div>
+                <span>訓練</span>
+              </div>
+              <div class="mock-nav-tab"><span>休息</span></div>
+              <div class="mock-nav-tab"><span>商店</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Right Floating Callout -->
+        <aside class="hero-callout hero-callout-right hero-anim" aria-label="體感配重回饋">
+          <div class="callout-label" style="color:#34d399;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <span>自動配重建議</span>
+          </div>
+          <div class="callout-text">體感 2 分（游刃有餘）<br>下一組 60 kg ➔ 62.5 kg</div>
+          <div class="callout-sub">直覺 1–5 分回報，告別猜重量</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 2: APPLE KEYNOTE MANIFESTO ==================== -->
+    <section class="manifesto-section" id="manifesto">
+      <div class="manifesto-wrap">
+        <div class="section-eyebrow">設計初衷</div>
+        <h2 class="manifesto-statement" id="manifesto-text">
+          <span class="manifesto-phrase">在健身房裡，最打斷節奏的，</span>
+          <span class="manifesto-phrase">從來不是槓片重量，</span>
+          <span class="manifesto-phrase">而是每組結束後低頭解鎖、翻筆記。</span>
+          <span class="manifesto-phrase accent">現在，只要開口，</span>
+          <span class="manifesto-phrase">課表、重量與計時器，全都即時到位。</span>
+        </h2>
+
+        <div class="manifesto-stats">
+          <div class="stat-item">
+            <div class="stat-num"><span class="count-up" data-target="24">24</span><span class="stat-unit">組</span></div>
+            <div class="stat-desc">涵蓋性別、目標與訓練經歷的科學化週期課表，一鍵套用立刻開練。</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num"><span class="count-up" data-target="3">3</span><span class="stat-unit">語</span></div>
+            <div class="stat-desc">原生支援廣東話、國語與英文自然語音對講，並支援隨時開口打斷播報。</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num"><span class="count-up" data-target="10">10</span><span class="stat-unit">秒</span></div>
+            <div class="stat-desc">每日快速紀錄睡眠與準備度，結合日曆與訓練量，精準拿捏衝刺與減量日。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 3: PINNED SCROLL-STORYTELLING STAGE ==================== -->
+    <section class="story-section" id="voice-coach">
+      <div class="container story-header">
+        <div class="section-eyebrow">Floating AI 光球私教</div>
+        <h2 class="section-headline">長按開口，像真人教練就在身旁。</h2>
+        <p class="section-subcopy">不佔用主分頁、不遮擋背後訓練數據。自由吸附螢幕側邊，隨叫隨到，說完即刻生效。</p>
+      </div>
+
+      <div class="story-pin-wrapper" id="story-pin-trigger">
+        <!-- Left Interactive / Scroll-Synced Chapters -->
+        <div class="story-chapters" role="tablist" aria-label="語音私教核心體驗章節">
+          <button type="button" class="story-chapter active" data-chapter="0" role="tab" aria-selected="true">
+            <div class="story-chapter-idx">01 · 免動手語音指令</div>
+            <div class="story-chapter-title">講一句，自動完組、改重、換動作</div>
+            <div class="story-chapter-desc">半屏通透對話視窗讓你在說話同時，親眼看見背後課表重量與休息倒數即時更新。</div>
+          </button>
+
+          <button type="button" class="story-chapter" data-chapter="1" role="tab" aria-selected="false">
+            <div class="story-chapter-idx">02 · 直覺體感配重</div>
+            <div class="story-chapter-title">1–5 分體感回報，Before ➔ After 一目了然</div>
+            <div class="story-chapter-desc">省去艱深術語，組間只要報出 1 到 5 分輕鬆度，系統立即對比調整前後重量與安全提示。</div>
+          </button>
+
+          <button type="button" class="story-chapter" data-chapter="2" role="tab" aria-selected="false">
+            <div class="story-chapter-idx">03 · 雙教練即時把關</div>
+            <div class="story-chapter-title">訓練顧問 × 恢復顧問同步把關</div>
+            <div class="story-chapter-desc">察覺睡眠不足或疲勞累積時，自動協調降載或安排主動減量日，陪你走得更長遠。</div>
+          </button>
+
+          <button type="button" class="story-chapter" data-chapter="3" role="tab" aria-selected="false">
+            <div class="story-chapter-idx">04 · 雙聲線自然陪練</div>
+            <div class="story-chapter-title">小喬與阿威，選你最順耳的陪練節奏</div>
+            <div class="story-chapter-desc">一女一男真人感自然聲線，單聲道互斥播放不重疊，一開口即可打斷播報。</div>
+          </button>
+        </div>
+
+        <!-- Right Pinned Titanium Phone Stage -->
+        <div class="story-stage-right">
+          <div class="iphone-frame story-phone">
+            <div class="iphone-screen">
+              <div class="dynamic-island" aria-hidden="true"><div class="dynamic-island-lens"></div></div>
+
+              <!-- CHAPTER 0: Voice Bottom Sheet -->
+              <div class="story-screen-layer active" data-screen="0">
+                <div class="voice-bg-peek">
+                  <div>
+                    <div style="font-weight:800;color:#fff;">平躺槓鈴臥推 · 第 2 組</div>
+                    <div style="font-size:0.66rem;color:#60a5fa;margin-top:2px;">已即時更新 ➔ 62.5 kg × 8</div>
+                  </div>
+                  <span style="font-size:0.76rem;font-weight:800;color:#34d399;font-variant-numeric:tabular-nums;">01:30</span>
+                </div>
+
+                <div class="voice-bg-peek" style="opacity:0.68;">
+                  <span style="font-size:0.68rem;color:#94a3b8;">總容量 2,850 kg · 預估 1RM 79.2 kg</span>
+                  <span style="font-size:0.64rem;color:#60a5fa;font-weight:700;">即時同步</span>
+                </div>
+
+                <div class="voice-sheet" style="margin-top:auto;">
+                  <div class="sheet-grabber"></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:0.72rem;font-weight:700;color:#60a5fa;">AI 語音私教 · 即時連動中</span>
+                    <span style="font-size:0.64rem;color:#94a3b8;">廣東話 / 國語 / EN</span>
+                  </div>
+                  <div class="voice-bubble-user">「剛才這組很順，下一組幫我加 2.5 公斤，再計時 90 秒。」</div>
+                  <div class="voice-bubble-coach">
+                    收到，下一組已幫你調到 62.5 公斤、目標 8 下，90 秒休息計時開始。喘口氣，準備好再上！
+                    <div class="voice-action-chip">
+                      <span>✓ 課表已更新：62.5 kg · 休息 01:30</span>
+                    </div>
+                  </div>
+                  <div class="waveform-bar-row" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div style="text-align:center;font-size:0.68rem;color:#94a3b8;">隨時開口即可打斷播報並下達下一句</div>
+                </div>
+              </div>
+
+              <!-- CHAPTER 1: Before -> After Effort Adjustment -->
+              <div class="story-screen-layer" data-screen="1">
+                <div style="margin-top:8px;">
+                  <div style="font-size:0.7rem;font-weight:700;color:#60a5fa;letter-spacing:0.06em;">組間狀態回報</div>
+                  <div style="font-size:1.12rem;font-weight:800;color:#fff;margin-top:4px;">這組推起來感覺如何？</div>
+                  <div style="font-size:0.72rem;color:#94a3b8;margin-top:4px;">1 最輕鬆 · 5 接近極限，點一下或直接說出分數</div>
+                </div>
+
+                <div class="ba-card">
+                  <div class="effort-scale-row">
+                    <div class="effort-pill">1<div style="font-size:0.54rem;margin-top:2px;">很輕鬆</div></div>
+                    <div class="effort-pill selected">2<div style="font-size:0.54rem;margin-top:2px;">有餘力</div></div>
+                    <div class="effort-pill">3<div style="font-size:0.54rem;margin-top:2px;">剛好</div></div>
+                    <div class="effort-pill">4<div style="font-size:0.54rem;margin-top:2px;">很吃力</div></div>
+                    <div class="effort-pill">5<div style="font-size:0.54rem;margin-top:2px;">極限</div></div>
+                  </div>
+
+                  <div class="ba-compare">
+                    <div class="ba-side">
+                      <div class="ba-tag">原定下一組</div>
+                      <div class="ba-val" style="color:#94a3b8;text-decoration:line-through;">60.0 kg</div>
+                    </div>
+                    <div class="ba-arrow">➔</div>
+                    <div class="ba-side">
+                      <div class="ba-tag" style="color:#34d399;">建議升級</div>
+                      <div class="ba-val after">62.5 kg</div>
+                    </div>
+                  </div>
+
+                  <div style="font-size:0.74rem;color:#cbd5e1;line-height:1.5;">
+                    上組控制穩定且保留餘力，微幅上調 2.5 公斤能安全推進力量上限。
+                  </div>
+                  <div style="padding:10px;border-radius:10px;background:#0071e3;color:#fff;text-align:center;font-size:0.76rem;font-weight:700;">
+                    已套用至第 3 組課表
+                  </div>
+                </div>
+              </div>
+
+              <!-- CHAPTER 2: Dual Coach Sync -->
+              <div class="story-screen-layer" data-screen="2">
+                <div style="margin-top:8px;">
+                  <div style="font-size:0.7rem;font-weight:700;color:#34d399;letter-spacing:0.06em;">雙顧問協同把關</div>
+                  <div style="font-size:1.12rem;font-weight:800;color:#fff;margin-top:4px;">衝刺與安全，一次兼顧</div>
+                </div>
+
+                <div class="dual-orb-stage">
+                  <div class="dual-orb train"><span>訓練</span><span>顧問</span></div>
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+                  <div class="dual-orb recover"><span>恢復</span><span>顧問</span></div>
+                </div>
+
+                <div class="dual-sync-capsule">
+                  <span style="width:7px;height:7px;border-radius:50%;background:#34d399;"></span>
+                  <span>雙顧問會診完成 · 展開摘要</span>
+                </div>
+
+                <div class="ba-card">
+                  <div style="font-size:0.74rem;font-weight:800;color:#f8fafc;">今日偵測：睡眠 5.5 小時 · 腿部累積疲勞</div>
+                  <div style="font-size:0.74rem;color:#cbd5e1;line-height:1.55;">
+                    保留深蹲主項強度，自動將輔助組數由 4 組精簡為 3 組，並於週四日曆標記主動減量恢復日。
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <span style="flex:1;padding:8px;border-radius:9px;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.38);color:#34d399;text-align:center;font-size:0.7rem;font-weight:700;">套用安全減量</span>
+                    <span style="flex:1;padding:8px;border-radius:9px;background:rgba(255,255,255,0.06);color:#cbd5e1;text-align:center;font-size:0.7rem;font-weight:600;">維持原課表</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CHAPTER 3: Voice Picker (小喬 / 阿威) -->
+              <div class="story-screen-layer" data-screen="3">
+                <div style="margin-top:8px;">
+                  <div style="font-size:0.7rem;font-weight:700;color:#60a5fa;letter-spacing:0.06em;">專屬語音教練</div>
+                  <div style="font-size:1.12rem;font-weight:800;color:#fff;margin-top:4px;">選擇你的陪練聲線</div>
+                  <div style="font-size:0.72rem;color:#94a3b8;margin-top:4px;">點擊切換預覽教練語氣與口播節奏</div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <button type="button" class="coach-voice-card active" data-coach="female">
+                    <div class="coach-avatar-badge">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                    </div>
+                    <div>
+                      <div style="font-size:0.84rem;font-weight:800;color:#fff;">小喬 · 女教練</div>
+                      <div style="font-size:0.68rem;color:#94a3b8;margin-top:2px;">清晰沉穩，適合組間節奏與動作提醒</div>
+                    </div>
+                  </button>
+
+                  <button type="button" class="coach-voice-card" data-coach="male">
+                    <div class="coach-avatar-badge">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                    </div>
+                    <div>
+                      <div style="font-size:0.84rem;font-weight:800;color:#fff;">阿威 · 男教練</div>
+                      <div style="font-size:0.68rem;color:#94a3b8;margin-top:2px;">渾厚有力，適合大重量突破與激勵督促</div>
+                    </div>
+                  </button>
+                </div>
+
+                <div class="ba-card" style="gap:8px;margin-top:auto;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span id="coach-preview-name" style="font-size:0.72rem;font-weight:700;color:#60a5fa;">小喬正在提醒你</span>
+                    <div class="waveform-bar-row" style="height:18px;padding:0;" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <div id="coach-preview-quote" style="font-size:0.78rem;color:#f8fafc;line-height:1.5;">
+                    「這組節奏很穩，核心收緊、肩胛骨下沉，休息剩最後 15 秒，準備好再起槓。」
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 4: APPLE BENTO GRID ==================== -->
+    <section class="bento-section" id="features">
+      <div class="container">
+        <div class="bento-header">
+          <div class="section-eyebrow">核心體驗一覽</div>
+          <h2 class="section-headline">每一項工具，都為流暢重訓而生。</h2>
+          <p class="section-subcopy">從記組速度、飲食紀錄、透明分享貼紙到恢復日曆，化繁為簡，只留下訓練真正需要的細節。</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- CARD 1 (8 cols): Zero-Friction Set Logging & Live 1RM -->
+          <article class="bento-card col-span-8 bento-reveal">
+            <div class="bento-pad">
+              <div class="bento-kicker">極速記組 · LIVE 1RM</div>
+              <h3 class="bento-title">單手一鍵記組，組別與極限推估即時連動。</h3>
+              <p class="bento-desc">自動帶入上次重量與次數，一鍵切換正常組、暖身組、遞減組與力竭組，完組瞬間自動換算預估 1RM 與總容量。</p>
+            </div>
+            <div class="set-demo-visual">
+              <img src="./assets/onboarding/showcase-training.jpg" alt="健身房槓鈴與配重片特寫" class="bento-photo">
+              <div class="set-demo-overlay">
+                <div class="set-type-pills" role="group" aria-label="組別類型示範">
+                  <button type="button" class="set-pill-btn active" data-set="N">N 正常組</button>
+                  <button type="button" class="set-pill-btn" data-set="W">W 暖身組</button>
+                  <button type="button" class="set-pill-btn" data-set="D">D 遞減組</button>
+                  <button type="button" class="set-pill-btn" data-set="F">F 力竭組</button>
+                </div>
+                <div class="set-live-bar">
+                  <div>
+                    <div id="demo-set-label" style="font-size:0.74rem;color:#60a5fa;font-weight:700;">正常組 · 槓鈴臥推</div>
+                    <div id="demo-set-spec" style="font-size:1.05rem;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;">62.5 kg × 8 次</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:0.72rem;color:#94a3b8;">預估 1RM</div>
+                    <div id="demo-set-1rm" style="font-size:1.15rem;font-weight:800;color:#34d399;font-variant-numeric:tabular-nums;">79.2 kg</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2 (4 cols): 24 Science-Backed Programs -->
+          <article class="bento-card col-span-4 bento-reveal">
+            <div class="bento-pad" style="padding-bottom:14px;">
+              <div class="bento-kicker">24 組科學課表庫</div>
+              <h3 class="bento-title">依目標與經歷，一鍵整套開練。</h3>
+            </div>
+            <div class="goal-pills" role="group" aria-label="切換訓練目標">
+              <button type="button" class="goal-pill active" data-goal="strength">力量突破</button>
+              <button type="button" class="goal-pill" data-goal="lean">精實減脂</button>
+              <button type="button" class="goal-pill" data-goal="vitality">活力維持</button>
+            </div>
+            <div class="goal-card-media">
+              <img src="./assets/onboarding/goal-strength.jpg" alt="力量訓練槓鈴硬舉" class="bento-photo" id="goal-photo">
+              <div class="goal-card-caption">
+                <div id="goal-name" style="font-size:1rem;font-weight:800;color:#fff;">4 天上下肢力量週期</div>
+                <div id="goal-meta" style="font-size:0.78rem;color:#cbd5e1;margin-top:3px;">主項大重量 5×5 搭配精準輔助肌群</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3 (5 cols): Photo Nutrition Tracking -->
+          <article class="bento-card col-span-5 bento-reveal">
+            <div class="bento-pad">
+              <div class="bento-kicker">拍照算飲食</div>
+              <h3 class="bento-title">拍下餐點，熱量與蛋白質立刻到位。</h3>
+              <p class="bento-desc">不必逐項翻表搜尋。對準便當、外食或自煮餐碗按一下，立即整理菜名、總熱量與三大營養素。</p>
+            </div>
+            <div class="nutrition-stage">
+              <img src="./assets/onboarding/showcase-nutrition.jpg" alt="原型食物高蛋白餐碗" class="bento-photo">
+              <div class="nutrition-hud">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:0.86rem;font-weight:800;color:#fff;">酪梨鷹嘴豆能量碗</span>
+                  <span style="font-size:0.86rem;font-weight:800;color:#34d399;font-variant-numeric:tabular-nums;">520 kcal</span>
+                </div>
+                <div class="macro-row">
+                  <div><div style="font-size:0.66rem;color:#94a3b8;">蛋白質</div><div style="font-size:0.86rem;font-weight:800;color:#60a5fa;">38 g</div></div>
+                  <div><div style="font-size:0.66rem;color:#94a3b8;">碳水化合物</div><div style="font-size:0.86rem;font-weight:800;color:#f5f5f7;">48 g</div></div>
+                  <div><div style="font-size:0.66rem;color:#94a3b8;">脂肪</div><div style="font-size:0.86rem;font-weight:800;color:#f5f5f7;">18 g</div></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4 (7 cols): 9:16 Transparent Camera Share Sticker -->
+          <article class="bento-card col-span-7 bento-reveal">
+            <div class="bento-pad" style="padding-bottom:14px;">
+              <div class="bento-kicker">9:16 即時相機透明貼紙</div>
+              <h3 class="bento-title">直拍完訓紀錄，不遮擋你的訓練成果。</h3>
+              <p class="bento-desc">內建側邊、角落與底部三種透明浮水印版型，只保留部位、Top Set 破紀錄標記、總容量與時長，一鍵匯出分享。</p>
+            </div>
+            <div class="share-layout-bar" role="group" aria-label="切換透明貼紙版型">
+              <button type="button" class="goal-pill active" data-sticker="side">側邊版型</button>
+              <button type="button" class="goal-pill" data-sticker="corner">角落版型</button>
+              <button type="button" class="goal-pill" data-sticker="bottom">底部橫條</button>
+            </div>
+            <div class="share-stage">
+              <img src="./assets/onboarding/page-records.jpg" alt="訓練者戰繩運動實拍" class="bento-photo">
+              <div class="sticker-overlay" id="sticker-overlay" data-pos="side">
+                <div>
+                  <div style="font-size:0.66rem;letter-spacing:0.12em;color:rgba(255,255,255,0.72);font-weight:700;">CHEST &amp; PUSH</div>
+                  <div style="font-size:0.96rem;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums;">
+                    80 kg × 6 <span class="pr-tag">NEW PR</span>
+                  </div>
+                </div>
+                <div style="display:flex;gap:14px;margin-top:8px;font-size:0.72rem;color:rgba(255,255,255,0.85);font-variant-numeric:tabular-nums;">
+                  <span>總容量 4,820 kg</span>
+                  <span>52 min</span>
+                </div>
+                <div style="font-size:0.6rem;letter-spacing:0.16em;color:rgba(255,255,255,0.58);margin-top:8px;font-weight:700;">HOLD ON COACH</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 5 (12 cols): Recovery & Calendar -->
+          <article class="bento-card col-span-12 bento-reveal" id="recovery">
+            <div class="recovery-split">
+              <div>
+                <div class="bento-kicker">恢復與訓練日曆</div>
+                <h3 class="bento-title" style="font-size:clamp(1.65rem, 3vw, 2.35rem);">訓練、飲食與睡眠恢復，<br>一張月曆全部看懂。</h3>
+                <p class="bento-desc" style="margin-top:12px;">
+                  點擊任一日期即可回顧當日訓練摘要、飲食攝取與睡眠準備度。清楚的圓點語意讓你一眼看出訓練節奏與恢復品質，不錯過黃金成長期。
+                </p>
+                <div style="margin-top:24px;border-radius:18px;overflow:hidden;height:172px;border:1px solid rgba(255,255,255,0.08);">
+                  <img src="./assets/onboarding/goal-vitality.jpg" alt="日落下的全身伸展與恢復" class="bento-photo">
+                </div>
+              </div>
+
+              <div class="calendar-mock" aria-label="互動式恢復日曆預覽">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:0.98rem;font-weight:800;color:#fff;">2026 年 11 月</span>
+                  <span style="font-size:0.74rem;color:#60a5fa;font-weight:600;">點擊日期檢視摘要</span>
+                </div>
+                <div class="cal-grid">
+                  <div class="cal-weekday">日</div><div class="cal-weekday">一</div><div class="cal-weekday">二</div><div class="cal-weekday">三</div><div class="cal-weekday">四</div><div class="cal-weekday">五</div><div class="cal-weekday">六</div>
+                  <button type="button" class="cal-day" data-day="22"><span>22</span><span class="cal-dots"><i class="dot-sleep-good"></i></span></button>
+                  <button type="button" class="cal-day" data-day="23"><span>23</span><span class="cal-dots"><i class="dot-workout"></i><i class="dot-sleep-good"></i></span></button>
+                  <button type="button" class="cal-day" data-day="24"><span>24</span><span class="cal-dots"><i class="dot-sleep-low"></i></span></button>
+                  <button type="button" class="cal-day" data-day="25"><span>25</span><span class="cal-dots"><i class="dot-workout"></i><i class="dot-sleep-good"></i></span></button>
+                  <button type="button" class="cal-day" data-day="26"><span>26</span><span class="cal-dots"><i class="dot-sleep-good"></i></span></button>
+                  <button type="button" class="cal-day" data-day="27"><span>27</span><span class="cal-dots"><i class="dot-workout"></i><i class="dot-sleep-low"></i></span></button>
+                  <button type="button" class="cal-day" data-day="28"><span>28</span><span class="cal-dots"><i class="dot-sleep-good"></i></span></button>
+                  <button type="button" class="cal-day" data-day="29"><span>29</span><span class="cal-dots"><i class="dot-workout"></i><i class="dot-sleep-good"></i></span></button>
+                  <button type="button" class="cal-day selected" data-day="30"><span>30</span><span class="cal-dots"><i class="dot-workout"></i><i class="dot-sleep-good"></i></span></button>
+                </div>
+
+                <div class="cal-legend">
+                  <span class="cal-legend-item"><i class="dot-workout"></i> 已完成訓練</span>
+                  <span class="cal-legend-item"><i class="dot-sleep-good"></i> 睡眠充足</span>
+                  <span class="cal-legend-item"><i class="dot-sleep-low"></i> 睡眠不足</span>
+                </div>
+
+                <div class="cal-detail-box" id="cal-detail-box">
+                  <div>
+                    <div id="cal-detail-title" style="font-weight:700;color:#fff;">11/30 · 胸肩推力強化日</div>
+                    <div id="cal-detail-sub" style="font-size:0.74rem;color:#94a3b8;margin-top:2px;">總容量 4,820 kg · 睡眠 7.8 小時</div>
+                  </div>
+                  <div id="cal-detail-score" style="font-size:0.9rem;font-weight:800;color:#34d399;white-space:nowrap;">準備度 92 分</div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 5: TRANSPARENT PRICING ==================== -->
+    <section class="pricing-section" id="pricing">
+      <div class="container">
+        <div class="pricing-header">
+          <div class="section-eyebrow">方案與價格</div>
+          <h2 class="section-headline">從免費開始，隨實力升級。</h2>
+          <p class="section-subcopy">所有價格皆為新台幣（NT$），無隱藏費用。隨時依照你的訓練階段彈性調整。</p>
+        </div>
+
+        <div class="billing-toggle-wrap">
+          <div class="billing-segmented" role="group" aria-label="計費週期切換">
+            <button type="button" class="billing-btn active" data-billing="annual">
+              <span>年付方案</span>
+              <span class="save-pill">最高省 32%</span>
+            </button>
+            <button type="button" class="billing-btn" data-billing="monthly">
+              <span>月付方案</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- FREE PLAN -->
+          <div class="plan-card pricing-reveal">
+            <div>
+              <div class="plan-badge">入門體驗</div>
+              <h3 class="plan-name">Starter 免費版</h3>
+              <p class="plan-tagline">適合建立日常重量紀錄與基礎飲水熱量追蹤。</p>
+              <div class="plan-price-row">
+                <span class="plan-currency">NT$</span>
+                <span class="plan-price-num" data-annual="0" data-monthly="0">0</span>
+                <span class="plan-unit" data-free="true">永久免費</span>
+              </div>
+              <ul class="plan-perks">
+                <li class="plan-perk"><svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>手動建立個人訓練課表（有限額度）</span></li>
+                <li class="plan-perk"><svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>試用推薦課表庫（單日體驗匯入）</span></li>
+                <li class="plan-perk"><svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>AI 光球文字與語音提問（有限次數）</span></li>
+                <li class="plan-perk"><svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>基礎飲食熱量與肌肉恢復圖</span></li>
+                <li class="plan-perk muted"><svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/></svg><span>雙顧問把關與免動手語音改重</span></li>
+              </ul>
+            </div>
+            <a href="./app.html" class="btn-apple-ghost plan-cta">免費開始使用</a>
+          </div>
+
+          <!-- PRO PLAN (Featured: Same Dark Obsidian Surface + Crisp Blue Border) -->
+          <div class="plan-card featured pricing-reveal">
+            <div>
+              <div class="plan-badge">最受歡迎</div>
+              <h3 class="plan-name">Pro 智能教練版</h3>
+              <p class="plan-tagline">解鎖 24 組科學課表套組與免動手多語 AI 私教。</p>
+              <div class="plan-price-row">
+                <span class="plan-currency">NT$</span>
+                <span class="plan-price-num" data-annual="199" data-monthly="290">199</span>
+                <span class="plan-unit">/ 月（年付優惠）</span>
+              </div>
+              <ul class="plan-perks">
+                <li class="plan-perk"><svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>完整解鎖 24 組（性別 × 目標 × 經歷）整套課表一鍵套用</span></li>
+                <li class="plan-perk"><svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Floating AI 光球無限次長按對講（廣東話／國語／英文）</span></li>
+                <li class="plan-perk"><svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>雙教練即時把關（訓練顧問 × 恢復顧問安全協調）</span></li>
+                <li class="plan-perk"><svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>免動手語音微調（講一句自動完組、加組、改重、換動作）</span></li>
+                <li class="plan-perk"><svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>餐點拍照熱量辨識（每日最高 10 次）</span></li>
+                <li class="plan-perk"><svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>真人感教練聲線播報（每日 20 句自然人聲）</span></li>
+              </ul>
+            </div>
+            <a href="./app.html" class="btn-apple-primary plan-cta">體驗 Pro 方案</a>
+          </div>
+
+          <!-- ELITE PLAN -->
+          <div class="plan-card pricing-reveal">
+            <div>
+              <div class="plan-badge">旗艦私教</div>
+              <h3 class="plan-name">Elite 備賽旗艦版</h3>
+              <p class="plan-tagline">專為進階訓練者、備賽與 1 對多私人教練打造。</p>
+              <div class="plan-price-row">
+                <span class="plan-currency">NT$</span>
+                <span class="plan-price-num" data-annual="399" data-monthly="590">399</span>
+                <span class="plan-unit">/ 月（年付優惠）</span>
+              </div>
+              <ul class="plan-perks">
+                <li class="plan-perk"><svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>包含 Pro 智能教練版全部功能與課表庫</span></li>
+                <li class="plan-perk"><svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>依個人最佳紀錄與疲勞度自動週期化配重</span></li>
+                <li class="plan-perk"><svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>餐點拍照辨識與真人感語音播報無上限</span></li>
+                <li class="plan-perk"><svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>支援最多 5 位學員獨立檔案切換</span></li>
+                <li class="plan-perk"><svg class="perk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>進階 1RM 趨勢匯出報表與專項週期包全解鎖</span></li>
+              </ul>
+            </div>
+            <a href="./app.html" class="btn-apple-ghost plan-cta">升級 Elite 旗艦版</a>
+          </div>
+        </div>
+
+        <div class="compare-toggle-wrap">
+          <button type="button" class="btn-apple-ghost" id="toggle-compare-btn" aria-expanded="false" aria-controls="compare-table-wrap">
+            <span>檢視完整規格比較表</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+
+        <div class="compare-table-wrap" id="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>功能項目</th>
+                <th>Starter 免費版</th>
+                <th class="compare-highlight">Pro 智能教練版</th>
+                <th>Elite 備賽旗艦版</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>24 組推薦課表套組</td><td>有限體驗</td><td class="compare-highlight">整套一鍵套用</td><td>整套一鍵套用</td></tr>
+              <tr><td>AI 光球對講次數</td><td>有限次數</td><td class="compare-highlight">無上限</td><td>無上限（優先）</td></tr>
+              <tr><td>廣東話與多語語音聽寫</td><td>瀏覽器基礎</td><td class="compare-highlight">高精準多語聽寫</td><td>高精準多語聽寫</td></tr>
+              <tr><td>雙教練即時把關</td><td>—</td><td class="compare-highlight">訓練 × 恢復</td><td>深度協同把關</td></tr>
+              <tr><td>免動手語音改重加組</td><td>—</td><td class="compare-highlight">全支援</td><td>全支援</td></tr>
+              <tr><td>餐點拍照熱量辨識</td><td>有限次數</td><td class="compare-highlight">10 次 / 日</td><td>無上限</td></tr>
+              <tr><td>自然人聲教練播報</td><td>系統音</td><td class="compare-highlight">20 句 / 日</td><td>無上限</td></tr>
+              <tr><td>自動週期化配重</td><td>—</td><td>—</td><td>自動算重</td></tr>
+              <tr><td>獨立學員檔案數</td><td>1 位</td><td class="compare-highlight">2 位</td><td>最多 5 位</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FINAL CLOSING CTA ==================== -->
+    <section class="closing-section">
+      <div class="closing-glow" aria-hidden="true"></div>
+      <div class="container closing-inner">
+        <img src="./icon.svg" alt="Hold On Coach 應用程式圖示" class="closing-icon">
+        <h2 class="section-headline">現在，把注意力還給訓練。</h2>
+        <p class="section-subcopy">打開瀏覽器即可體驗完整重訓、語音陪練、飲食與恢復記錄，無需繁瑣設定。</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:12px;">
+          <a href="./app.html" class="btn-apple-primary">開啟 Hold On Coach</a>
+          <a href="#overview" class="btn-apple-ghost">回到頁首</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Hold On Coach · 離線優先本機儲存，你的訓練紀錄與照片只屬於你。</div>
+      <div class="footer-links">
+        <a href="#overview">概覽</a>
+        <a href="#voice-coach">語音私教</a>
+        <a href="#features">核心體驗</a>
+        <a href="#pricing">方案價格</a>
+        <a href="./app.html">啟動應用程式</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP 3.12.5 + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==================== 1. INTERACTIVE UI CONTROLS ==================== */
+
+      // Chapter switching for Pinned Story Stage
+      const chapterBtns = Array.from(document.querySelectorAll('.story-chapter'));
+      const screenLayers = Array.from(document.querySelectorAll('.story-screen-layer'));
+      let currentChapter = 0;
+
+      function setStoryChapter(index) {
+        if (index === currentChapter && chapterBtns[index]?.classList.contains('active')) return;
+        currentChapter = index;
+        chapterBtns.forEach((btn, i) => {
+          const active = i === index;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        screenLayers.forEach((layer, i) => {
+          layer.classList.toggle('active', i === index);
+        });
+      }
+
+      chapterBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => setStoryChapter(idx));
+      });
+
+      // Coach Voice Switcher (小喬 / 阿威)
+      const coachQuotes = {
+        female: {
+          name: '小喬正在提醒你',
+          quote: '「這組節奏很穩，核心收緊、肩胛骨下沉，休息剩最後 15 秒，準備好再起槓。」'
+        },
+        male: {
+          name: '阿威正在督促你',
+          quote: '「上組推得很有爆發力！這組加 2.5 公斤沒問題，深吸一口氣，穩穩推出去！」'
+        }
+      };
+
+      document.querySelectorAll('.coach-voice-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const key = card.dataset.coach;
+          document.querySelectorAll('.coach-voice-card').forEach((c) => c.classList.toggle('active', c === card));
+          const data = coachQuotes[key];
+          if (data) {
+            document.getElementById('coach-preview-name').textContent = data.name;
+            document.getElementById('coach-preview-quote').textContent = data.quote;
+          }
+        });
+      });
+
+      // Set Type Interactive Demo (N / W / D / F)
+      const setPresets = {
+        N: { label: '正常組 · 槓鈴臥推', spec: '62.5 kg × 8 次', rm: '79.2 kg' },
+        W: { label: '暖身組 · 活動關節與神經啟動', spec: '40.0 kg × 12 次', rm: '暖身不計入極限' },
+        D: { label: '遞減組 · 連續降重榨乾肌纖維', spec: '50.0 kg × 10 次', rm: '累積總容量 +500 kg' },
+        F: { label: '力竭組 · 突破個人最佳紀錄', spec: '67.5 kg × 6 次', rm: '81.0 kg (NEW PR)' }
+      };
+
+      document.querySelectorAll('.set-pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.set-pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          const d = setPresets[btn.dataset.set];
+          if (d) {
+            document.getElementById('demo-set-label').textContent = d.label;
+            document.getElementById('demo-set-spec').textContent = d.spec;
+            document.getElementById('demo-set-1rm').textContent = d.rm;
+          }
+        });
+      });
+
+      // 24 Plans Goal Switcher
+      const goalPresets = {
+        strength: {
+          img: './assets/onboarding/goal-strength.jpg',
+          alt: '力量訓練槓鈴硬舉',
+          name: '4 天上下肢力量週期',
+          meta: '主項大重量 5×5 搭配精準輔助肌群'
+        },
+        lean: {
+          img: './assets/onboarding/goal-lean.jpg',
+          alt: '晨間精實減脂訓練',
+          name: '高效率推拉腿塑形課表',
+          meta: '緊湊組間節奏，維持肌力同時拉高代謝'
+        },
+        vitality: {
+          img: './assets/onboarding/goal-vitality.jpg',
+          alt: '日落伸展與活力維持',
+          name: '3 天全身緊實與關節活力',
+          meta: '兼顧肌力、體態線條與日常恢復平衡'
+        }
+      };
+
+      document.querySelectorAll('[data-goal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-goal]').forEach((b) => b.classList.toggle('active', b === btn));
+          const g = goalPresets[btn.dataset.goal];
+          if (g) {
+            const img = document.getElementById('goal-photo');
+            img.src = g.img;
+            img.alt = g.alt;
+            document.getElementById('goal-name').textContent = g.name;
+            document.getElementById('goal-meta').textContent = g.meta;
+          }
+        });
+      });
+
+      // 9:16 Share Sticker Layout Switcher
+      document.querySelectorAll('[data-sticker]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-sticker]').forEach((b) => b.classList.toggle('active', b === btn));
+          document.getElementById('sticker-overlay').setAttribute('data-pos', btn.dataset.sticker);
+        });
+      });
+
+      // Recovery Calendar Interactive Date Picker
+      const calData = {
+        22: { title: '11/22 · 主動恢復日', sub: '無重訓 · 睡眠 8.0 小時 · 蛋白質達標', score: '準備度 90 分' },
+        23: { title: '11/23 · 下肢力量日 Legs', sub: '總容量 5,420 kg · 睡眠 7.6 小時', score: '準備度 88 分' },
+        24: { title: '11/24 · 休息與伸展日', sub: '睡眠 5.4 小時 · 建議隔日適度減量', score: '準備度 64 分' },
+        25: { title: '11/25 · 背部二頭 Pull A', sub: '總容量 4,150 kg · 睡眠 7.5 小時', score: '準備度 86 分' },
+        26: { title: '11/26 · 休息日', sub: '熱量達標 2,180 kcal · 睡眠 7.9 小時', score: '準備度 91 分' },
+        27: { title: '11/27 · 推力減量日 Push Light', sub: '總容量 3,240 kg · 睡眠 5.8 小時', score: '準備度 70 分' },
+        28: { title: '11/28 · 深度補眠恢復', sub: '無重訓 · 睡眠 8.4 小時', score: '準備度 94 分' },
+        29: { title: '11/29 · 下肢強化日 Legs B', sub: '總容量 5,860 kg · 睡眠 7.7 小時', score: '準備度 90 分' },
+        30: { title: '11/30 · 胸肩推力強化日', sub: '總容量 4,820 kg · 睡眠 7.8 小時', score: '準備度 92 分' }
+      };
+
+      document.querySelectorAll('.cal-day').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.cal-day').forEach((b) => b.classList.toggle('selected', b === btn));
+          const info = calData[btn.dataset.day];
+          if (info) {
+            document.getElementById('cal-detail-title').textContent = info.title;
+            document.getElementById('cal-detail-sub').textContent = info.sub;
+            document.getElementById('cal-detail-score').textContent = info.score;
+          }
+        });
+      });
+
+      // Billing Cycle Toggle (Annual / Monthly)
+      document.querySelectorAll('.billing-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.billing;
+          document.querySelectorAll('.billing-btn').forEach((b) => b.classList.toggle('active', b === btn));
+
+          document.querySelectorAll('.plan-price-num').forEach((el) => {
+            const target = Number(el.dataset[mode]);
+            if (window.gsap) {
+              const obj = { val: Number(el.textContent) || 0 };
+              gsap.to(obj, {
+                val: target,
+                duration: 0.35,
+                ease: 'power2.out',
+                onUpdate: () => { el.textContent = Math.round(obj.val); }
+              });
+            } else {
+              el.textContent = target;
+            }
+          });
+
+          document.querySelectorAll('.plan-unit').forEach((unit) => {
+            if (unit.dataset.free === 'true') return;
+            unit.textContent = mode === 'annual' ? '/ 月（年付優惠）' : '/ 月';
+          });
+        });
+      });
+
+      // Full Comparison Table Accordion
+      const toggleCompareBtn = document.getElementById('toggle-compare-btn');
+      const compareWrap = document.getElementById('compare-table-wrap');
+      toggleCompareBtn.addEventListener('click', () => {
+        const isOpen = compareWrap.classList.toggle('open');
+        toggleCompareBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        toggleCompareBtn.querySelector('span').textContent = isOpen ? '收合完整規格比較表' : '檢視完整規格比較表';
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      });
+
+      /* ==================== 2. GSAP + SCROLLTRIGGER CHOREOGRAPHY ==================== */
+      if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
+        return;
+      }
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Top sticky scroll progress hairline
+      gsap.to('#scroll-progress-bar', {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: document.body,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: true
+        }
+      });
+
+      // Active navigation link sync on scroll (created after pinned triggers via low refreshPriority)
+      function initNavSync() {
+        const navSections = ['overview', 'voice-coach', 'features', 'recovery', 'pricing'];
+        navSections.forEach((id) => {
+          const sec = document.getElementById(id);
+          if (!sec) return;
+          ScrollTrigger.create({
+            trigger: sec,
+            start: 'top 45%',
+            end: 'bottom 45%',
+            refreshPriority: -1,
+            onEnter: () => setActiveNav(id),
+            onEnterBack: () => setActiveNav(id)
+          });
+        });
+      }
+
+      function setActiveNav(id) {
+        document.querySelectorAll('.nav-link').forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+
+      const mm = gsap.matchMedia();
+
+      // Full motion choreography (automatically bypassed if prefers-reduced-motion: reduce)
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        // 1. Hero Entrance Keynote Stagger
+        gsap.from('.hero-anim', {
+          opacity: 0,
+          y: 26,
+          duration: 0.9,
+          stagger: 0.1,
+          ease: 'expo.out',
+          clearProps: 'transform,opacity'
+        });
+
+        gsap.from('#hero-iphone', {
+          opacity: 0,
+          y: 56,
+          scale: 0.94,
+          duration: 1.1,
+          delay: 0.25,
+          ease: 'expo.out',
+          clearProps: 'opacity'
+        });
+
+        // Hero Scroll Depth Scrub (Apple hardware lift & background parallax)
+        gsap.to('#hero-bg-img', {
+          yPercent: 12,
+          scale: 1.08,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#overview',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.8
+          }
+        });
+
+        gsap.to('#hero-iphone', {
+          y: -28,
+          scale: 1.03,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#overview',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1
+          }
+        });
+
+        // 2. Apple Manifesto Phrase-by-Phrase Scrub Illumination
+        const phrases = gsap.utils.toArray('.manifesto-phrase');
+        gsap.set(phrases, { opacity: 0.22 });
+
+        const manifestoTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '#manifesto',
+            start: 'top 72%',
+            end: 'center 42%',
+            scrub: 0.6
+          }
+        });
+
+        phrases.forEach((phrase, i) => {
+          manifestoTl.to(phrase, { opacity: 1, duration: 0.45, ease: 'none' }, i * 0.22);
+        });
+
+        // Manifesto Stat Count-up
+        document.querySelectorAll('.count-up').forEach((el) => {
+          const target = Number(el.dataset.target);
+          const counter = { value: 0 };
+          gsap.to(counter, {
+            value: target,
+            duration: 1.2,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.manifesto-stats',
+              start: 'top 85%',
+              once: true
+            },
+            onUpdate: () => {
+              el.textContent = Math.round(counter.value);
+            }
+          });
+        });
+
+        // 3. Desktop Pinned Scroll-Storytelling Stage (4 Chapters)
+        mm.add('(min-width: 1025px)', () => {
+          ScrollTrigger.create({
+            trigger: '#story-pin-trigger',
+            start: 'top 64px',
+            end: '+=155%',
+            pin: true,
+            scrub: 0.5,
+            anticipatePin: 1,
+            refreshPriority: 2,
+            onUpdate: (self) => {
+              const p = self.progress;
+              const idx = Math.min(3, Math.floor(p * 4));
+              setStoryChapter(idx);
+            }
+          });
+        });
+
+        // 4. Apple Bento Grid Wave Stagger
+        gsap.from('.bento-reveal', {
+          opacity: 0,
+          y: 34,
+          scale: 0.985,
+          duration: 0.75,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.bento-grid',
+            start: 'top 82%',
+            once: true
+          }
+        });
+
+        // 5. Pricing Cards Clean Stagger
+        gsap.from('.pricing-reveal', {
+          opacity: 0,
+          y: 28,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.pricing-grid',
+            start: 'top 84%',
+            once: true
+          }
+        });
+
+        // 6. Closing Finale Reveal
+        gsap.from('.closing-inner > *', {
+          opacity: 0,
+          y: 24,
+          duration: 0.8,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.closing-section',
+            start: 'top 82%',
+            once: true
+          }
+        });
+      });
+
+      initNavSync();
+
+      window.addEventListener('load', () => {
+        ScrollTrigger.refresh();
+      });
+    })();
+  </script>
+</body>
+</html>
