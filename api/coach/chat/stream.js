@@ -7,13 +7,22 @@ import {
   resolvePersona,
   setCors,
 } from '../../_lib/gemini.js';
+import {
+  appendChatTurn,
+  buildDeterministicCoachReply,
+  enforceUserIsolation,
+  evaluateServerCoachOrchestration,
+  getStatelessRecentTurns,
+  getStoreLists,
+  recordTelemetry,
+} from '../../_lib/isolation.js';
 
 function writeSse(res, eventName, payload) {
   res.write(`event: ${eventName}\ndata: ${JSON.stringify(payload)}\n\n`);
 }
 
 export default async function handler(req, res) {
-  setCors(res);
+  setCors(res, req);
   if (req.method === 'OPTIONS') {
     return res.status(204).end();
   }
@@ -22,16 +31,31 @@ export default async function handler(req, res) {
   }
 
   const data = await readJsonBody(req);
+  const iso = enforceUserIsolation(req, data.userId || '');
+  if (iso.error) {
+    return res.status(iso.status).json({ success: false, error: iso.error });
+  }
+  const userId = iso.userId;
+
   const traceId = String(data.traceId || `tr_${Date.now().toString(36)}`);
   const msg = String(data.message || '').trim();
   if (!msg) {
     return res.status(400).json({ success: false, error: 'Empty message' });
   }
 
-  const outputLang = data.outputLang || 'zh';
+  const autoLang = /(?:唔|係|冇|攰|尋晚|好幼|開波)/.test(msg) ? 'yue' : (data.outputLang || 'zh');
   const gender = String(data.gender || 'female').toLowerCase() === 'female' ? 'female' : 'male';
   const coachPersonaReq = String(data.coachPersona || data.coachName || '').trim();
-  const { langKey, coachName } = resolvePersona(outputLang, gender, coachPersonaReq);
+  const { langKey, coachName } = resolvePersona(autoLang, gender, coachPersonaReq);
+
+  const statelessHistory = getStatelessRecentTurns(userId, 4);
+  appendChatTurn(userId, 'user', msg, data.agentRole || 'SUPERVISOR_AGENT');
+  const orch = evaluateServerCoachOrchestration(userId, msg);
+  const lists = getStoreLists(userId);
+  const isolatedContext = {
+    ...(data.context || {}),
+    longTermMemories: lists.episodicMemory.map((m) => m.content),
+  };
 
   res.statusCode = 200;
   res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
@@ -44,25 +68,37 @@ export default async function handler(req, res) {
     text: langKey === 'en' ? 'Understanding command...' : '理解指令中...',
   });
 
+  const mcpTelemetry = {
+    protocol: 'MCP-JSONRPC-2.0',
+    triggeredAgents: orch.semanticIntent.involvedAgents,
+    system2Intervened: orch.system2Intervened,
+    mcpToolsCalled: orch.mcpToolsCalled,
+  };
+
   writeSse(res, 'meta', {
     traceId,
     coachName,
+    outputLang: langKey,
     lang: langKey,
-    mcpTelemetry: {
-      triggeredAgents: [],
-      system2Intervened: false,
-      mcpToolsCalled: [],
-    },
+    semanticIntent: orch.semanticIntent,
+    mcpPrescription: orch.mcpPrescription,
+    jointFallback: orch.jointFallback,
+    mcpTelemetry,
   });
 
+  const tStart = Date.now();
   const apiKey = getGeminiKey();
-  if (!apiKey) {
-    const reply =
-      langKey === 'en'
-        ? 'Cloud coach voice needs GEMINI_API_KEY in Vercel Environment Variables before chatting. Please add it in Vercel Settings and redeploy.'
-        : langKey === 'yue'
-        ? '雲端教練對話仲未設定 GEMINI_API_KEY。請先去 Vercel 專案 Settings → Environment Variables 貼上你嘅 Google AI Studio API Key 再重新部署。'
-        : '雲端教練對話尚未設定 GEMINI_API_KEY。請先到 Vercel 專案 Settings → Environment Variables 貼上 Google AI Studio API Key 並重新部署。';
+  if (!apiKey || orch.jointFallback) {
+    const reply = buildDeterministicCoachReply(langKey, coachName, orch, msg);
+    appendChatTurn(userId, 'assistant', reply, coachName);
+    recordTelemetry(userId, {
+      trace_id: traceId,
+      detected_intent: orch.semanticIntent.intent,
+      triggered_agents: orch.semanticIntent.involvedAgents,
+      system2_intervened: orch.system2Intervened,
+      mcp_tools_called: orch.mcpToolsCalled,
+      e2e_latency_ms: Date.now() - tStart,
+    });
     writeSse(res, 'delta', { token: reply });
     writeSse(res, 'done', {
       success: true,
@@ -70,7 +106,12 @@ export default async function handler(req, res) {
       fullText: reply,
       traceId,
       coachName,
+      outputLang: langKey,
       lang: langKey,
+      semanticIntent: orch.semanticIntent,
+      mcpPrescription: orch.mcpPrescription,
+      jointFallback: orch.jointFallback,
+      mcpTelemetry,
     });
     return res.end();
   }
@@ -79,12 +120,12 @@ export default async function handler(req, res) {
     const systemInstruction = buildCoachSystemPrompt(
       langKey,
       coachName,
-      data.context || {},
+      isolatedContext,
       data.agentRole || 'SUPERVISOR_AGENT',
-      data.mcpPrescription || null
+      orch.mcpPrescription || data.mcpPrescription || null
     );
     const contents = [
-      ...formatGeminiHistory(data.history),
+      ...formatGeminiHistory(statelessHistory),
       { role: 'user', parts: [{ text: msg }] },
     ];
 
@@ -124,22 +165,51 @@ export default async function handler(req, res) {
       }
     }
 
-    const finalReply = fullReply.trim() || (langKey === 'en' ? 'Got it, ready for your next set.' : '收到，準備好就可以開始下一組。');
+    const finalReply = fullReply.trim() || buildDeterministicCoachReply(langKey, coachName, orch, msg);
     if (!fullReply.trim()) {
       writeSse(res, 'delta', { token: finalReply });
     }
+    appendChatTurn(userId, 'assistant', finalReply, coachName);
+    recordTelemetry(userId, {
+      trace_id: traceId,
+      detected_intent: orch.semanticIntent.intent,
+      triggered_agents: orch.semanticIntent.involvedAgents,
+      system2_intervened: orch.system2Intervened,
+      mcp_tools_called: orch.mcpToolsCalled,
+      e2e_latency_ms: Date.now() - tStart,
+    });
     writeSse(res, 'done', {
       success: true,
       reply: finalReply,
       fullText: finalReply,
       traceId,
       coachName,
+      outputLang: langKey,
       lang: langKey,
+      semanticIntent: orch.semanticIntent,
+      mcpPrescription: orch.mcpPrescription,
+      jointFallback: orch.jointFallback,
+      mcpTelemetry,
       model,
     });
     return res.end();
-  } catch (err) {
-    writeSse(res, 'error', { error: err?.message || 'Stream failed' });
+  } catch {
+    const fallbackReply = buildDeterministicCoachReply(langKey, coachName, orch, msg);
+    appendChatTurn(userId, 'assistant', fallbackReply, coachName);
+    writeSse(res, 'delta', { token: fallbackReply });
+    writeSse(res, 'done', {
+      success: true,
+      reply: fallbackReply,
+      fullText: fallbackReply,
+      traceId,
+      coachName,
+      outputLang: langKey,
+      lang: langKey,
+      semanticIntent: orch.semanticIntent,
+      mcpPrescription: orch.mcpPrescription,
+      jointFallback: orch.jointFallback,
+      mcpTelemetry,
+    });
     return res.end();
   }
 }

@@ -9,6 +9,9 @@
     }
   },
   "rewrites": [
+    { "source": "/mcp", "destination": "/api/gateway" },
+    { "source": "/api/auth/(.*)", "destination": "/api/gateway" },
+    { "source": "/api/admin/(.*)", "destination": "/api/gateway" },
     { "source": "/api/stt", "destination": "/api/gateway" },
     { "source": "/api/stt/(.*)", "destination": "/api/gateway" },
     { "source": "/api/coach/route", "destination": "/api/gateway" },

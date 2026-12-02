@@ -2220,6 +2220,107 @@
       display: none;
     }
 
+    /* Header Account Pill & Obsidian Auth Gate */
+    .header-account-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 11px 0 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: #f1f5f9;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+      max-width: 156px;
+    }
+    .header-account-pill:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+    .header-account-pill:active {
+      transform: scale(0.97);
+    }
+    .header-account-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #ffffff;
+      font-size: 0.66rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .header-account-pill.is-logged-out {
+      border-color: rgba(59, 130, 246, 0.45);
+      background: rgba(37, 99, 235, 0.16);
+      color: #93c5fd;
+    }
+    body[data-theme="light"] .header-account-pill {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    #auth-account-modal.is-required-gate {
+      background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.22) 0%, rgba(6, 9, 15, 0.98) 62%) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .pw-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pw-input-wrap .search-input {
+      padding-right: 42px !important;
+      width: 100%;
+    }
+    .pw-eye-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+    .pw-eye-btn:hover {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .auth-switch-hint {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+    .auth-switch-hint button {
+      background: none;
+      border: none;
+      color: #60a5fa;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.76rem;
+    }
+    .auth-switch-hint button:hover {
+      text-decoration: underline;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .onboarding-fullscreen,
       .ob-track,
@@ -3917,6 +4018,107 @@
       background: #ffffff;
       border-color: #cbd5e1;
       color: #0f172a;
+    }
+
+    /* Header Account Pill & Obsidian Auth Gate */
+    .header-account-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 11px 0 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: #f1f5f9;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+      max-width: 156px;
+    }
+    .header-account-pill:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+    .header-account-pill:active {
+      transform: scale(0.97);
+    }
+    .header-account-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #ffffff;
+      font-size: 0.66rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .header-account-pill.is-logged-out {
+      border-color: rgba(59, 130, 246, 0.45);
+      background: rgba(37, 99, 235, 0.16);
+      color: #93c5fd;
+    }
+    body[data-theme="light"] .header-account-pill {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    #auth-account-modal.is-required-gate {
+      background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.22) 0%, rgba(6, 9, 15, 0.98) 62%) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .pw-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pw-input-wrap .search-input {
+      padding-right: 42px !important;
+      width: 100%;
+    }
+    .pw-eye-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+    .pw-eye-btn:hover {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .auth-switch-hint {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+    .auth-switch-hint button {
+      background: none;
+      border: none;
+      color: #60a5fa;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.76rem;
+    }
+    .auth-switch-hint button:hover {
+      text-decoration: underline;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -7601,6 +7803,107 @@
     .status-dot-inline.yellow { background: #f59e0b; }
     .status-dot-inline.red { background: #ef4444; }
 
+    /* Header Account Pill & Obsidian Auth Gate */
+    .header-account-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 11px 0 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: #f1f5f9;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+      max-width: 156px;
+    }
+    .header-account-pill:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+    .header-account-pill:active {
+      transform: scale(0.97);
+    }
+    .header-account-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #ffffff;
+      font-size: 0.66rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .header-account-pill.is-logged-out {
+      border-color: rgba(59, 130, 246, 0.45);
+      background: rgba(37, 99, 235, 0.16);
+      color: #93c5fd;
+    }
+    body[data-theme="light"] .header-account-pill {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    #auth-account-modal.is-required-gate {
+      background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.22) 0%, rgba(6, 9, 15, 0.98) 62%) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .pw-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pw-input-wrap .search-input {
+      padding-right: 42px !important;
+      width: 100%;
+    }
+    .pw-eye-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+    .pw-eye-btn:hover {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .auth-switch-hint {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+    .auth-switch-hint button {
+      background: none;
+      border: none;
+      color: #60a5fa;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 0.76rem;
+    }
+    .auth-switch-hint button:hover {
+      text-decoration: underline;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .view-content.active,
       .view-content.active > *,
@@ -7650,6 +7953,10 @@
     </div>
     <div id="header-actions" style="display:flex; align-items:center; gap:8px;">
       <button id="finish-btn" class="btn-finish" style="display:none;" onclick="finishWorkout()">完成訓練</button>
+      <button type="button" class="header-account-pill" id="header-account-pill" onclick="handleHeaderAccountClick()" title="帳號與個人設定">
+        <span class="header-account-avatar" id="header-user-avatar">R</span>
+        <span id="header-user-name" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">登入 / 註冊</span>
+      </button>
       <button class="header-settings-btn" onclick="openSettingsPage()" id="header-settings-btn" title="設定" aria-label="設定">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
@@ -8630,7 +8937,7 @@
               </div>
 
               <button type="button" class="btn-primary ob-welcome-cta" id="ob-welcome-start-btn" onclick="obAcceptWelcomeAndStart()" disabled>
-                同意並開始
+                同意並註冊帳號
               </button>
               <button type="button" class="ob-login-link-btn" id="ob-existing-login-btn" onclick="openLoginFromOnboarding()">
                 已有帳號？立即登入
@@ -8738,10 +9045,18 @@
             <div class="ob-stagger" style="--stagger:3;">
               <input type="hidden" id="ob-bodyfat" value="">
               <label class="form-label">骨架類型</label>
-              <div class="ob-grid-3" id="ob-frame-list">
+              <div class="ob-grid-3" id="ob-frame-list" style="margin-bottom:10px;">
                 <button type="button" class="ob-pill-tile" data-frame="small" onclick="selectObFrame('small')">偏細</button>
                 <button type="button" class="ob-pill-tile active" data-frame="medium" onclick="selectObFrame('medium')">標準</button>
                 <button type="button" class="ob-pill-tile" data-frame="large" onclick="selectObFrame('large')">偏壯</button>
+              </div>
+              <label class="form-label">手腕與關節限制（可複選）</label>
+              <div class="ob-chip-wrap" id="ob-joint-chips">
+                <button type="button" class="ob-multi-chip active" data-joint="none" onclick="toggleObJointLimit('none')">無關節不適</button>
+                <button type="button" class="ob-multi-chip" data-joint="wrist" onclick="toggleObJointLimit('wrist')">手腕較幼／易痛</button>
+                <button type="button" class="ob-multi-chip" data-joint="shoulder" onclick="toggleObJointLimit('shoulder')">肩關節敏感</button>
+                <button type="button" class="ob-multi-chip" data-joint="knee" onclick="toggleObJointLimit('knee')">膝關節敏感</button>
+                <button type="button" class="ob-multi-chip" data-joint="lower_back" onclick="toggleObJointLimit('lower_back')">下背／腰部敏感</button>
               </div>
             </div>
 
@@ -9105,10 +9420,18 @@
 
           <div style="display:flex; gap:8px;">
             <button class="btn-secondary" onclick="openUpdateBodyModal()" style="flex:1; padding:8px; font-size:0.75rem;">
-              ✏️ 更新體重 / 體脂數據
+              更新體重／體脂
             </button>
             <button class="btn-secondary" onclick="openEditProfileModal()" style="flex:1; padding:8px; font-size:0.75rem;">
-              ⚙️ 編輯個人設定
+              編輯個人設定
+            </button>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <button type="button" class="btn-secondary" onclick="closeUserCenterModal(); openAuthAccountModal('login');" style="flex:1; padding:9px; font-size:0.75rem; color:#93c5fd; border-color:rgba(59,130,246,0.32);">
+              切換／登入其他帳號
+            </button>
+            <button type="button" class="btn-secondary" id="uc-logout-btn" onclick="logoutCurrentAccount()" style="flex:1; padding:9px; font-size:0.75rem; color:#fca5a5; border-color:rgba(239,68,68,0.32); background:rgba(239,68,68,0.08);">
+              登出目前帳號
             </button>
           </div>
         </div>
@@ -9160,6 +9483,122 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL 8B: INDEPENDENT ACCOUNT LOGIN & REGISTRATION MODAL -->
+  <div class="modal-overlay" id="auth-account-modal" style="z-index: 1650;">
+    <div class="modal-sheet" style="max-width: 416px; background: #0b0f18; border: 1px solid rgba(255,255,255,0.11); border-radius: 22px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.72);">
+      <div class="modal-header" style="margin-bottom: 14px; align-items:flex-start;">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:6px; margin-bottom:4px;">
+            <span class="header-brand-emblem" style="width:20px; height:20px; border-radius:6px;" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19V5h6.5a4 4 0 0 1 0 8H6"/><path d="M12.5 13 17 19"/><line x1="20" y1="8" x2="20" y2="16"/></svg>
+            </span>
+            <span style="font-size:0.72rem; font-weight:800; color:#93c5fd; letter-spacing:0.02em;">Reply 個人帳號</span>
+          </div>
+          <div class="modal-title" id="auth-modal-title" style="font-size:1.22rem; font-weight:800; color:#ffffff;">歡迎回來，請登入帳號</div>
+          <div id="auth-modal-subtitle" style="font-size:0.75rem; color:#94a3b8; margin-top:2px;">登入後自動同步你的專屬課表、飲食紀錄與教練記憶</div>
+        </div>
+        <button type="button" class="modal-close" id="auth-modal-close-btn" onclick="closeAuthAccountModal()">✕</button>
+      </div>
+
+      <div class="settings-segmented-group" style="margin-bottom: 16px;">
+        <button type="button" class="settings-segment-btn active" id="auth-tab-login" onclick="switchAuthModalTab('login')">
+          <span>登入帳號</span>
+        </button>
+        <button type="button" class="settings-segment-btn" id="auth-tab-register" onclick="switchAuthModalTab('register')">
+          <span>註冊新帳號</span>
+        </button>
+      </div>
+
+      <form id="auth-account-form" onsubmit="event.preventDefault(); submitAuthForm();" style="display:flex; flex-direction:column; gap:11px;">
+        <div id="auth-displayname-group" style="display:none;">
+          <label class="form-label" for="auth-displayname-input" style="margin-bottom:4px;">你的稱呼</label>
+          <input type="text" id="auth-displayname-input" class="search-input" placeholder="例如：Sam" autocomplete="name" style="margin-bottom:0;">
+        </div>
+        <div>
+          <label class="form-label" for="auth-username-input" style="margin-bottom:4px;">登入帳號</label>
+          <input type="text" id="auth-username-input" class="search-input" placeholder="請輸入英文、數字或 Email（如 sam01）" autocomplete="username" autocapitalize="none" spellcheck="false" style="margin-bottom:0;">
+          <div id="auth-username-hint" style="display:none; font-size:0.68rem; color:#64748b; margin-top:4px;">支援英文字母、數字、底線或 Email，至少 2 個字元</div>
+        </div>
+        <div>
+          <label class="form-label" for="auth-password-input" style="margin-bottom:4px;" id="auth-password-label">密碼</label>
+          <div class="pw-input-wrap">
+            <input type="password" id="auth-password-input" class="search-input" placeholder="請輸入密碼（至少 4 位字元）" autocomplete="current-password" style="margin-bottom:0;">
+            <button type="button" class="pw-eye-btn" onclick="togglePasswordVisibility('auth-password-input', this)" title="顯示或隱藏密碼" aria-label="顯示或隱藏密碼">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="auth-confirm-password-group" style="display:none;">
+          <label class="form-label" for="auth-confirm-password-input" style="margin-bottom:4px;">確認密碼</label>
+          <div class="pw-input-wrap">
+            <input type="password" id="auth-confirm-password-input" class="search-input" placeholder="請再次輸入相同密碼" autocomplete="new-password" style="margin-bottom:0;">
+            <button type="button" class="pw-eye-btn" onclick="togglePasswordVisibility('auth-confirm-password-input', this)" title="顯示或隱藏密碼" aria-label="顯示或隱藏密碼">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="auth-error-msg" style="display:none; font-size:0.75rem; color:#fca5a5; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.28); border-radius:10px; padding:9px 11px; line-height:1.4;"></div>
+
+        <button type="submit" class="btn-primary" id="auth-submit-btn" style="margin-top:4px; min-height:46px; font-weight:800;">
+          立即登入
+        </button>
+      </form>
+
+      <div class="auth-switch-hint" id="auth-switch-hint-row">
+        還沒有帳號？<button type="button" onclick="switchAuthModalTab('register')">立即免費註冊</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 8C: CHANGE OR BIND ACCOUNT PASSWORD MODAL -->
+  <div class="modal-overlay" id="change-password-modal" style="z-index: 1660;">
+    <div class="modal-sheet" style="max-width: 400px; background: #0b0f18; border: 1px solid rgba(255,255,255,0.11); border-radius: 22px; padding: 22px;">
+      <div class="modal-header" style="margin-bottom: 12px;">
+        <div>
+          <div style="font-size:0.7rem; font-weight:800; color:#60a5fa;">帳號安全設定</div>
+          <span class="modal-title" id="cp-modal-title" style="font-size:1.12rem;">修改登入密碼</span>
+        </div>
+        <button type="button" class="modal-close" onclick="closeChangePasswordModal()">✕</button>
+      </div>
+      <form onsubmit="event.preventDefault(); submitChangePasswordForm();" style="display:flex; flex-direction:column; gap:11px;">
+        <div>
+          <label class="form-label" for="cp-username-input" style="margin-bottom:4px;">登入帳號</label>
+          <input type="text" id="cp-username-input" class="search-input" placeholder="設定你的登入帳號（如 sam01）" autocapitalize="none" spellcheck="false" style="margin-bottom:0;">
+        </div>
+        <div id="cp-current-pw-group">
+          <label class="form-label" for="cp-current-password" style="margin-bottom:4px;">目前密碼</label>
+          <div class="pw-input-wrap">
+            <input type="password" id="cp-current-password" class="search-input" placeholder="請輸入目前密碼" autocomplete="current-password" style="margin-bottom:0;">
+            <button type="button" class="pw-eye-btn" onclick="togglePasswordVisibility('cp-current-password', this)" aria-label="顯示或隱藏密碼">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="form-label" for="cp-new-password" style="margin-bottom:4px;">新密碼</label>
+          <div class="pw-input-wrap">
+            <input type="password" id="cp-new-password" class="search-input" placeholder="請輸入新密碼（至少 4 位字元）" autocomplete="new-password" style="margin-bottom:0;">
+            <button type="button" class="pw-eye-btn" onclick="togglePasswordVisibility('cp-new-password', this)" aria-label="顯示或隱藏密碼">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="form-label" for="cp-confirm-password" style="margin-bottom:4px;">確認新密碼</label>
+          <div class="pw-input-wrap">
+            <input type="password" id="cp-confirm-password" class="search-input" placeholder="再次輸入新密碼" autocomplete="new-password" style="margin-bottom:0;">
+            <button type="button" class="pw-eye-btn" onclick="togglePasswordVisibility('cp-confirm-password', this)" aria-label="顯示或隱藏密碼">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="cp-error-msg" style="display:none; font-size:0.75rem; color:#fca5a5; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.28); border-radius:10px; padding:8px 10px;"></div>
+        <button type="submit" class="btn-primary" id="cp-submit-btn" style="margin-top:4px; min-height:44px; font-weight:800;">儲存新密碼</button>
+      </form>
     </div>
   </div>
 
@@ -9702,22 +10141,34 @@
             <div style="display:flex; align-items:center; gap:12px; background:rgba(0,0,0,0.25); padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.06);">
               <div class="user-avatar-badge" id="settings-user-avatar" style="width:46px; height:46px; font-size:1.1rem; border-radius:12px; background:#2563eb; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800;">AL</div>
               <div style="flex:1; min-width:0;">
-                <div style="display:flex; align-items:center; gap:6px;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                   <span style="font-size:1.05rem; font-weight:800; color:#fff;" id="settings-user-name">Alex</span>
-                  <span style="font-size:0.72rem; color:#93c5fd;" id="settings-user-meta">男生 · 25歲</span>
+                  <span style="font-size:0.7rem; color:#93c5fd; background:rgba(59,130,246,0.14); border:1px solid rgba(59,130,246,0.28); border-radius:999px; padding:1px 8px; font-family:monospace;" id="settings-account-username">@alex</span>
+                  <span style="font-size:0.72rem; color:#94a3b8;" id="settings-user-meta">男生 · 25歲</span>
                 </div>
-                <div style="font-size:0.74rem; color:var(--text-muted); margin-top:2px; font-variant-numeric:tabular-nums;" id="settings-user-stats">
+                <div style="font-size:0.74rem; color:var(--text-muted); margin-top:3px; font-variant-numeric:tabular-nums;" id="settings-user-stats">
                   70.0 kg · 175 cm · 15.0% · 增肌
                 </div>
               </div>
             </div>
 
-            <div style="display:flex; gap:8px; margin-top:8px;">
-              <button type="button" class="btn-secondary" onclick="openUpdateBodyModal()" style="flex:1; margin-top:0; min-height:42px; padding:9px; font-size:0.76rem;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+              <button type="button" class="btn-secondary" onclick="openUpdateBodyModal()" style="margin-top:0; min-height:42px; padding:9px; font-size:0.76rem;">
                 更新身材數據
               </button>
-              <button type="button" class="btn-secondary" onclick="openUserCenterModal()" style="flex:1; margin-top:0; min-height:42px; padding:9px; font-size:0.76rem;">
-                切換管理帳號
+              <button type="button" class="btn-secondary" id="btn-change-password" onclick="openChangePasswordModal()" style="margin-top:0; min-height:42px; padding:9px; font-size:0.76rem; color:#e2e8f0; border-color:rgba(255,255,255,0.16);">
+                修改帳號密碼
+              </button>
+              <button type="button" class="btn-secondary" id="btn-open-auth-modal" onclick="openAuthAccountModal('login', false)" style="margin-top:0; min-height:42px; padding:9px; font-size:0.76rem; color:#93c5fd; border-color:rgba(59,130,246,0.32);">
+                切換／註冊帳號
+              </button>
+              <button type="button" class="btn-secondary" id="btn-logout-account" onclick="logoutCurrentAccount()" style="margin-top:0; min-height:42px; padding:9px; font-size:0.76rem; color:#fca5a5; border-color:rgba(239,68,68,0.36); background:rgba(239,68,68,0.11); font-weight:700;">
+                登出帳號
+              </button>
+            </div>
+            <div style="margin-top:8px;">
+              <button type="button" class="btn-secondary" onclick="openUserCenterModal()" style="width:100%; margin-top:0; min-height:38px; padding:7px; font-size:0.74rem;">
+                檢視完整個人檔案與指標
               </button>
             </div>
 
@@ -10379,11 +10830,12 @@ const HoldOnCoachStore = {
     if (typeof HoldOnMemoryEngine !== 'undefined' && activeUid && activeUid !== 'guest') {
       const rulePayload = { ...cleanRule, severity: exceptionRule.severity };
       const syncPromise = (typeof HoldOnMcpClient !== 'undefined')
-        ? HoldOnMcpClient.callTool('mcp_commit_episodic_memory', { userId: activeUid, exceptionRule: rulePayload }, 'TRAINING_AGENT')
+        ? HoldOnMcpClient.callTool('mcp_commit_episodic_memory', { exceptionRule: rulePayload }, 'TRAINING_AGENT')
         : fetch(`${HoldOnMemoryEngine.getApiBase()}/api/mcp/memory`, {
             method: 'POST',
+            credentials: 'same-origin',
             headers: HoldOnMemoryEngine.getUserHeaders(activeUid),
-            body: JSON.stringify({ userId: activeUid, exceptionRule: rulePayload })
+            body: JSON.stringify({ exceptionRule: rulePayload })
           });
       syncPromise.then(() => HoldOnMemoryEngine.fetchUserContext(true)).catch(() => {});
     }
@@ -12948,6 +13400,299 @@ function getUserStorageKey(key) {
 }
 
 // ============================================================
+// OFFLINE-RESILIENT SALTED CREDENTIAL VAULT (FALLBACK WHEN SERVER OFFLINE)
+// ============================================================
+const HoldOnOfflineAuthVault = {
+  VAULT_KEY: 'reply_account_vault_v1',
+
+  _readVault() {
+    try {
+      const raw = localStorage.getItem(this.VAULT_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      return (parsed && typeof parsed === 'object' && parsed.accounts) ? parsed : { accounts: {} };
+    } catch (e) {
+      return { accounts: {} };
+    }
+  },
+
+  _writeVault(vault) {
+    try {
+      localStorage.setItem(this.VAULT_KEY, JSON.stringify(vault));
+    } catch (e) {}
+  },
+
+  async hashPassword(password, salt) {
+    const cleanSalt = salt || Math.random().toString(36).slice(2, 12);
+    const input = `${cleanSalt}::reply_v1::${password}`;
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+      const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      return `${cleanSalt}$${hex}`;
+    }
+    let h = 2166136261;
+    for (let i = 0; i < input.length; i++) {
+      h ^= input.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return `${cleanSalt}$fnv_${(h >>> 0).toString(16)}`;
+  },
+
+  async verifyPassword(password, storedHash) {
+    if (!storedHash || !storedHash.includes('$')) return false;
+    const salt = storedHash.split('$')[0];
+    const computed = await this.hashPassword(password, salt);
+    return computed === storedHash;
+  },
+
+  async mirrorCredentials(userId, username, password, userObj = null) {
+    if (!userId || !username || !password) return;
+    const uname = String(username).trim().toLowerCase();
+    const vault = this._readVault();
+    const existing = vault.accounts[userId] || {};
+    const pwHash = await this.hashPassword(password);
+    vault.accounts[userId] = {
+      ...existing,
+      userId,
+      username: uname,
+      passwordHash: pwHash,
+      user: userObj ? { ...existing.user, ...userObj, id: userId, username: uname, hasPassword: true } : (existing.user || { id: userId, username: uname, name: uname, hasPassword: true }),
+      updatedAt: new Date().toISOString()
+    };
+    this._writeVault(vault);
+  },
+
+  snapshotUserData(userId) {
+    if (!userId) return;
+    const vault = this._readVault();
+    if (!vault.accounts[userId]) return;
+    try {
+      const routinesRaw = localStorage.getItem(`holdon_${userId}_routines`);
+      const histRaw = localStorage.getItem(`holdon_${userId}_history`);
+      if (currentActiveUser && currentActiveUser.id === userId) {
+        vault.accounts[userId].user = { ...vault.accounts[userId].user, ...currentActiveUser, id: userId };
+      }
+      if (routinesRaw) vault.accounts[userId].routines = JSON.parse(routinesRaw);
+      if (histRaw) vault.accounts[userId].history = JSON.parse(histRaw);
+      this._writeVault(vault);
+    } catch (e) {}
+  },
+
+  async registerOffline(username, password, displayName) {
+    const uname = String(username || '').trim().toLowerCase();
+    const vault = this._readVault();
+    const dup = Object.values(vault.accounts).find(a => a && a.username === uname);
+    if (dup) {
+      return { ok: false, error: '此登入帳號已被註冊，請直接登入或換一個名稱。' };
+    }
+    const uid = (window.crypto && typeof window.crypto.randomUUID === 'function')
+      ? window.crypto.randomUUID()
+      : ('u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10));
+    const pwHash = await this.hashPassword(password);
+    const userObj = {
+      id: uid,
+      username: uname,
+      name: displayName || uname,
+      role: 'user',
+      hasPassword: true,
+      onboardingCompleted: false,
+      createdAt: new Date().toLocaleDateString('zh-TW')
+    };
+    vault.accounts[uid] = {
+      userId: uid,
+      username: uname,
+      passwordHash: pwHash,
+      user: userObj,
+      routines: [],
+      history: [],
+      updatedAt: new Date().toISOString()
+    };
+    this._writeVault(vault);
+    return {
+      ok: true,
+      data: {
+        success: true,
+        offlineMode: true,
+        userId: uid,
+        username: uname,
+        role: 'user',
+        token: `local_jwt_${uid}_${Date.now()}`,
+        onboardingCompleted: false,
+        user: userObj
+      }
+    };
+  },
+
+  async loginOffline(username, password) {
+    const uname = String(username || '').trim().toLowerCase();
+    const vault = this._readVault();
+    const acc = Object.values(vault.accounts).find(a => a && a.username === uname);
+    if (!acc || !(await this.verifyPassword(password, acc.passwordHash))) {
+      return { ok: false, error: '帳號或密碼錯誤，請重新確認。' };
+    }
+    return {
+      ok: true,
+      data: {
+        success: true,
+        offlineMode: true,
+        userId: acc.userId,
+        username: acc.username,
+        role: (acc.user && acc.user.role) || 'user',
+        token: `local_jwt_${acc.userId}_${Date.now()}`,
+        onboardingCompleted: Boolean(acc.user && acc.user.onboardingCompleted),
+        user: { ...(acc.user || {}), id: acc.userId, username: acc.username, hasPassword: true },
+        routines: Array.isArray(acc.routines) ? acc.routines : [],
+        history: Array.isArray(acc.history) ? acc.history : []
+      }
+    };
+  },
+
+  hydrateOfflineAccount(userId) {
+    const vault = this._readVault();
+    const acc = vault.accounts[userId];
+    if (!acc) return null;
+    const u = {
+      id: acc.userId,
+      username: acc.username,
+      name: (acc.user && acc.user.name) || acc.username,
+      role: (acc.user && acc.user.role) || 'user',
+      gender: (acc.user && acc.user.gender) || 'male',
+      age: Number((acc.user && acc.user.age) || 25),
+      height: Number((acc.user && acc.user.height) || 175),
+      weight: Number((acc.user && acc.user.weight) || 70),
+      bodyFat: (acc.user && acc.user.bodyFat) ?? null,
+      goal: (acc.user && acc.user.goal) || 'muscle',
+      experience: (acc.user && acc.user.experience) || 'intermediate',
+      frameType: (acc.user && acc.user.frameType) || 'medium',
+      weeklyDays: Number((acc.user && acc.user.weeklyDays) || 4),
+      dietStyle: (acc.user && acc.user.dietStyle) || 'eating_out',
+      dietRestrictions: (acc.user && acc.user.dietRestrictions) || [],
+      preferredLang: (acc.user && acc.user.preferredLang) || 'zh',
+      preferredQwenVoice: (acc.user && acc.user.preferredQwenVoice) || 'Qiao',
+      hasPassword: true,
+      onboardingCompleted: Boolean(acc.user && acc.user.onboardingCompleted)
+    };
+    currentActiveUser = u;
+    currentUsersList = [u];
+    saveUsersToStorage(currentUsersList);
+    localStorage.setItem('holdon_current_user_id', acc.userId);
+    userRoutines = Array.isArray(acc.routines) ? acc.routines : [];
+    localStorage.setItem(`holdon_${acc.userId}_routines`, JSON.stringify(userRoutines));
+    localStorage.setItem(`holdon_${acc.userId}_history`, JSON.stringify(Array.isArray(acc.history) ? acc.history : []));
+    updateHeaderUserDisplay();
+    loadRoutinesFromStorage();
+    renderRoutinesPage();
+    renderHistory();
+    HoldOnNutritionEngine.init();
+    HoldOnCalendarEngine.init();
+    HoldOnRecoveryEngine.init();
+    renderUserCenter();
+    if (typeof loadSettingsProfileData === 'function') loadSettingsProfileData();
+    return {
+      userId: acc.userId,
+      user: { ...u, onboarding_completed: u.onboardingCompleted ? 1 : 0, has_password: true },
+      routines: userRoutines,
+      todayWorkouts: []
+    };
+  }
+};
+window.HoldOnOfflineAuthVault = HoldOnOfflineAuthVault;
+
+// ============================================================
+// SESSION & JWT AUTHENTICATION ENGINE (UUID + TOKEN BINDING)
+// ============================================================
+const HoldOnAuth = {
+  _memToken: '',
+  _memUserId: '',
+  _memRole: 'user',
+  authTab: 'login',
+
+  getToken() {
+    if (this._memToken) return this._memToken;
+    try {
+      const sTok = sessionStorage.getItem('holdon_auth_token') || localStorage.getItem('holdon_auth_token') || '';
+      if (sTok) this._memToken = sTok;
+      return sTok;
+    } catch (e) {
+      return '';
+    }
+  },
+
+  getUserId() {
+    if (this._memUserId) return this._memUserId;
+    try {
+      return localStorage.getItem('holdon_current_user_id') || '';
+    } catch (e) {
+      return '';
+    }
+  },
+
+  getRole() {
+    if (this._memRole) return this._memRole;
+    try {
+      return sessionStorage.getItem('holdon_auth_role') || 'user';
+    } catch (e) {
+      return 'user';
+    }
+  },
+
+  setSession(userId, token, role = 'user') {
+    this._memToken = token || '';
+    this._memUserId = userId || '';
+    this._memRole = role || 'user';
+    try {
+      if (token) {
+        sessionStorage.setItem('holdon_auth_token', token);
+        localStorage.setItem('holdon_auth_token', token);
+      }
+      if (role) {
+        sessionStorage.setItem('holdon_auth_role', role);
+      }
+      if (userId) {
+        localStorage.setItem('holdon_current_user_id', userId);
+      }
+    } catch (e) {}
+  },
+
+  clearSession() {
+    this._memToken = '';
+    this._memUserId = '';
+    this._memRole = 'user';
+    try {
+      sessionStorage.removeItem('holdon_auth_token');
+      sessionStorage.removeItem('holdon_auth_role');
+      localStorage.removeItem('holdon_auth_token');
+      localStorage.removeItem('holdon_current_user_id');
+    } catch (e) {}
+  },
+
+  async ensureSessionForUser(userObj = null) {
+    if (this.getToken()) return true;
+    const apiBase = HoldOnMemoryEngine.getApiBase();
+    try {
+      const res = await fetch(`${apiBase}/api/auth/session-init`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          userId: userObj && userObj.id ? userObj.id : '',
+          name: userObj && userObj.name ? userObj.name : '學員',
+          onboardingCompleted: Boolean(userObj && userObj.onboardingCompleted)
+        })
+      });
+      if (!res.ok) return false;
+      const data = await res.json();
+      if (data && data.success && data.token && data.userId) {
+        if (userObj) userObj.id = data.userId;
+        this.setSession(data.userId, data.token, data.role || 'user');
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+};
+window.HoldOnAuth = HoldOnAuth;
+
+// ============================================================
 // USER-ISOLATED LONG-TERM MEMORY & ADMIN RBAC API CLIENT
 // ============================================================
 const HoldOnMemoryEngine = {
@@ -12959,6 +13704,12 @@ const HoldOnMemoryEngine = {
   getApiBase() {
     try {
       if (window.location && /^https?:$/i.test(window.location.protocol)) {
+        const p = String(window.location.port || '');
+        const host = String(window.location.hostname || '');
+        // When opened via VS Code Live Server (5500/5501/8080) on localhost, route API calls to backend port 3000
+        if ((host === '127.0.0.1' || host === 'localhost') && p && p !== '3000') {
+          return `http://${host}:3000`;
+        }
         return '';
       }
     } catch (e) {}
@@ -12983,18 +13734,28 @@ const HoldOnMemoryEngine = {
 
   getUserHeaders(explicitUid = null) {
     const uid = explicitUid || getCurrentUserId();
-    return {
+    const hdrs = {
       'Content-Type': 'application/json',
       'X-User-Id': uid
     };
+    const tok = HoldOnAuth.getToken();
+    if (tok) {
+      hdrs['Authorization'] = `Bearer ${tok}`;
+    }
+    return hdrs;
   },
 
   getAdminHeaders() {
-    return {
+    const hdrs = {
       'Content-Type': 'application/json',
       'X-User-Id': getCurrentUserId(),
       'X-Admin-Token': this.getAdminToken()
     };
+    const tok = HoldOnAuth.getToken();
+    if (tok) {
+      hdrs['Authorization'] = `Bearer ${tok}`;
+    }
+    return hdrs;
   },
 
   resetCache() {
@@ -13006,16 +13767,219 @@ const HoldOnMemoryEngine = {
 
   async syncUserProfile(user = currentActiveUser) {
     if (!user || !user.id) return false;
+    await HoldOnAuth.ensureSessionForUser(user);
     try {
+      const uid = user.id;
+      let hist = [];
+      try { hist = JSON.parse(localStorage.getItem(`holdon_${uid}_history`) || '[]'); } catch (e) {}
+      const routinesPayload = (typeof userRoutines !== 'undefined' && Array.isArray(userRoutines) && currentActiveUser && currentActiveUser.id === uid)
+        ? userRoutines
+        : undefined;
       const res = await fetch(`${this.getApiBase()}/api/user/sync`, {
         method: 'POST',
-        headers: this.getUserHeaders(user.id),
-        body: JSON.stringify({ user })
+        credentials: 'same-origin',
+        headers: this.getUserHeaders(uid),
+        body: JSON.stringify({
+          user,
+          routines: routinesPayload,
+          history: Array.isArray(hist) ? hist : undefined
+        })
       });
       return res.ok;
     } catch (e) {
       return false;
     }
+  },
+
+  async syncWorkoutSet(ex, setObj) {
+    const uid = getCurrentUserId();
+    if (!uid || uid === 'guest' || !ex) return;
+    await HoldOnAuth.ensureSessionForUser(currentActiveUser);
+    try {
+      await fetch(`${this.getApiBase()}/api/workouts/sync`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: this.getUserHeaders(uid),
+        body: JSON.stringify({
+          exerciseId: ex.id || 'bp',
+          exerciseName: ex.name || '訓練動作',
+          weightKg: Number((setObj && setObj.weight) || 0),
+          sets: Array.isArray(ex.sets) ? ex.sets.length : 3,
+          routineName: (currentWorkout && currentWorkout.name) ? currentWorkout.name : '',
+          status: (setObj && setObj.completed) ? 'completed' : 'active',
+          dateStr: (typeof getLocalDateStr === 'function') ? getLocalDateStr() : ''
+        })
+      });
+    } catch (e) {}
+  },
+
+  async hydrateFromBootstrap() {
+    let data = null;
+    try {
+      const res = await fetch(`${this.getApiBase()}/api/user/bootstrap`, {
+        method: 'GET',
+        credentials: 'same-origin',
+        headers: this.getUserHeaders()
+      });
+      if (!res.ok) {
+        if (res.status === 401 || res.status === 403) return null;
+        throw new Error(`Bootstrap failed (${res.status})`);
+      }
+      data = await res.json();
+    } catch (netErr) {
+      const fallbackUid = HoldOnAuth.getUserId();
+      if (fallbackUid && String(HoldOnAuth.getToken() || '').startsWith('local_jwt_') && typeof HoldOnOfflineAuthVault !== 'undefined') {
+        return HoldOnOfflineAuthVault.hydrateOfflineAccount(fallbackUid);
+      }
+      throw netErr;
+    }
+    if (!data || !data.success || !data.userId) throw new Error('Invalid bootstrap payload');
+
+    const uid = data.userId;
+    const srvUser = data.user || {};
+    // If serverless instance cold-started cleanly, merge exact same-UUID vault backup and re-sync to server
+    const vaultAcc = (typeof HoldOnOfflineAuthVault !== 'undefined') ? HoldOnOfflineAuthVault._readVault().accounts[uid] : null;
+      if (data.coldStartHydration && vaultAcc && vaultAcc.userId === uid) {
+        if (vaultAcc.user) {
+          Object.assign(srvUser, {
+            username: srvUser.username || vaultAcc.username || '',
+            has_password: true,
+            name: srvUser.name || vaultAcc.user.name || vaultAcc.username,
+            gender: vaultAcc.user.gender || srvUser.gender,
+            age: vaultAcc.user.age || srvUser.age,
+            height: vaultAcc.user.height || srvUser.height,
+            weight: vaultAcc.user.weight || srvUser.weight,
+            body_fat: vaultAcc.user.bodyFat ?? srvUser.body_fat,
+            goal: vaultAcc.user.goal || srvUser.goal,
+            experience: vaultAcc.user.experience || srvUser.experience,
+            frame_type: vaultAcc.user.frameType || srvUser.frame_type,
+            weekly_days: vaultAcc.user.weeklyDays || srvUser.weekly_days,
+            diet_style: vaultAcc.user.dietStyle || srvUser.diet_style,
+            diet_restrictions: vaultAcc.user.dietRestrictions || srvUser.diet_restrictions,
+            preferred_lang: vaultAcc.user.preferredLang || srvUser.preferred_lang,
+            preferred_voice: vaultAcc.user.preferredQwenVoice || srvUser.preferred_voice,
+            onboarding_completed: vaultAcc.user.onboardingCompleted ? 1 : (srvUser.onboarding_completed || 0)
+          });
+        }
+        if ((!Array.isArray(data.routines) || data.routines.length === 0) && Array.isArray(vaultAcc.routines)) {
+          data.routines = vaultAcc.routines;
+        }
+        if ((!Array.isArray(data.history) || data.history.length === 0) && Array.isArray(vaultAcc.history)) {
+          data.history = vaultAcc.history;
+        }
+      }
+    let dietRestrictions = [];
+    try {
+      dietRestrictions = typeof srvUser.diet_restrictions === 'string'
+        ? JSON.parse(srvUser.diet_restrictions || '[]')
+        : (Array.isArray(srvUser.dietRestrictions) ? srvUser.dietRestrictions : []);
+    } catch (e) {}
+
+    const hydratedUser = {
+      id: uid,
+      username: srvUser.username || '',
+      hasPassword: Boolean(srvUser.has_password || srvUser.username),
+      name: srvUser.name || srvUser.username || '學員',
+      role: srvUser.role === 'admin' ? 'admin' : 'user',
+      gender: srvUser.gender || 'male',
+      age: Number(srvUser.age || 25),
+      height: Number(srvUser.height || 175),
+      weight: Number(srvUser.weight || 70),
+      bodyFat: srvUser.body_fat ?? null,
+      goal: srvUser.goal || 'muscle',
+      experience: srvUser.experience || 'intermediate',
+      frameType: srvUser.frame_type || 'medium',
+      weeklyDays: Number(srvUser.weekly_days || 4),
+      dietStyle: srvUser.diet_style || 'eating_out',
+      dietRestrictions,
+      preferredLang: srvUser.preferred_lang || 'zh',
+      preferredQwenVoice: srvUser.preferred_voice || 'Qiao',
+      onboardingCompleted: Boolean(srvUser.onboarding_completed),
+      createdAt: (srvUser.updated_at || '').slice(0, 10)
+    };
+
+    currentActiveUser = hydratedUser;
+    currentUsersList = [hydratedUser];
+    saveUsersToStorage(currentUsersList);
+    localStorage.setItem('holdon_current_user_id', uid);
+
+    // Strictly hydrate ONLY this user_id's data returned from GET /api/user/bootstrap
+    const srvRoutines = Array.isArray(data.routines) ? data.routines : [];
+    const srvHistory = Array.isArray(data.history) ? data.history : [];
+    userRoutines = srvRoutines;
+    localStorage.setItem(`holdon_${uid}_routines`, JSON.stringify(srvRoutines));
+    localStorage.setItem(`holdon_${uid}_history`, JSON.stringify(srvHistory));
+
+    const todayStr = data.dateStr || (typeof getLocalDateStr === 'function' ? getLocalDateStr() : '');
+    const todayNut = data.todayNutrition || {};
+    const srvMeals = Array.isArray(todayNut.meals)
+      ? todayNut.meals.map(m => ({
+          id: `srv_meal_${m.id}`,
+          name: m.meal_name || m.mealName || '餐點',
+          calories: Number(m.calories || 0),
+          protein: Number(m.protein || 0),
+          carbs: Number(m.carbs || 0),
+          fat: Number(m.fat || 0),
+          mealType: 'lunch',
+          date: todayStr,
+          time: String(m.created_at || '').slice(11, 16)
+        }))
+      : [];
+    if (todayStr) {
+      localStorage.setItem(`holdon_${uid}_nutrition_${todayStr}`, JSON.stringify(srvMeals));
+    }
+
+    if (todayStr && data.todayRecovery) {
+      localStorage.setItem(`holdon_${uid}_recovery_${todayStr}`, JSON.stringify({
+        sleepHours: data.todayRecovery.sleepHours,
+        quality: data.todayRecovery.sleepQuality,
+        readinessScore: data.todayRecovery.readinessScore,
+        painAreas: Object.keys(data.todayRecovery.soreness || {})
+      }));
+    }
+
+    this.cachedUserId = uid;
+    this.cachedMemories = Array.isArray(data.memories) ? data.memories : [];
+    this.cachedSnapshots = Array.isArray(data.snapshots) ? data.snapshots : [];
+    this.cachedSummaryText = '';
+
+    if (data.coachProfile && typeof HoldOnCoachStore !== 'undefined') {
+      HoldOnCoachStore.saveProfile(data.coachProfile, uid);
+    } else if (typeof HoldOnCoachStore !== 'undefined') {
+      HoldOnCoachStore.saveProfile(HoldOnCoachStore.defaultProfile(uid), uid);
+    }
+
+    // Rehydrate non-welcome chat turns exclusively for this user_id (empty for fresh accounts)
+    if (typeof HoldOnAiCoach !== 'undefined') {
+      const srvConvos = Array.isArray(data.conversations) ? data.conversations : [];
+      HoldOnAiCoach.messages = srvConvos.map(c => ({
+        role: c.role === 'user' ? 'user' : 'coach',
+        text: c.text || '',
+        time: String(c.created_at || '').slice(11, 16),
+        meta: {}
+      }));
+      HoldOnAiCoach._latestSubtitle = '';
+      HoldOnAiCoach.renderChatMessages();
+    }
+
+    if (typeof HoldOnVoiceEngine !== 'undefined') {
+      HoldOnVoiceEngine.outputLang = HoldOnVoiceEngine.normalizeLang(hydratedUser.preferredLang || 'zh');
+      HoldOnVoiceEngine.updateLanguageUI();
+    }
+
+    updateHeaderUserDisplay();
+    loadRoutinesFromStorage();
+    loadCustomExercisesFromStorage();
+    renderRoutinesPage();
+    renderHistory();
+    HoldOnNutritionEngine.init();
+    HoldOnNutritionEngine.renderNutritionPage();
+    HoldOnCalendarEngine.init();
+    HoldOnRecoveryEngine.init();
+    renderUserCenter();
+    if (typeof loadSettingsProfileData === 'function') loadSettingsProfileData();
+
+    return data;
   },
 
   buildLocalSnapshotForDate(uid, dateStr) {
@@ -13287,17 +14251,14 @@ const HoldOnMemoryEngine = {
     }
 
     try {
-      // Ensure all known local users are synced to directory so coach sees every trainee
-      for (const u of (currentUsersList || [])) {
-        await fetch(`${this.getApiBase()}/api/user/sync`, {
-          method: 'POST',
-          headers: this.getUserHeaders(u.id),
-          body: JSON.stringify({ user: u })
-        }).catch(() => {});
+      // Only sync the currently authenticated user's own profile if logged in (never spoof other userIds)
+      if (currentActiveUser && HoldOnAuth.getToken()) {
+        await this.syncUserProfile(currentActiveUser).catch(() => {});
       }
 
       const res = await fetch(`${this.getApiBase()}/api/admin/users`, {
         method: 'GET',
+        credentials: 'same-origin',
         headers: this.getAdminHeaders()
       });
       if (!res.ok) {
@@ -13315,7 +14276,7 @@ const HoldOnMemoryEngine = {
         const prev = selectEl.value;
         selectEl.innerHTML = users.map(u => `
           <option value="${this.escapeHtml(u.user_id)}">
-            ${this.escapeHtml(u.name || u.user_id)} (${this.escapeHtml(u.user_id)}) · ${u.memory_count || 0} 條記憶 · ${u.chat_count || 0} 則對話
+            ${this.escapeHtml(u.name || u.username || u.user_id)} (${this.escapeHtml(u.user_id)}) · 訓練 ${u.workout_count || 0} · 飲食 ${u.diet_count || 0} · 記憶 ${u.memory_count || 0} · AI ${u.telemetry_count || 0}
           </option>
         `).join('');
         const nextId = users.some(u => u.user_id === prev) ? prev : (users[0] ? users[0].user_id : '');
@@ -13333,42 +14294,72 @@ const HoldOnMemoryEngine = {
 
   async inspectStudentAsAdmin(targetUid) {
     const boxEl = document.getElementById('admin-audit-detail-box');
+    const selectEl = document.getElementById('admin-audit-user-select');
     if (!boxEl || !targetUid) return;
+    if (selectEl && Array.from(selectEl.options || []).some(o => o.value === targetUid)) {
+      selectEl.value = targetUid;
+    }
     if (!hasCoachPrivilege()) {
       boxEl.innerHTML = '<div style="font-size:0.72rem; color:#fca5a5;">🔒 未驗證管理者身分，拒絕跨帳號讀取。</div>';
       return;
     }
 
+    const reqSeq = (this._inspectSeq = (this._inspectSeq || 0) + 1);
     boxEl.innerHTML = '<div style="font-size:0.72rem; color:#93c5fd;">讀取學員隔離資料中...</div>';
     try {
       const res = await fetch(`${this.getApiBase()}/api/admin/inspect?userId=${encodeURIComponent(targetUid)}`, {
         method: 'GET',
+        credentials: 'same-origin',
         headers: this.getAdminHeaders()
       });
+      if (reqSeq !== this._inspectSeq) return;
       if (!res.ok) {
         boxEl.innerHTML = `<div style="font-size:0.72rem; color:#fca5a5;">讀取失敗 (HTTP ${res.status})</div>`;
         return;
       }
       const data = await res.json();
+      if (reqSeq !== this._inspectSeq) return;
       const usr = data.user || { user_id: targetUid, name: targetUid };
       const mems = data.memories || [];
-      const snaps = data.snapshots || [];
+      const coachExceptions = (data.coachProfile && Array.isArray(data.coachProfile.episodicExceptions))
+        ? data.coachProfile.episodicExceptions
+        : [];
+      const workoutLogs = data.workoutLogs || [];
+      const routinesList = data.routines || [];
+      const dietLogs = data.dietLogs || [];
+      const restLogs = data.restLogs || [];
+      const teleLogs = data.telemetryLogs || [];
       const convos = data.conversations || [];
 
-      const memHtml = mems.length > 0
-        ? mems.map(m => `<div style="font-size:0.72rem; margin-bottom:4px;"><span class="memory-cat-badge">${this.escapeHtml(this.getCategoryLabel(m.category))}</span> ${this.escapeHtml(m.content || m.memory_value || '')}</div>`).join('')
-        : '<div style="font-size:0.7rem; color:#64748b;">尚無萃取長期記憶</div>';
+      const exBanHtml = coachExceptions.map(ex => `
+        <div style="font-size:0.71rem; margin-bottom:4px; color:#fca5a5;">
+          <span class="memory-cat-badge" style="background:rgba(239,68,68,0.18); color:#fca5a5;">禁用／降階</span>
+          動作 <strong>${this.escapeHtml(ex.exerciseId || '')}</strong> (${this.escapeHtml(ex.rule || 'ban')})：${this.escapeHtml(ex.reason || '')}
+        </div>
+      `).join('');
 
-      const snapHtml = snaps.length > 0
-        ? snaps.map(s => `
-          <div style="font-size:0.7rem; border-bottom:1px dashed rgba(148,163,184,0.2); padding-bottom:4px; margin-bottom:4px;">
-            <strong style="color:#34d399;">${this.escapeHtml(s.date_str)}</strong>
-            ${s.nutrition_summary ? `<div>🍽️ 飲食：${this.escapeHtml(s.nutrition_summary)}</div>` : ''}
-            ${s.workout_summary ? `<div>🏋️ 訓練：${this.escapeHtml(s.workout_summary)}</div>` : ''}
-            ${s.recovery_summary ? `<div>😴 恢復：${this.escapeHtml(s.recovery_summary)}</div>` : ''}
-          </div>
-        `).join('')
-        : '<div style="font-size:0.7rem; color:#64748b;">尚無近期三日摘要紀錄</div>';
+      const memHtml = (mems.length > 0 || coachExceptions.length > 0)
+        ? exBanHtml + mems.map(m => `<div style="font-size:0.72rem; margin-bottom:4px;"><span class="memory-cat-badge">${this.escapeHtml(this.getCategoryLabel(m.category))}</span> ${this.escapeHtml(m.content || m.memory_value || '')}</div>`).join('')
+        : '<div style="font-size:0.7rem; color:#64748b;">尚無萃取長期記憶與傷患限制</div>';
+
+      const workoutHtml = (workoutLogs.length > 0 || routinesList.length > 0)
+        ? [
+            ...routinesList.slice(0, 3).map(rt => `<div style="font-size:0.7rem; color:#bfdbfe; margin-bottom:3px;">📋 已存課表：<strong>${this.escapeHtml(rt.name || '自訂課表')}</strong>（${Array.isArray(rt.exercises) ? rt.exercises.length : 0} 動作）</div>`),
+            ...workoutLogs.slice(0, 8).map(w => `<div style="font-size:0.7rem; margin-bottom:3px;">🏋️ [${this.escapeHtml(w.record_date || '')}] <strong>${this.escapeHtml(w.exercise_name || '')}</strong> · ${w.weight_kg ?? w.top_weight ?? 0}kg × ${w.reps_max ?? w.top_reps ?? 10}下 · ${w.sets ?? w.completed_sets ?? 3} 組</div>`)
+          ].join('')
+        : '<div style="font-size:0.7rem; color:#64748b;">尚無訓練紀錄 (workout_logs)</div>';
+
+      const dietHtml = dietLogs.length > 0
+        ? dietLogs.slice(0, 6).map(d => `<div style="font-size:0.7rem; margin-bottom:3px;">🍽️ [${this.escapeHtml(d.record_date || '')}] <strong>${this.escapeHtml(d.meal_name || d.food_name || '')}</strong> · ${Math.round(d.calories || 0)} kcal (P:${Math.round(d.protein || 0)}g / C:${Math.round(d.carbs || 0)}g / F:${Math.round(d.fat || 0)}g)</div>`).join('')
+        : '<div style="font-size:0.7rem; color:#64748b;">尚無飲食紀錄 (diet_logs)</div>';
+
+      const restHtml = restLogs.length > 0
+        ? restLogs.slice(0, 5).map(r => `<div style="font-size:0.7rem; margin-bottom:3px;">😴 [${this.escapeHtml(r.record_date || '')}] 睡眠 <strong>${r.sleep_hours ?? '--'}h</strong> · 準備度 <strong>${r.readiness_score ?? '--'}</strong> 分</div>`).join('')
+        : '<div style="font-size:0.7rem; color:#64748b;">尚無休息與恢復紀錄 (rest_logs)</div>';
+
+      const teleHtml = teleLogs.length > 0
+        ? teleLogs.slice(0, 6).map(t => `<div style="font-size:0.69rem; margin-bottom:3px; line-height:1.35;"><span style="font-family:monospace; color:#38bdf8;">${this.escapeHtml(String(t.trace_id || '').slice(0, 12))}</span> · <strong>${this.escapeHtml(t.detected_intent || '--')}</strong> · MCP:[${this.escapeHtml((t.mcp_tools_called || []).join(', ') || '無')}]${t.system2_intervened ? ' · <span style="color:#fbbf24;">S2護欄</span>' : ''} · ${Math.round(t.e2e_latency_ms || 0)}ms</div>`).join('')
+        : '<div style="font-size:0.7rem; color:#64748b;">尚無 AI 執行紀錄 (telemetry_logs)</div>';
 
       const convoHtml = convos.length > 0
         ? convos.slice(-8).map(c => `
@@ -13377,21 +14368,36 @@ const HoldOnMemoryEngine = {
             ${this.escapeHtml(c.text || c.content || '')}
           </div>
         `).join('')
-        : '<div style="font-size:0.7rem; color:#64748b;">尚無對話紀錄</div>';
+        : '<div style="font-size:0.7rem; color:#64748b;">尚無對話紀錄 (chat_history)</div>';
 
       boxEl.innerHTML = `
-        <div class="admin-inspect-block">
-          <div style="font-size:0.76rem; font-weight:800; color:#fbbf24; margin-bottom:4px;">
-            👤 ${this.escapeHtml(usr.name || targetUid)} (${this.escapeHtml(usr.user_id)}) · ${this.escapeHtml(usr.goal || 'muscle')} · ${usr.weight || '--'}kg
+        <div class="admin-inspect-block" data-inspected-uid="${this.escapeHtml(usr.user_id || targetUid)}">
+          <div style="font-size:0.76rem; font-weight:800; color:#fbbf24; margin-bottom:2px;">
+            👤 ${this.escapeHtml(usr.name || targetUid)} · 帳號 ${this.escapeHtml(usr.username || '--')} · 角色 ${this.escapeHtml(usr.role || 'user')}
+          </div>
+          <div style="font-size:0.68rem; color:#94a3b8; font-family:monospace;">
+            UUID: ${this.escapeHtml(usr.user_id || targetUid)} · 目標 ${this.escapeHtml(usr.goal || 'muscle')} · ${usr.weight || '--'}kg
           </div>
         </div>
         <div class="admin-inspect-block">
-          <div style="font-size:0.72rem; font-weight:700; color:#93c5fd; margin-bottom:4px;">🧠 長期記憶摘要 (${mems.length})</div>
+          <div style="font-size:0.72rem; font-weight:700; color:#60a5fa; margin-bottom:4px;">🏋️ 訓練課表與組數紀錄 (${workoutLogs.length})</div>
+          ${workoutHtml}
+        </div>
+        <div class="admin-inspect-block">
+          <div style="font-size:0.72rem; font-weight:700; color:#34d399; margin-bottom:4px;">🍽️ 飲食紀錄 (${dietLogs.length})</div>
+          ${dietHtml}
+        </div>
+        <div class="admin-inspect-block">
+          <div style="font-size:0.72rem; font-weight:700; color:#c084fc; margin-bottom:4px;">😴 休息與恢復紀錄 (${restLogs.length})</div>
+          ${restHtml}
+        </div>
+        <div class="admin-inspect-block">
+          <div style="font-size:0.72rem; font-weight:700; color:#93c5fd; margin-bottom:4px;">🧠 專屬傷患與長期記憶 (${mems.length + coachExceptions.length})</div>
           ${memHtml}
         </div>
         <div class="admin-inspect-block">
-          <div style="font-size:0.72rem; font-weight:700; color:#34d399; margin-bottom:4px;">📊 近期訓練／飲食／休息數據 (${snaps.length})</div>
-          ${snapHtml}
+          <div style="font-size:0.72rem; font-weight:700; color:#38bdf8; margin-bottom:4px;">⚡ AI 執行與 MCP 紀錄 (${teleLogs.length})</div>
+          ${teleHtml}
         </div>
         <div class="admin-inspect-block">
           <div style="font-size:0.72rem; font-weight:700; color:#e2e8f0; margin-bottom:4px;">💬 最近對話稽核 (${convos.length})</div>
@@ -13687,10 +14693,30 @@ const HoldOnAdminTelemetry = {
 };
 window.HoldOnAdminTelemetry = HoldOnAdminTelemetry;
 
-// Initialize Multi-User System
+// Initialize Multi-User System (Strict Session + Bootstrap Hydration)
 function initMultiUserSystem() {
   currentUsersList = getUsersFromStorage();
-  
+  const existingTok = (typeof HoldOnAuth !== 'undefined') ? HoldOnAuth.getToken() : '';
+
+  // If we already hold an authenticated JWT session, hydrate directly from authoritative GET /api/user/bootstrap
+  if (existingTok && typeof HoldOnMemoryEngine !== 'undefined') {
+    const activeUid = getCurrentUserId();
+    currentActiveUser = currentUsersList.find(u => u.id === activeUid) || currentUsersList[0] || null;
+    if (currentActiveUser) updateHeaderUserDisplay();
+    HoldOnMemoryEngine.hydrateFromBootstrap().then(boot => {
+      if (!boot) {
+        performHardStateReset();
+        openOnboardingModal(true);
+        return;
+      }
+      if (currentActiveUser && currentActiveUser.onboardingCompleted === false) {
+        isEditingExistingProfile = true;
+        openOnboardingModal(true);
+      }
+    });
+    return;
+  }
+
   // Legacy migration: If holdon_users doesn't exist but old ironflow_routines exists
   if (currentUsersList.length === 0) {
     const legacyRoutines = localStorage.getItem('ironflow_routines');
@@ -13698,7 +14724,7 @@ function initMultiUserSystem() {
       const defaultUser = {
         id: 'u_' + Date.now(),
         name: '教練 (Coach)',
-        role: 'coach',
+        role: 'user',
         gender: 'male',
         age: 26,
         height: 175,
@@ -13706,23 +14732,16 @@ function initMultiUserSystem() {
         bodyFat: 15.0,
         goal: 'muscle',
         experience: 'intermediate',
+        onboardingCompleted: true,
         createdAt: new Date().toLocaleDateString('zh-HK')
       };
       currentUsersList = [defaultUser];
       saveUsersToStorage(currentUsersList);
       localStorage.setItem('holdon_current_user_id', defaultUser.id);
-      
       localStorage.setItem(`holdon_${defaultUser.id}_routines`, legacyRoutines);
-      const legHistory = localStorage.getItem('ironflow_history');
-      if (legHistory) localStorage.setItem(`holdon_${defaultUser.id}_history`, legHistory);
-      const legPrs = localStorage.getItem('ironflow_prs');
-      if (legPrs) localStorage.setItem(`holdon_${defaultUser.id}_prs`, legPrs);
-      const legCustom = localStorage.getItem('ironflow_custom_exercises');
-      if (legCustom) localStorage.setItem(`holdon_${defaultUser.id}_custom_exercises`, legCustom);
     }
   }
 
-  // If still empty (first time launch / new user) or incomplete onboarding
   if (currentUsersList.length === 0) {
     setTimeout(() => {
       if (currentUsersList.length === 0 && (!currentActiveUser || !currentActiveUser.onboardingCompleted)) {
@@ -13730,21 +14749,12 @@ function initMultiUserSystem() {
       }
     }, 120);
   } else {
-    // Ensure all users have RBAC roles
-    let hasRoleChanges = false;
-    currentUsersList.forEach((u, idx) => {
-      if (!u.role) {
-        u.role = idx === 0 ? 'coach' : 'trainee';
-        hasRoleChanges = true;
-      }
-    });
-    if (hasRoleChanges) saveUsersToStorage(currentUsersList);
-
     const activeUid = getCurrentUserId();
     currentActiveUser = currentUsersList.find(u => u.id === activeUid) || currentUsersList[0];
     if (currentActiveUser && currentActiveUser.onboardingCompleted === false) {
       setTimeout(() => {
         if (currentActiveUser && currentActiveUser.onboardingCompleted === false) {
+          isEditingExistingProfile = true;
           openOnboardingModal(true);
         }
       }, 120);
@@ -13755,30 +14765,47 @@ function initMultiUserSystem() {
       if (currentActiveUser.experience) activeRecommendedTier = currentActiveUser.experience;
     }
     updateHeaderUserDisplay();
-    setTimeout(() => {
-      if (typeof HoldOnMemoryEngine !== 'undefined') {
-        HoldOnMemoryEngine.syncRecentSnapshots().then(() => HoldOnMemoryEngine.fetchUserContext(true)).then(() => {
-          if (typeof loadSettingsProfileData === 'function') loadSettingsProfileData();
-        });
+    setTimeout(async () => {
+      if (typeof HoldOnMemoryEngine !== 'undefined' && currentActiveUser) {
+        await HoldOnAuth.ensureSessionForUser(currentActiveUser);
+        await HoldOnMemoryEngine.syncUserProfile(currentActiveUser);
+        await HoldOnMemoryEngine.hydrateFromBootstrap();
       }
-    }, 300);
+    }, 200);
+  }
+}
+
+function handleHeaderAccountClick() {
+  if (!HoldOnAuth.getToken() || !currentActiveUser) {
+    openAuthAccountModal('login', false);
+    return;
+  }
+  openSettingsPage();
+  if (typeof switchSettingsCategory === 'function') {
+    switchSettingsCategory('account');
   }
 }
 
 function updateHeaderUserDisplay() {
-  if (!currentActiveUser) return;
+  const pillEl = document.getElementById('header-account-pill');
   const nameEl = document.getElementById('header-user-name');
   const avatarEl = document.getElementById('header-user-avatar');
   const navLabel = document.getElementById('nav-user-label');
+  if (!currentActiveUser || !HoldOnAuth.getToken()) {
+    if (pillEl) pillEl.classList.add('is-logged-out');
+    if (nameEl) nameEl.innerText = '登入 / 註冊';
+    if (avatarEl) avatarEl.innerText = 'R';
+    return;
+  }
+  if (pillEl) pillEl.classList.remove('is-logged-out');
   const isCoach = (typeof hasCoachPrivilege === 'function') && hasCoachPrivilege();
+  const disp = String(currentActiveUser.name || currentActiveUser.username || '學員').trim();
 
   if (nameEl) {
-    nameEl.innerText = isCoach 
-      ? `👑 ${currentActiveUser.name} (教練)` 
-      : `${currentActiveUser.name} (${currentActiveUser.weight || 70}kg)`;
+    nameEl.innerText = isCoach ? `${disp} · 管理` : disp;
   }
   if (avatarEl) {
-    avatarEl.innerText = isCoach ? '👑' : (currentActiveUser.gender === 'female' ? '👩' : '👨');
+    avatarEl.innerText = isCoach ? '👑' : (disp.slice(0, 1).toUpperCase() || 'U');
   }
   if (navLabel) {
     navLabel.innerText = isCoach ? '教練中心' : '個人檔案';
@@ -13790,6 +14817,7 @@ const obState = {
   totalSteps: 7,
   isFirstLaunch: false,
   frameType: 'medium',
+  jointLimits: ['none'],
   weeklyDays: 4,
   dietStyle: 'eating_out',
   dietRestrictions: ['none'],
@@ -13871,6 +14899,8 @@ function updateObWelcomeCta() {
   const btn = document.getElementById('ob-welcome-start-btn');
   if (btn) {
     btn.disabled = !(c1 && c1.checked && c2 && c2.checked);
+    const hasAccount = Boolean(typeof HoldOnAuth !== 'undefined' && HoldOnAuth.getToken() && currentActiveUser && (currentActiveUser.hasPassword || currentActiveUser.username));
+    btn.innerText = hasAccount ? '同意並繼續設定' : '同意並註冊帳號';
   }
 }
 
@@ -13878,6 +14908,12 @@ function obAcceptWelcomeAndStart() {
   const c1 = document.getElementById('ob-agree-terms');
   const c2 = document.getElementById('ob-agree-safety');
   if (!(c1 && c1.checked && c2 && c2.checked)) return;
+  const hasAccount = Boolean(typeof HoldOnAuth !== 'undefined' && HoldOnAuth.getToken() && currentActiveUser && (currentActiveUser.hasPassword || currentActiveUser.username));
+  if (!hasAccount && typeof openAuthAccountModal === 'function') {
+    closeOnboardingModal(false);
+    openAuthAccountModal('register', true, { fromOnboardingConsent: true });
+    return;
+  }
   obGoToStep(2);
 }
 
@@ -13895,7 +14931,13 @@ function closeObLegalDrawer() {
 }
 
 function openLoginFromOnboarding() {
-  if (typeof openUserCenterModal === 'function') {
+  const obEl = document.getElementById('onboarding-modal');
+  if (obEl && obEl.classList.contains('active')) {
+    closeOnboardingModal(false);
+  }
+  if (typeof openAuthAccountModal === 'function') {
+    openAuthAccountModal('login', false);
+  } else if (typeof openUserCenterModal === 'function') {
     openUserCenterModal();
   }
 }
@@ -13998,6 +15040,25 @@ function selectObFrame(frame) {
   obState.frameType = (frame === 'small' || frame === 'large') ? frame : 'medium';
   document.querySelectorAll('#ob-frame-list [data-frame]').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-frame') === obState.frameType);
+  });
+}
+
+function toggleObJointLimit(key) {
+  let list = [...(obState.jointLimits || [])];
+  if (key === 'none') {
+    list = ['none'];
+  } else {
+    list = list.filter(x => x !== 'none');
+    if (list.includes(key)) {
+      list = list.filter(x => x !== key);
+    } else {
+      list.push(key);
+    }
+    if (list.length === 0) list = ['none'];
+  }
+  obState.jointLimits = list;
+  document.querySelectorAll('#ob-joint-chips [data-joint]').forEach(chip => {
+    chip.classList.toggle('active', list.includes(chip.getAttribute('data-joint')));
   });
 }
 
@@ -14235,20 +15296,23 @@ function closeModalWithMotion(modalId, callback) {
   }, dur);
 }
 
-// Global backdrop tap to dismiss modal with drawer animation
+// Global backdrop tap to dismiss modal with drawer animation (except forced Auth Gate)
 document.addEventListener('click', function(e) {
   if (e.target && e.target.classList && e.target.classList.contains('modal-overlay') && e.target.classList.contains('active')) {
+    if (e.target.id === 'auth-account-modal' && _authModalForceRequired) {
+      return;
+    }
     closeModalWithMotion(e.target);
   }
 });
 
-function openOnboardingModal(isFirstLaunch = false) {
-  isEditingExistingProfile = false;
+function openOnboardingModal(isFirstLaunch = false, keepExistingUser = false) {
+  isEditingExistingProfile = Boolean(keepExistingUser && currentActiveUser);
   obState.isFirstLaunch = isFirstLaunch;
   const closeBtn = document.getElementById('onboarding-close-btn');
   if (closeBtn) closeBtn.style.display = isFirstLaunch ? 'none' : 'inline-flex';
 
-  document.getElementById('ob-name').value = '';
+  document.getElementById('ob-name').value = (isEditingExistingProfile && currentActiveUser && currentActiveUser.name) ? currentActiveUser.name : '';
   document.getElementById('ob-age').value = '25';
   document.getElementById('ob-height').value = '175';
   document.getElementById('ob-weight').value = '70';
@@ -14257,6 +15321,10 @@ function openOnboardingModal(isFirstLaunch = false) {
 
   selectGender('male');
   selectObFrame('medium');
+  obState.jointLimits = ['none'];
+  document.querySelectorAll('#ob-joint-chips [data-joint]').forEach(c => {
+    c.classList.toggle('active', c.getAttribute('data-joint') === 'none');
+  });
   selectObWeeklyDays(4);
   selectExperience('intermediate', false);
   selectGoal('muscle', false);
@@ -14314,7 +15382,7 @@ function closeOnboardingModal(ceremonial = false) {
   } catch (e) {}
 }
 
-function submitOnboardingProfile() {
+async function submitOnboardingProfile() {
   const name = document.getElementById('ob-name').value.trim();
   if (!name) {
     obGoToStep(3);
@@ -14338,6 +15406,7 @@ function submitOnboardingProfile() {
     ? HoldOnVoiceEngine.getMappedQwenVoice(prefLang, prefGender)
     : { id: 'Qiao' };
   const cleanRestrictions = (obState.dietRestrictions || []).filter(r => r !== 'none');
+  const cleanJointLimits = (obState.jointLimits || []).filter(j => j !== 'none');
 
   if (isEditingExistingProfile && currentActiveUser) {
     currentActiveUser.name = name;
@@ -14349,6 +15418,7 @@ function submitOnboardingProfile() {
     currentActiveUser.experience = exp;
     currentActiveUser.goal = goal;
     currentActiveUser.frameType = obState.frameType;
+    currentActiveUser.jointLimits = cleanJointLimits;
     currentActiveUser.weeklyDays = obState.weeklyDays;
     currentActiveUser.dietStyle = obState.dietStyle;
     currentActiveUser.dietRestrictions = cleanRestrictions;
@@ -14357,7 +15427,11 @@ function submitOnboardingProfile() {
     currentActiveUser.preferredQwenVoice = mappedVoice.id;
     currentActiveUser.onboardingCompleted = true;
 
+    const existingIdx = currentUsersList.findIndex(u => u.id === currentActiveUser.id);
+    if (existingIdx >= 0) currentUsersList[existingIdx] = currentActiveUser;
+    else currentUsersList = [currentActiveUser];
     saveUsersToStorage(currentUsersList);
+
     if (typeof HoldOnVoiceEngine !== 'undefined') {
       HoldOnVoiceEngine.outputLang = prefLang;
       HoldOnVoiceEngine.neuralGender = prefGender;
@@ -14368,8 +15442,12 @@ function submitOnboardingProfile() {
     updateHeaderUserDisplay();
     closeOnboardingModal(true);
     renderUserCenter();
+    if (typeof HoldOnOfflineAuthVault !== 'undefined') {
+      HoldOnOfflineAuthVault.snapshotUserData(currentActiveUser.id);
+    }
     if (typeof HoldOnMemoryEngine !== 'undefined') {
-      HoldOnMemoryEngine.syncUserProfile(currentActiveUser).then(() => HoldOnMemoryEngine.fetchUserContext(true));
+      await HoldOnMemoryEngine.syncUserProfile(currentActiveUser).catch(() => {});
+      await HoldOnMemoryEngine.hydrateFromBootstrap().catch(() => {});
     }
     if (typeof loadSettingsProfileData === 'function') loadSettingsProfileData();
     if (typeof selectRecommendedTier === 'function') selectRecommendedTier(exp);
@@ -14379,10 +15457,14 @@ function submitOnboardingProfile() {
     return;
   }
 
+  const fallbackUuid = (window.crypto && typeof window.crypto.randomUUID === 'function')
+    ? window.crypto.randomUUID()
+    : ('u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8));
+
   const newUser = {
-    id: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    id: fallbackUuid,
     name: name,
-    role: currentUsersList.length === 0 ? 'coach' : 'trainee',
+    role: 'user',
     gender: selectedGenderForOnboarding,
     age: age,
     height: height,
@@ -14391,6 +15473,7 @@ function submitOnboardingProfile() {
     experience: exp,
     goal: goal,
     frameType: obState.frameType,
+    jointLimits: cleanJointLimits,
     weeklyDays: obState.weeklyDays,
     dietStyle: obState.dietStyle,
     dietRestrictions: cleanRestrictions,
@@ -14401,8 +15484,14 @@ function submitOnboardingProfile() {
     createdAt: new Date().toLocaleDateString('zh-HK')
   };
 
-  currentUsersList.push(newUser);
+  if (typeof HoldOnAuth !== 'undefined') {
+    await HoldOnAuth.ensureSessionForUser(newUser);
+  }
+
+  currentUsersList = [newUser];
+  currentActiveUser = newUser;
   saveUsersToStorage(currentUsersList);
+  localStorage.setItem('holdon_current_user_id', newUser.id);
 
   if (typeof HoldOnVoiceEngine !== 'undefined') {
     HoldOnVoiceEngine.outputLang = prefLang;
@@ -14413,10 +15502,546 @@ function submitOnboardingProfile() {
 
   switchUser(newUser.id, true);
   if (typeof HoldOnMemoryEngine !== 'undefined') {
-    HoldOnMemoryEngine.syncUserProfile(newUser).then(() => HoldOnMemoryEngine.fetchUserContext(true));
+    await HoldOnMemoryEngine.syncUserProfile(newUser);
+    await HoldOnMemoryEngine.hydrateFromBootstrap();
   }
   closeOnboardingModal(true);
   switchTab('workout');
+}
+
+// ============================================================
+// HARD STATE RESET & INDEPENDENT ACCOUNT AUTH LIFECYCLE
+// ============================================================
+function performHardStateReset(prevUid = null) {
+  // 1. Mandatory Zustand Store Hard Reset: useCoachStore + useVoiceOrbStore
+  if (typeof useCoachStore !== 'undefined' && useCoachStore.getState && typeof useCoachStore.getState().resetAll === 'function') {
+    useCoachStore.getState().resetAll();
+  }
+  if (typeof useVoiceOrbStore !== 'undefined' && useVoiceOrbStore.getState && typeof useVoiceOrbStore.getState().resetAll === 'function') {
+    useVoiceOrbStore.getState().resetAll();
+  }
+
+  // 2. Stop active workout session, rest timer, speech synthesis, and Floating Orb
+  clearTimeout(window._routineSyncDebounce);
+  if (workoutTimer) {
+    clearInterval(workoutTimer);
+    workoutTimer = null;
+  }
+  currentWorkout = null;
+  const finishBtn = document.getElementById('finish-btn');
+  if (finishBtn) finishBtn.style.display = 'none';
+  if (typeof stopRestTimer === 'function') stopRestTimer();
+  if (typeof HoldOnVoiceEngine !== 'undefined' && typeof HoldOnVoiceEngine.stopSpeaking === 'function') {
+    try { HoldOnVoiceEngine.stopSpeaking(); } catch (e) {}
+  }
+  if (typeof FloatingAIOrb !== 'undefined' && typeof FloatingAIOrb.resetOrbPositionAndState === 'function') {
+    FloatingAIOrb.resetOrbPositionAndState();
+  }
+
+  // 3. Reset in-memory caches (MemoryEngine, CoachStore, AiCoach messages, Routines)
+  userRoutines = [];
+  userCustomExercises = [];
+  if (typeof HoldOnMemoryEngine !== 'undefined') {
+    HoldOnMemoryEngine.resetCache();
+    HoldOnMemoryEngine.setAdminToken('');
+  }
+  if (typeof HoldOnCoachStore !== 'undefined') {
+    HoldOnCoachStore.currentProfile = null;
+  }
+  if (typeof HoldOnAiCoach !== 'undefined') {
+    clearTimeout(HoldOnAiCoach._setCompletedTimer);
+    HoldOnAiCoach.isProcessing = false;
+    HoldOnAiCoach.messages = [];
+    if (typeof HoldOnAiCoach.renderChatMessages === 'function') {
+      HoldOnAiCoach.renderChatMessages();
+    }
+    if (typeof HoldOnAiCoach.updateBarSpeech === 'function') {
+      HoldOnAiCoach.updateBarSpeech('「準備就緒！隨時點擊懸浮光球開始專屬訓練。」');
+    }
+  }
+  if (typeof HoldOnAuth !== 'undefined') {
+    HoldOnAuth.clearSession();
+  }
+
+  // 4. Purge all user-bound localStorage keys (workouts, timers, chat, orb position, profiles)
+  const preserveKeys = new Set(['holdon_theme', 'holdon_font_size', 'holdon_stt_mode']);
+  try {
+    const keysToRemove = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && (k.startsWith('holdon_') || k.startsWith('ironflow_')) && !preserveKeys.has(k)) {
+        keysToRemove.push(k);
+      }
+    }
+    keysToRemove.forEach(k => localStorage.removeItem(k));
+  } catch (e) {}
+}
+window.performHardStateReset = performHardStateReset;
+
+async function logoutCurrentAccount() {
+  const prevUid = getCurrentUserId();
+  if (prevUid && typeof HoldOnOfflineAuthVault !== 'undefined') {
+    HoldOnOfflineAuthVault.snapshotUserData(prevUid);
+  }
+  try {
+    const apiBase = (typeof HoldOnMemoryEngine !== 'undefined') ? HoldOnMemoryEngine.getApiBase() : '';
+    await fetch(`${apiBase}/api/auth/logout`, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: (typeof HoldOnMemoryEngine !== 'undefined') ? HoldOnMemoryEngine.getUserHeaders(prevUid) : { 'Content-Type': 'application/json' }
+    });
+  } catch (e) {}
+
+  performHardStateReset(prevUid);
+  currentActiveUser = null;
+  currentUsersList = [];
+
+  if (typeof closeUserCenterModal === 'function') closeUserCenterModal();
+  if (typeof closeChangePasswordModal === 'function') closeChangePasswordModal();
+  updateHeaderUserDisplay();
+  if (typeof renderRoutinesPage === 'function') renderRoutinesPage();
+  if (typeof renderHistory === 'function') renderHistory();
+  if (typeof HoldOnNutritionEngine !== 'undefined') HoldOnNutritionEngine.init();
+  if (typeof HoldOnCalendarEngine !== 'undefined') HoldOnCalendarEngine.init();
+  if (typeof HoldOnRecoveryEngine !== 'undefined') HoldOnRecoveryEngine.init();
+  if (typeof loadSettingsProfileData === 'function') loadSettingsProfileData();
+
+  switchTab('workout');
+  openAuthAccountModal('login', true);
+  if (typeof showSafetyBanner === 'function') {
+    showSafetyBanner('✓ 已安全登出帳號，本地快取已清除', 'info');
+  }
+}
+window.logoutCurrentAccount = logoutCurrentAccount;
+
+let _authModalMode = 'login';
+let _authModalForceRequired = false;
+let _authFromOnboardingConsent = false;
+
+function togglePasswordVisibility(inputId, btnEl) {
+  const inp = document.getElementById(inputId);
+  if (!inp) return;
+  const toText = inp.type === 'password';
+  inp.type = toText ? 'text' : 'password';
+  if (btnEl) {
+    btnEl.style.color = toText ? '#60a5fa' : '#94a3b8';
+    btnEl.innerHTML = toText
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  }
+}
+
+function resetPasswordFieldsVisibility(ids = []) {
+  ids.forEach(id => {
+    const inp = document.getElementById(id);
+    if (inp) {
+      inp.type = 'password';
+      const btn = inp.parentElement ? inp.parentElement.querySelector('.pw-eye-btn') : null;
+      if (btn) {
+        btn.style.color = '#94a3b8';
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+      }
+    }
+  });
+}
+
+function switchAuthModalTab(tab = 'login') {
+  _authModalMode = tab === 'register' ? 'register' : 'login';
+  const isReg = _authModalMode === 'register';
+  const btnLogin = document.getElementById('auth-tab-login');
+  const btnReg = document.getElementById('auth-tab-register');
+  const titleEl = document.getElementById('auth-modal-title');
+  const subEl = document.getElementById('auth-modal-subtitle');
+  const dispWrap = document.getElementById('auth-displayname-group') || document.getElementById('auth-display-name-wrap');
+  const uHint = document.getElementById('auth-username-hint');
+  const pwLabel = document.getElementById('auth-password-label');
+  const pwInput = document.getElementById('auth-password-input');
+  const confirmWrap = document.getElementById('auth-confirm-password-group');
+  const submitBtn = document.getElementById('auth-submit-btn');
+  const switchRow = document.getElementById('auth-switch-hint-row');
+  const errEl = document.getElementById('auth-error-msg');
+
+  if (btnLogin) btnLogin.classList.toggle('active', !isReg);
+  if (btnReg) btnReg.classList.toggle('active', isReg);
+  if (titleEl) titleEl.innerText = isReg ? '建立你的專屬帳號' : '歡迎回來，請登入帳號';
+  if (subEl) subEl.innerText = isReg
+    ? '設定帳號與密碼，所有課表、飲食與教練記憶將獨立加密保存'
+    : '輸入你的帳號與密碼，立即載入專屬課表與訓練紀錄';
+  if (dispWrap) dispWrap.style.display = isReg ? 'block' : 'none';
+  if (uHint) uHint.style.display = isReg ? 'block' : 'none';
+  if (pwLabel) pwLabel.innerText = isReg ? '設定密碼' : '登入密碼';
+  if (pwInput) pwInput.setAttribute('autocomplete', isReg ? 'new-password' : 'current-password');
+  if (confirmWrap) confirmWrap.style.display = isReg ? 'block' : 'none';
+  if (submitBtn) submitBtn.innerText = isReg ? '完成註冊，開始個人化設定' : '立即登入';
+  if (switchRow) {
+    switchRow.innerHTML = isReg
+      ? '已經有帳號？<button type="button" onclick="switchAuthModalTab(\'login\')">直接登入</button>'
+      : '還沒有帳號？<button type="button" onclick="switchAuthModalTab(\'register\')">立即免費註冊</button>';
+  }
+  if (errEl) {
+    errEl.style.display = 'none';
+    errEl.innerText = '';
+  }
+}
+
+function openAuthAccountModal(tab = 'login', forceRequired = false, opts = {}) {
+  _authModalForceRequired = Boolean(forceRequired);
+  _authFromOnboardingConsent = Boolean(opts && opts.fromOnboardingConsent);
+  const modalEl = document.getElementById('auth-account-modal');
+  const closeBtn = document.getElementById('auth-modal-close-btn');
+  if (modalEl) modalEl.classList.toggle('is-required-gate', _authModalForceRequired);
+  if (closeBtn) closeBtn.style.display = _authModalForceRequired ? 'none' : 'inline-flex';
+
+  const uIn = document.getElementById('auth-username-input');
+  const pIn = document.getElementById('auth-password-input');
+  const cIn = document.getElementById('auth-confirm-password-input');
+  const dIn = document.getElementById('auth-displayname-input');
+  if (uIn) uIn.value = '';
+  if (pIn) pIn.value = '';
+  if (cIn) cIn.value = '';
+  if (dIn) dIn.value = '';
+  resetPasswordFieldsVisibility(['auth-password-input', 'auth-confirm-password-input']);
+
+  switchAuthModalTab(tab);
+  openModalWithMotion('auth-account-modal');
+  setTimeout(() => {
+    const focusEl = (tab === 'register' && dIn) ? dIn : uIn;
+    if (focusEl) focusEl.focus();
+  }, 140);
+}
+
+function closeAuthAccountModal() {
+  if (_authModalForceRequired && (!HoldOnAuth.getToken() || !currentActiveUser)) return;
+  const modalEl = document.getElementById('auth-account-modal');
+  if (modalEl) modalEl.classList.remove('is-required-gate');
+  closeModalWithMotion('auth-account-modal');
+}
+
+async function submitAuthForm() {
+  const uIn = document.getElementById('auth-username-input');
+  const pIn = document.getElementById('auth-password-input');
+  const cIn = document.getElementById('auth-confirm-password-input');
+  const dIn = document.getElementById('auth-displayname-input');
+  const errEl = document.getElementById('auth-error-msg');
+  const submitBtn = document.getElementById('auth-submit-btn');
+  const showErr = (msg) => {
+    if (errEl) {
+      errEl.innerText = msg;
+      errEl.style.display = 'block';
+    }
+  };
+
+  const isReg = _authModalMode === 'register';
+  const username = uIn ? uIn.value.trim().toLowerCase() : '';
+  const password = pIn ? pIn.value : '';
+  const confirmVal = cIn ? cIn.value : '';
+  const displayName = dIn ? dIn.value.trim() : '';
+
+  if (!username || username.length < 2) {
+    showErr('請輸入至少 2 個字元的登入帳號（英文字母、數字或 Email）。');
+    if (uIn) uIn.focus();
+    return;
+  }
+  if (!/^[a-z0-9_.@\-]+$/.test(username)) {
+    showErr('登入帳號僅支援英文字母、數字、底線、點號或 Email 格式。');
+    if (uIn) uIn.focus();
+    return;
+  }
+  if (!password || password.length < 4) {
+    showErr('密碼長度至少需要 4 個字元。');
+    if (pIn) pIn.focus();
+    return;
+  }
+  if (isReg && cIn && cIn.offsetParent !== null && confirmVal !== password) {
+    showErr(confirmVal ? '兩次輸入的密碼不一致，請重新確認。' : '請再次輸入確認密碼以確保無誤。');
+    cIn.focus();
+    return;
+  }
+
+  if (submitBtn) submitBtn.disabled = true;
+  if (errEl) errEl.style.display = 'none';
+
+  try {
+    // Snapshot previous account's offline vault if needed, then Hard-Reset previous frontend state
+    const prevUid = getCurrentUserId();
+    if (prevUid && typeof HoldOnOfflineAuthVault !== 'undefined') {
+      HoldOnOfflineAuthVault.snapshotUserData(prevUid);
+    }
+    performHardStateReset(prevUid);
+
+    const apiBase = (typeof HoldOnMemoryEngine !== 'undefined') ? HoldOnMemoryEngine.getApiBase() : '';
+    const endpoint = isReg ? '/api/auth/register' : '/api/auth/login';
+    let data = null;
+
+    try {
+      const res = await fetch(`${apiBase}${endpoint}`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username,
+          password,
+          displayName: displayName || username
+        })
+      });
+      if (res.status === 404 || res.status === 405) {
+        throw new Error('STATIC_HOST_NO_API');
+      }
+      const parsed = await res.json().catch(() => ({}));
+      // Handle Vercel Serverless Cold Start: if @username wasn't in warm instance memory yet, verify local salted vault & rehydrate serverless session
+      if (!isReg && res.status === 401 && parsed.coldStartPossible && typeof HoldOnOfflineAuthVault !== 'undefined') {
+        const offCheck = await HoldOnOfflineAuthVault.loginOffline(username, password);
+        if (offCheck.ok && offCheck.data && offCheck.data.userId) {
+          const rehydRes = await fetch(`${apiBase}/api/auth/rehydrate-vault`, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              userId: offCheck.data.userId,
+              username,
+              password,
+              user: offCheck.data.user,
+              routines: offCheck.data.routines || [],
+              history: offCheck.data.history || []
+            })
+          });
+          const rehydParsed = await rehydRes.json().catch(() => ({}));
+          if (rehydRes.ok && rehydParsed.success && rehydParsed.token) {
+            data = rehydParsed;
+          }
+        }
+      }
+      if (!data) {
+        if (!res.ok || !parsed.success || !parsed.token || !parsed.userId) {
+          showErr(parsed.error || (isReg ? '註冊失敗，請檢查帳號格式或換一個帳號名稱。' : '帳號或密碼錯誤，請重新確認。'));
+          return;
+        }
+        data = parsed;
+      }
+      if (typeof HoldOnOfflineAuthVault !== 'undefined') {
+        await HoldOnOfflineAuthVault.mirrorCredentials(data.userId, username, password, {
+          name: displayName || (data.user && data.user.name) || username,
+          onboardingCompleted: Boolean(data.onboardingCompleted)
+        });
+      }
+    } catch (netErr) {
+      // Seamless local salted-hash vault fallback if server.py is offline
+      if (typeof HoldOnOfflineAuthVault !== 'undefined') {
+        const offRes = isReg
+          ? await HoldOnOfflineAuthVault.registerOffline(username, password, displayName || username)
+          : await HoldOnOfflineAuthVault.loginOffline(username, password);
+        if (!offRes.ok) {
+          showErr(offRes.error || '登入或註冊失敗，請確認帳號與密碼。');
+          return;
+        }
+        data = offRes.data;
+      } else {
+        showErr('無法連線至本機伺服器 (localhost:3000)，請執行 start_reply.bat 啟動服務。');
+        return;
+      }
+    }
+
+    // Bind new cryptographically signed JWT + UUID user_id
+    HoldOnAuth.setSession(data.userId, data.token, data.role || 'user');
+    _authModalForceRequired = false;
+    const modalEl = document.getElementById('auth-account-modal');
+    if (modalEl) modalEl.classList.remove('is-required-gate');
+    closeModalWithMotion('auth-account-modal');
+
+    // Hydrate strictly from backend GET /api/user/bootstrap (or isolated offline vault when server offline)
+    const boot = await HoldOnMemoryEngine.hydrateFromBootstrap();
+    if (currentActiveUser) {
+      currentActiveUser.username = data.username || username;
+      currentActiveUser.hasPassword = true;
+      if (isReg && displayName) currentActiveUser.name = displayName;
+      saveUsersToStorage([currentActiveUser]);
+    }
+    updateHeaderUserDisplay();
+
+    const needsOnboarding = Boolean(
+      isReg ||
+      data.onboardingRequired ||
+      !(boot && boot.user && Number(boot.user.onboarding_completed))
+    );
+
+    const cameFromConsent = _authFromOnboardingConsent;
+    _authFromOnboardingConsent = false;
+
+    if (needsOnboarding) {
+      if (!currentActiveUser) {
+        currentActiveUser = {
+          id: data.userId,
+          username: data.username || username,
+          hasPassword: true,
+          name: displayName || username,
+          role: data.role || 'user',
+          onboardingCompleted: false
+        };
+        currentUsersList = [currentActiveUser];
+        saveUsersToStorage(currentUsersList);
+      }
+      openOnboardingModal(true, true);
+      if (cameFromConsent) {
+        const c1 = document.getElementById('ob-agree-terms');
+        const c2 = document.getElementById('ob-agree-safety');
+        if (c1) c1.checked = true;
+        if (c2) c2.checked = true;
+        updateObWelcomeCta();
+        requestAnimationFrame(() => obGoToStep(2));
+      }
+      if (typeof showSafetyBanner === 'function') {
+        showSafetyBanner(`✓ 帳號 @${username} 註冊成功！請繼續完成個人訓練設定`, 'success');
+      }
+    } else {
+      switchTab('workout');
+      if (typeof showSafetyBanner === 'function') {
+        showSafetyBanner(`✓ 歡迎回來，${(currentActiveUser && currentActiveUser.name) || username}！`, 'success');
+      }
+    }
+  } catch (e) {
+    showErr('處理登入或註冊時發生錯誤，請再試一次。');
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+  }
+}
+
+function openChangePasswordModal() {
+  if (!currentActiveUser) {
+    openAuthAccountModal('login', false);
+    return;
+  }
+  const hasPw = Boolean(currentActiveUser.hasPassword && currentActiveUser.username);
+  const titleEl = document.getElementById('cp-modal-title');
+  const uIn = document.getElementById('cp-username-input');
+  const curGroup = document.getElementById('cp-current-pw-group');
+  const curIn = document.getElementById('cp-current-password');
+  const newIn = document.getElementById('cp-new-password');
+  const confIn = document.getElementById('cp-confirm-password');
+  const errEl = document.getElementById('cp-error-msg');
+  const subBtn = document.getElementById('cp-submit-btn');
+
+  if (titleEl) titleEl.innerText = hasPw ? '修改登入密碼' : '設定登入帳號與密碼';
+  if (subBtn) subBtn.innerText = hasPw ? '更新密碼' : '綁定帳號與密碼';
+  if (uIn) {
+    uIn.value = currentActiveUser.username || '';
+    uIn.readOnly = hasPw;
+    uIn.style.opacity = hasPw ? '0.72' : '1';
+  }
+  if (curGroup) curGroup.style.display = hasPw ? 'block' : 'none';
+  if (curIn) curIn.value = '';
+  if (newIn) newIn.value = '';
+  if (confIn) confIn.value = '';
+  if (errEl) {
+    errEl.style.display = 'none';
+    errEl.innerText = '';
+  }
+  resetPasswordFieldsVisibility(['cp-current-password', 'cp-new-password', 'cp-confirm-password']);
+  openModalWithMotion('change-password-modal');
+}
+
+function closeChangePasswordModal() {
+  closeModalWithMotion('change-password-modal');
+}
+
+async function submitChangePasswordForm() {
+  if (!currentActiveUser) return;
+  const hasPw = Boolean(currentActiveUser.hasPassword && currentActiveUser.username);
+  const uIn = document.getElementById('cp-username-input');
+  const curIn = document.getElementById('cp-current-password');
+  const newIn = document.getElementById('cp-new-password');
+  const confIn = document.getElementById('cp-confirm-password');
+  const errEl = document.getElementById('cp-error-msg');
+  const subBtn = document.getElementById('cp-submit-btn');
+  const showErr = (m) => {
+    if (errEl) {
+      errEl.innerText = m;
+      errEl.style.display = 'block';
+    }
+  };
+
+  const username = uIn ? uIn.value.trim().toLowerCase() : '';
+  const currentPassword = curIn ? curIn.value : '';
+  const newPassword = newIn ? newIn.value : '';
+  const confirmPassword = confIn ? confIn.value : '';
+
+  if (!username || username.length < 2 || !/^[a-z0-9_.@\-]+$/.test(username)) {
+    showErr('請設定至少 2 個字元的英數登入帳號。');
+    return;
+  }
+  if (hasPw && !currentPassword) {
+    showErr('請輸入你目前的登入密碼。');
+    return;
+  }
+  if (!newPassword || newPassword.length < 4) {
+    showErr('新密碼長度至少需要 4 個字元。');
+    return;
+  }
+  if (newPassword !== confirmPassword) {
+    showErr('兩次輸入的新密碼不一致，請重新確認。');
+    return;
+  }
+
+  if (subBtn) subBtn.disabled = true;
+  if (errEl) errEl.style.display = 'none';
+
+  try {
+    await HoldOnAuth.ensureSessionForUser(currentActiveUser);
+    const apiBase = HoldOnMemoryEngine.getApiBase();
+    let updated = false;
+    try {
+      const res = await fetch(`${apiBase}/api/auth/change-password`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: HoldOnMemoryEngine.getUserHeaders(currentActiveUser.id),
+        body: JSON.stringify({
+          username,
+          currentPassword,
+          newPassword,
+          confirmPassword
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        showErr(data.error || '修改密碼失敗，請確認目前密碼是否正確。');
+        return;
+      }
+      if (data.token) {
+        HoldOnAuth.setSession(data.userId || currentActiveUser.id, data.token, data.role || 'user');
+      }
+      updated = true;
+    } catch (netErr) {
+      if (typeof HoldOnOfflineAuthVault !== 'undefined') {
+        const vault = HoldOnOfflineAuthVault._readVault();
+        const acc = vault.accounts[currentActiveUser.id];
+        if (hasPw && acc && !(await HoldOnOfflineAuthVault.verifyPassword(currentPassword, acc.passwordHash))) {
+          showErr('目前密碼不正確，請重新輸入。');
+          return;
+        }
+        updated = true;
+      } else {
+        showErr('無法連線伺服器修改密碼。');
+        return;
+      }
+    }
+
+    if (updated) {
+      currentActiveUser.username = username;
+      currentActiveUser.hasPassword = true;
+      saveUsersToStorage(currentUsersList);
+      if (typeof HoldOnOfflineAuthVault !== 'undefined') {
+        await HoldOnOfflineAuthVault.mirrorCredentials(currentActiveUser.id, username, newPassword, currentActiveUser);
+        HoldOnOfflineAuthVault.snapshotUserData(currentActiveUser.id);
+      }
+      closeChangePasswordModal();
+      if (typeof loadSettingsProfileData === 'function') loadSettingsProfileData();
+      updateHeaderUserDisplay();
+      if (typeof showSafetyBanner === 'function') {
+        showSafetyBanner(`✓ 帳號 @${username} 密碼已更新生效`, 'success');
+      }
+    }
+  } finally {
+    if (subBtn) subBtn.disabled = false;
+  }
 }
 
 function switchUser(userId, isNew = false) {
@@ -14424,12 +16049,19 @@ function switchUser(userId, isNew = false) {
   if (!targetUser) return;
 
   if (currentWorkout) {
-    if (!confirm("切換使用者將結束目前的訓練會話，是否繼續？")) return;
     clearInterval(workoutTimer);
+    workoutTimer = null;
     currentWorkout = null;
-    document.getElementById('finish-btn').style.display = 'none';
+    const finishBtn = document.getElementById('finish-btn');
+    if (finishBtn) finishBtn.style.display = 'none';
   }
   if (typeof stopRestTimer === 'function') stopRestTimer();
+  if (typeof useCoachStore !== 'undefined' && useCoachStore.getState && typeof useCoachStore.getState().resetAll === 'function') {
+    useCoachStore.getState().resetAll();
+  }
+  if (typeof useVoiceOrbStore !== 'undefined' && useVoiceOrbStore.getState && typeof useVoiceOrbStore.getState().resetAll === 'function') {
+    useVoiceOrbStore.getState().resetAll();
+  }
 
   localStorage.setItem('holdon_current_user_id', userId);
   currentActiveUser = targetUser;
@@ -14481,17 +16113,12 @@ function switchUser(userId, isNew = false) {
   if (typeof loadSettingsProfileData === 'function') {
     loadSettingsProfileData();
   }
-  if (typeof HoldOnMemoryEngine !== 'undefined') {
-    HoldOnMemoryEngine.syncRecentSnapshots(userId)
-      .then(() => HoldOnMemoryEngine.fetchUserContext(true))
-      .then(() => {
-        if (typeof loadSettingsProfileData === 'function') loadSettingsProfileData();
-      });
-  }
 
   if (!isNew) {
     closeUserCenterModal();
-    alert(`✅ 已成功切換至「${targetUser.name}」的專屬教練空間！`);
+    if (typeof showSafetyBanner === 'function') {
+      showSafetyBanner(`✓ 已切換至「${targetUser.name}」的專屬空間`, 'success');
+    }
   }
 }
 
@@ -14543,11 +16170,14 @@ function getCoachPin() {
 }
 
 function isCoachRole() {
-  return currentActiveUser && currentActiveUser.role === 'coach';
+  return Boolean((currentActiveUser && (currentActiveUser.role === 'admin' || currentActiveUser.role === 'coach')) || (typeof HoldOnAuth !== 'undefined' && HoldOnAuth.getRole() === 'admin'));
 }
 
 function hasCoachPrivilege() {
-  return Boolean(isCoachAuthenticated && sessionStorage.getItem('holdon_admin_token'));
+  return Boolean(
+    (isCoachAuthenticated && sessionStorage.getItem('holdon_admin_token')) ||
+    (typeof HoldOnAuth !== 'undefined' && HoldOnAuth.getToken() && HoldOnAuth.getRole() === 'admin')
+  );
 }
 
 function openCoachAuthModal() {
@@ -14565,19 +16195,20 @@ async function verifyCoachPin() {
   const input = document.getElementById('coach-pin-input');
   const pin = input ? input.value.trim() : '';
   if (!pin) {
-    alert("請輸入管理者安全密碼！");
+    if (typeof showSafetyBanner === 'function') showSafetyBanner('請輸入管理者安全密碼！', 'warning');
     return;
   }
 
   let verified = false;
   try {
     const apiBase = (typeof HoldOnMemoryEngine !== 'undefined') ? HoldOnMemoryEngine.getApiBase() : ((window.location && /^https?:$/i.test(window.location.protocol)) ? '' : 'http://localhost:3000');
+    const hdrs = (typeof HoldOnMemoryEngine !== 'undefined')
+      ? HoldOnMemoryEngine.getUserHeaders()
+      : { 'Content-Type': 'application/json', 'X-User-Id': getCurrentUserId() };
     const res = await fetch(`${apiBase}/api/admin/auth`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-User-Id': getCurrentUserId()
-      },
+      credentials: 'same-origin',
+      headers: hdrs,
       body: JSON.stringify({ pin })
     });
     if (res.ok) {
@@ -14587,14 +16218,7 @@ async function verifyCoachPin() {
         verified = true;
       }
     }
-  } catch (e) {
-    // Offline fallback only if backend is unreachable
-    if (pin === getCoachPin()) {
-      sessionStorage.setItem('holdon_coach_authenticated', 'true');
-      isCoachAuthenticated = true;
-      verified = true;
-    }
-  }
+  } catch (e) {}
 
   if (verified) {
     closeCoachAuthModal();
@@ -14603,9 +16227,16 @@ async function verifyCoachPin() {
     if (typeof loadSettingsProfileData === 'function') {
       loadSettingsProfileData();
     }
-    alert("👑 管理者密碼驗證成功！已解鎖教練權限與全學員跨帳號審閱中心。");
+    if (typeof HoldOnMemoryEngine !== 'undefined') {
+      await HoldOnMemoryEngine.refreshAdminDirectory();
+    }
+    if (typeof showSafetyBanner === 'function') {
+      showSafetyBanner('👑 管理者密碼驗證成功！已解鎖跨帳號稽核控制台', 'success');
+    }
   } else {
-    alert("❌ 管理者密碼錯誤！請重新輸入 (預設密碼為 8888)");
+    if (typeof showSafetyBanner === 'function') {
+      showSafetyBanner('❌ 管理者密碼錯誤！請重新輸入 (預設密碼為 8888)', 'warning');
+    }
   }
 }
 
@@ -14622,7 +16253,9 @@ function lockCoachSession() {
   if (typeof loadSettingsProfileData === 'function') {
     loadSettingsProfileData();
   }
-  alert("🔒 已鎖定管理者權限，已恢復個人資料隔離隱私保護！");
+  if (typeof showSafetyBanner === 'function') {
+    showSafetyBanner('🔒 已鎖定管理者權限，已恢復個人資料隔離保護', 'info');
+  }
 }
 
 async function openChangePinPrompt() {
@@ -14992,6 +16625,14 @@ function loadRoutinesFromStorage() {
 
 function saveRoutinesToStorage() {
   localStorage.setItem(getUserStorageKey('routines'), JSON.stringify(userRoutines));
+  if (typeof HoldOnAuth !== 'undefined' && HoldOnAuth.getToken() && typeof HoldOnMemoryEngine !== 'undefined' && currentActiveUser) {
+    clearTimeout(window._routineSyncDebounce);
+    window._routineSyncDebounce = setTimeout(() => {
+      if (currentActiveUser && HoldOnAuth.getToken()) {
+        HoldOnMemoryEngine.syncUserProfile(currentActiveUser).catch(() => {});
+      }
+    }, 120);
+  }
 }
 
 // ============================================================
@@ -16095,11 +17736,15 @@ function toggleSetCheck(exIndex, setIndex, event) {
     safeVibrate(50);
     playChime(659.25, 0.25);
     startRestTimer(ex.restTime || 120);
+    if (typeof HoldOnMemoryEngine !== 'undefined' && typeof HoldOnMemoryEngine.syncWorkoutSet === 'function') {
+      HoldOnMemoryEngine.syncWorkoutSet(ex, set).catch(() => {});
+    }
     if (typeof HoldOnAiCoach !== 'undefined') {
       if (HoldOnAiCoach._suppressNextSetPrompt) {
         HoldOnAiCoach._suppressNextSetPrompt = false;
       } else if (HoldOnAiCoach.autoAskEnabled) {
-        setTimeout(() => {
+        clearTimeout(HoldOnAiCoach._setCompletedTimer);
+        HoldOnAiCoach._setCompletedTimer = setTimeout(() => {
           HoldOnAiCoach.onSetCompleted(exIndex, setIndex);
         }, 350);
       }
@@ -19995,11 +21640,14 @@ const HoldOnMcpClient = {
   async callRpc(method, params = {}, agentRole = 'SUPERVISOR_AGENT') {
     const uid = (typeof getCurrentUserId === 'function') ? getCurrentUserId() : 'guest';
     const reqId = `ui_${Date.now().toString(36)}_${this._seq++}`;
+    const baseHdrs = (typeof HoldOnMemoryEngine !== 'undefined')
+      ? HoldOnMemoryEngine.getUserHeaders(uid)
+      : { 'Content-Type': 'application/json', 'X-User-Id': uid };
     const res = await fetch(this.getEndpoint(), {
       method: 'POST',
+      credentials: 'same-origin',
       headers: {
-        'Content-Type': 'application/json',
-        'X-User-Id': uid,
+        ...baseHdrs,
         'X-Agent-Role': agentRole
       },
       body: JSON.stringify({
@@ -22186,6 +23834,20 @@ const useVoiceOrbStore = createHoldOnZustandStore((set, get) => ({
     if (!get().tFirstAudio) {
       set({ tFirstAudio: ts, lastSyncAt: ts });
     }
+  },
+  resetAll() {
+    set({
+      orbState: 'IDLE',
+      activeAgents: [],
+      capsuleText: '',
+      activeTraceId: null,
+      tVoiceTranscribed: null,
+      tFirstAudio: null,
+      lastSyncAt: null
+    });
+    if (typeof FloatingAIOrb !== 'undefined' && typeof FloatingAIOrb.resetOrbPositionAndState === 'function') {
+      FloatingAIOrb.resetOrbPositionAndState();
+    }
   }
 }));
 
@@ -22327,11 +23989,15 @@ const useCoachStore = createHoldOnZustandStore((set, get) => ({
       : ((window.location && /^https?:$/i.test(window.location.protocol)) ? '' : 'http://localhost:3000');
     const uid = (typeof getCurrentUserId === 'function') ? getCurrentUserId() : '';
     const isServerTrace = serverPersisted !== null ? serverPersisted : cur._serverPersisted;
+    const reqHdrs = (typeof HoldOnMemoryEngine !== 'undefined')
+      ? HoldOnMemoryEngine.getUserHeaders(uid)
+      : { 'Content-Type': 'application/json', 'X-User-Id': uid };
 
     if (isServerTrace) {
       fetch(`${apiBase}/api/telemetry/complete`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-User-Id': uid },
+        credentials: 'same-origin',
+        headers: reqHdrs,
         body: JSON.stringify({
           traceId: tid,
           t_first_response: tFirst,
@@ -22341,10 +24007,10 @@ const useCoachStore = createHoldOnZustandStore((set, get) => ({
     } else {
       fetch(`${apiBase}/api/telemetry/record`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-User-Id': uid },
+        credentials: 'same-origin',
+        headers: reqHdrs,
         body: JSON.stringify({
           trace_id: tid,
-          user_id: uid,
           source: cur._source || 'frontend_local',
           input_text: cur._inputText || '',
           ...finalLm,
@@ -22359,6 +24025,42 @@ const useCoachStore = createHoldOnZustandStore((set, get) => ({
         })
       }).catch(() => {});
     }
+  },
+
+  resetAll() {
+    if (typeof HoldOnAiCoach !== 'undefined') {
+      clearTimeout(HoldOnAiCoach._setCompletedTimer);
+      HoldOnAiCoach.isProcessing = false;
+      HoldOnAiCoach.messages = [];
+      if (typeof HoldOnAiCoach.renderChatMessages === 'function') {
+        HoldOnAiCoach.renderChatMessages();
+      }
+    }
+    set({
+      activeTraceId: null,
+      isProcessing: false,
+      detectedIntent: '',
+      triggeredAgents: [],
+      system2Intervened: false,
+      mcpToolsCalled: [],
+      languageMode: 'zh',
+      coachPersona: '小喬',
+      _inputText: '',
+      _source: 'chat_stream',
+      _serverPersisted: false,
+      latencyMetrics: {
+        t_input_received: null,
+        t_jev_done: null,
+        t_mcp_done: null,
+        t_first_response: null,
+        t_e2e_complete: null,
+        intent_latency_ms: null,
+        execution_latency_ms: null,
+        ttft_ms: null,
+        e2e_latency_ms: null
+      },
+      recentTraces: []
+    });
   }
 }));
 
@@ -22458,9 +24160,13 @@ const JevIntentRouter = {
       : [];
 
     try {
+      const routeHdrs = (typeof HoldOnMemoryEngine !== 'undefined')
+        ? HoldOnMemoryEngine.getUserHeaders()
+        : { 'Content-Type': 'application/json' };
       const res = await fetch(`${apiBase}/api/coach/route`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        headers: routeHdrs,
         body: JSON.stringify({
           message: text,
           history: cleanHist,
@@ -22902,6 +24608,8 @@ const HoldOnMultiAgentSystem = {
         painLevel = Math.min(10, Math.max(1, parseFloat(scoreMatch[1])));
       } else if (/(?:刺痛|劇痛|好痛|很痛|尖銳|發炎|受不了|頂唔住|sharp)/i.test(t)) {
         painLevel = 6;
+      } else if (jointName && /(?:會痛|就痛|壓迫痛|手腕好幼|手腕太細|手腕細|做.*痛|推.*痛)/.test(t)) {
+        painLevel = 5;
       } else if (/(?:輕微|一點|少少|微痠|微緊|緊繃|有啲緊|有點緊|mild|tight)/i.test(t)) {
         painLevel = 2;
       } else if (/(?:怪怪地|怪怪的|唔太舒服|不太舒服|卡卡)/i.test(t)) {
@@ -23004,6 +24712,11 @@ const HoldOnMultiAgentSystem = {
       const uid = getCurrentUserId();
       const wState = HoldOnMcpTools.get_workout_state();
 
+      // When authenticated with backend session, route Diagnose-First & Joint Pain through authoritative stateless backend MCP (/api/coach/chat/stream)
+      if (typeof HoldOnAuth !== 'undefined' && HoldOnAuth.getToken()) {
+        return null;
+      }
+
       // 1. Diagnose-First Rule: Ask ONE targeted diagnostic question if pain or fatigue is ambiguous
       const amb = this.checkDiagnosticAmbiguity(userInput, routing);
       if (amb) {
@@ -23080,9 +24793,10 @@ const HoldOnAiCoach = {
   autoAskEnabled: localStorage.getItem('holdon_auto_ask') !== 'false',
   messages: [],
   isProcessing: false,
+  _setCompletedTimer: null,
 
   onSetCompleted(exIndex, setIndex) {
-    if (!this.autoAskEnabled) return;
+    if (!this.autoAskEnabled || !currentWorkout || !currentWorkout.exercises || !currentWorkout.exercises[exIndex]) return;
     const ex = currentWorkout.exercises[exIndex];
     const set = ex.sets[setIndex];
     const nextSet = ex.sets.slice(setIndex + 1).find(s => !s.completed) || null;
@@ -23482,10 +25196,14 @@ const HoldOnAiCoach = {
     const activeLm = coachState ? (coachState.latencyMetrics || {}) : {};
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 45000);
+    const reqHdrs = (typeof HoldOnMemoryEngine !== 'undefined')
+      ? HoldOnMemoryEngine.getUserHeaders(uid)
+      : { 'Content-Type': 'application/json', 'X-User-Id': uid };
     try {
       const res = await fetch(`${apiBase}/api/coach/chat/stream`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-User-Id': uid },
+        credentials: 'same-origin',
+        headers: reqHdrs,
         body: JSON.stringify({
           traceId: activeTraceId,
           tInputReceived: activeLm.t_input_received,
@@ -23600,13 +25318,14 @@ const HoldOnAiCoach = {
     const activeLm = coachState ? (coachState.latencyMetrics || {}) : {};
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 32000);
+    const reqHdrs = (typeof HoldOnMemoryEngine !== 'undefined')
+      ? HoldOnMemoryEngine.getUserHeaders(uid)
+      : { 'Content-Type': 'application/json', 'X-User-Id': uid };
     try {
       const res = await fetch(`${apiBase}/api/coach/chat`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-User-Id': uid
-        },
+        credentials: 'same-origin',
+        headers: reqHdrs,
         body: JSON.stringify({
           traceId: activeTraceId,
           tInputReceived: activeLm.t_input_received,
@@ -23909,9 +25628,18 @@ const HoldOnAiCoach = {
               }
               return fbRes;
             });
+            if (typeof this.applyServerStructuredCoachActions === 'function') {
+              this.applyServerStructuredCoachActions(ollamaRes, streamMeta, routing);
+            }
             this.updateBarSpeech(`「${ollamaRes.reply}」`);
             this.finalizeThinkingMessage(traceIdx, ollamaRes.reply, {
               isStreaming: false,
+              mcpTitle: (ollamaRes.jointFallback || (streamMeta && streamMeta.jointFallback))
+                ? `MCP Tier ${(ollamaRes.jointFallback || streamMeta.jointFallback).tier || 2} 關節安全降階`
+                : (ollamaRes.mcpPrescription ? 'MCP 專屬訓練處方' : undefined),
+              mcpAction: (ollamaRes.jointFallback || (streamMeta && streamMeta.jointFallback))
+                ? (ollamaRes.jointFallback || streamMeta.jointFallback).message
+                : (ollamaRes.mcpPrescription ? `${ollamaRes.mcpPrescription.exerciseName} ${ollamaRes.mcpPrescription.targetWeight}kg × ${ollamaRes.mcpPrescription.sets || 3}組 ✓` : undefined),
               ragCitation: '私人教練'
             });
             HoldOnVoiceEngine.speak(ollamaRes.reply, null, ollamaRes.outputLang || null);
@@ -23961,7 +25689,105 @@ const HoldOnAiCoach = {
     }
   },
 
+  applyServerStructuredCoachActions(ollamaRes = {}, streamMeta = {}, routing = null) {
+    try {
+      const uid = getCurrentUserId();
+      const fb = ollamaRes.jointFallback || (streamMeta && streamMeta.jointFallback) || null;
+      const rx = ollamaRes.mcpPrescription || (streamMeta && streamMeta.mcpPrescription) || null;
+
+      if (fb && fb.swappedExercise) {
+        if (fb.memoryCommitted && fb.previousExerciseId && typeof HoldOnCoachStore !== 'undefined') {
+          const curProf = HoldOnCoachStore.getProfile(uid);
+          const ruleEntry = {
+            exerciseId: fb.previousExerciseId,
+            rule: 'ban',
+            reason: fb.message || '關節安全永久替換',
+            updatedAt: new Date().toISOString()
+          };
+          curProf.episodicExceptions = [
+            ruleEntry,
+            ...(curProf.episodicExceptions || []).filter(e => !(e.exerciseId === ruleEntry.exerciseId && e.rule === 'ban'))
+          ].slice(0, 30);
+          HoldOnCoachStore.saveProfile(curProf, uid);
+        }
+        const exId = fb.swappedExerciseId || 'chest_machine';
+        const wKg = Number(fb.convertedWeight || 25);
+        const repsArr = Array.isArray(fb.targetReps) ? fb.targetReps : [10, 12];
+        const repNum = repsArr[1] || repsArr[0] || 12;
+        const fallbackSets = [
+          { weight: Math.max(10, Math.round((wKg * 0.6) / 2.5) * 2.5), reps: 12, completed: false, tag: 'W' },
+          { weight: wKg, reps: repNum, completed: false, tag: 'N' },
+          { weight: wKg, reps: repNum, completed: false, tag: 'N' },
+          { weight: wKg, reps: repNum, completed: false, tag: 'N' }
+        ];
+        const routineObj = {
+          id: 'r_ai_' + exId,
+          name: `AI 安全調整課表（${fb.swappedExercise}）`,
+          restTime: 90,
+          exercises: [{
+            id: exId,
+            name: fb.swappedExercise,
+            restTime: 90,
+            defaultSets: fallbackSets,
+            sets: fallbackSets
+          }]
+        };
+        const existingIdx = (userRoutines || []).findIndex(r => r.id === routineObj.id);
+        if (existingIdx >= 0) userRoutines[existingIdx] = routineObj;
+        else userRoutines.unshift(routineObj);
+        saveRoutinesToStorage();
+        if (typeof renderRoutinesPage === 'function') renderRoutinesPage();
+        if (typeof HoldOnMemoryEngine !== 'undefined') {
+          HoldOnMemoryEngine.fetchUserContext(true).then(() => {
+            if (typeof loadSettingsProfileData === 'function') loadSettingsProfileData();
+          }).catch(() => {});
+        }
+        return;
+      }
+
+      if (rx && rx.exerciseName && routing && routing.intent === 'CREATE_WORKOUT') {
+        const exId = rx.exerciseId || 'bp';
+        const wKg = Number(rx.targetWeight || 30);
+        const repsArr = Array.isArray(rx.targetReps) ? rx.targetReps : [8, 12];
+        const repNum = repsArr[0] || 10;
+        const setsCnt = Math.max(2, Math.min(5, Number(rx.sets || 3)));
+        const setsArr = [
+          { weight: Math.max(10, Math.round((wKg * 0.55) / 2.5) * 2.5), reps: 12, completed: false, tag: 'W' }
+        ];
+        for (let i = 0; i < setsCnt; i++) {
+          setsArr.push({ weight: wKg, reps: repNum, completed: false, tag: 'N' });
+        }
+        const routineObj = {
+          id: 'r_ai_' + exId,
+          name: `今日專屬課表（${rx.exerciseName}）`,
+          restTime: Number(rx.restSeconds || 120),
+          exercises: [{
+            id: exId,
+            name: rx.exerciseName,
+            restTime: Number(rx.restSeconds || 120),
+            defaultSets: setsArr,
+            sets: setsArr
+          }]
+        };
+        const existingIdx = (userRoutines || []).findIndex(r => r.id === routineObj.id);
+        if (existingIdx >= 0) userRoutines[existingIdx] = routineObj;
+        else userRoutines.unshift(routineObj);
+        saveRoutinesToStorage();
+        if (typeof renderRoutinesPage === 'function') renderRoutinesPage();
+      }
+    } catch (e) {}
+  },
+
   runHeuristicCoach(userInput, checkMatchOnly = false, routing = null, memCtx = null, traceIdx = null) {
+    // When authenticated with backend session, let joint-pain & prescription intents flow to server MCP (/api/coach/chat/stream)
+    if (checkMatchOnly && typeof HoldOnAuth !== 'undefined' && HoldOnAuth.getToken()) {
+      if (routing && ['CREATE_WORKOUT', 'INJURY_PAIN', 'DIAGNOSTIC_HOLD', 'SKIP_OR_REST'].includes(routing.intent)) {
+        return false;
+      }
+      if (/(?:痛|刺痛|拉傷|手腕|肩|膝|腰)/.test(userInput || '')) {
+        return false;
+      }
+    }
     const ragResult = STRENGTH_COACH_RAG.queryKnowledge(userInput);
     const userIntent = this.parseNumericAdjustIntent(userInput);
     const userProfile = HoldOnMcpTools.get_user_profile().user;
@@ -24752,6 +26578,27 @@ const FloatingAIOrb = {
   _transientTimer: null,
   _initialized: false,
 
+  resetOrbPositionAndState() {
+    this.clearSseSyncTimers();
+    clearTimeout(this._holdTimer);
+    clearTimeout(this._transientTimer);
+    this._isDragging = false;
+    this._isHoldRecording = false;
+    this.dockedSide = 'right';
+    this._yRatio = 0.72;
+    this.state = 'IDLE';
+    try {
+      localStorage.removeItem('holdon_orb_side');
+      localStorage.removeItem('holdon_orb_y_ratio');
+    } catch (e) {}
+    if (this.capsuleTextEl) this.capsuleTextEl.textContent = '';
+    if (this.capsuleEl) this.capsuleEl.classList.remove('visible');
+    if (this.rootEl) {
+      this.rootEl.setAttribute('data-orb-state', 'IDLE');
+      this.updateEdgePosition(false);
+    }
+  },
+
   init() {
     if (this._initialized) return;
     this._initialized = true;
@@ -25531,22 +27378,46 @@ function switchSettingsCategory(catId) {
 
 function loadSettingsProfileData() {
   // 1. Account Profile Info
-  const user = (typeof HoldOnMcpTools !== 'undefined') ? HoldOnMcpTools.get_user_profile().user : null;
+  const user = (typeof HoldOnMcpTools !== 'undefined' && currentActiveUser) ? HoldOnMcpTools.get_user_profile().user : null;
   const isCoach = (typeof hasCoachPrivilege === 'function') ? hasCoachPrivilege() : false;
-  if (user) {
+  const accTagEl = document.getElementById('settings-account-username');
+  const cpBtnEl = document.getElementById('btn-change-password');
+
+  if (!user || !currentActiveUser) {
+    const nameEl = document.getElementById('settings-user-name');
+    const avatarEl = document.getElementById('settings-user-avatar');
+    const metaEl = document.getElementById('settings-user-meta');
+    const statsEl = document.getElementById('settings-user-stats');
+    if (avatarEl) avatarEl.innerText = '--';
+    if (nameEl) nameEl.innerText = '尚未登入';
+    if (accTagEl) accTagEl.innerText = '請先登入帳號';
+    if (metaEl) metaEl.innerText = '';
+    if (statsEl) statsEl.innerText = '登入後即可同步你的個人訓練課表與紀錄';
+  } else {
     const avatarEl = document.getElementById('settings-user-avatar');
     const nameEl = document.getElementById('settings-user-name');
     const metaEl = document.getElementById('settings-user-meta');
     const statsEl = document.getElementById('settings-user-stats');
     const roleBadge = document.getElementById('settings-role-badge');
+    const realUname = currentActiveUser.username || user.username || '';
+    const hasPw = Boolean(currentActiveUser.hasPassword || realUname);
 
     if (avatarEl) {
-      avatarEl.innerText = (user.name || 'AL').slice(0, 2).toUpperCase();
+      avatarEl.innerText = (user.name || realUname || 'U').slice(0, 2).toUpperCase();
     }
-    if (nameEl) nameEl.innerText = user.name || 'Alex';
+    if (nameEl) nameEl.innerText = user.name || realUname || '學員';
+    if (accTagEl) {
+      accTagEl.innerText = realUname ? `@${realUname}` : '尚未設定帳密';
+      accTagEl.style.color = realUname ? '#93c5fd' : '#fbbf24';
+      accTagEl.style.borderColor = realUname ? 'rgba(59,130,246,0.28)' : 'rgba(245,158,11,0.35)';
+      accTagEl.style.background = realUname ? 'rgba(59,130,246,0.14)' : 'rgba(245,158,11,0.12)';
+    }
+    if (cpBtnEl) {
+      cpBtnEl.innerText = hasPw ? '修改帳號密碼' : '設定帳號密碼';
+    }
     if (metaEl) {
       const gStr = user.gender === 'female' ? '女生' : '男生';
-      metaEl.innerText = `${gStr} • ${user.age || 25}歲`;
+      metaEl.innerText = `${gStr} · ${user.age || 25}歲`;
     }
     if (statsEl) {
       const goalMap = {
@@ -25560,7 +27431,7 @@ function loadSettingsProfileData() {
       statsEl.innerText = `${user.weight || 70} kg · ${user.height || 175} cm · ${user.bodyFat || 15}% · ${goalStr}`;
     }
     if (roleBadge) {
-      const roleLabel = isCoach ? '教練' : (user.role === 'coach' ? '教練' : '學員');
+      const roleLabel = isCoach ? '教練' : (user.role === 'coach' ? '教練' : '已登入');
       roleBadge.innerText = roleLabel;
       roleBadge.style.background = isCoach ? '#f59e0b' : '#10b981';
     }
