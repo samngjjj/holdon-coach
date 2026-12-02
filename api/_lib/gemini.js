@@ -113,31 +113,21 @@ function isFlashLiteModel(id) {
   return String(id || '').toLowerCase().includes('flash-lite');
 }
 
-function scoreFullFlashFirst(id) {
-  const s = String(id || '').toLowerCase();
-  if (s === 'gemini-2.5-flash') return 0;
-  if (s === 'gemini-flash-latest') return 1;
-  if (s.includes('flash') && !isFlashLiteModel(s) && !s.includes('preview') && !s.includes('exp')) return 2;
-  if (s.includes('flash') && !isFlashLiteModel(s)) return 3;
-  if (isFlashLiteModel(s) && !s.includes('preview') && !s.includes('exp')) return 4;
-  return 5;
-}
-
 async function getCandidateModels(apiKey, { preferFullFlash = false } = {}) {
   const discovered = await discoverFlashModels(apiKey);
   const envExplicit = (process.env.GEMINI_MODEL || '').trim();
 
   let ordered;
+  let maxCount = 6;
   if (preferFullFlash) {
-    const pool = [...discovered, ...STATIC_FALLBACK_MODELS].filter(Boolean);
-    const fullPool = pool.filter((m) => !isFlashLiteModel(m));
-    fullPool.sort((a, b) => scoreFullFlashFirst(a) - scoreFullFlashFirst(b) || b.localeCompare(a));
-    const litePool = pool.filter((m) => isFlashLiteModel(m));
+    maxCount = 5;
     ordered = [
       _lastWorkingFullFlashModel,
-      ...fullPool,
-      envExplicit,
-      ...litePool,
+      'gemini-2.5-flash',
+      'gemini-2.5-flash-lite',
+      'gemini-2.0-flash',
+      'gemini-flash-lite-latest',
+      ...discovered.filter((m) => /2\.5-flash|2\.0-flash/i.test(m)),
     ].filter(Boolean);
   } else {
     ordered = [
@@ -151,7 +141,7 @@ async function getCandidateModels(apiKey, { preferFullFlash = false } = {}) {
   const unique = [];
   for (const m of ordered) {
     if (!unique.includes(m)) unique.push(m);
-    if (unique.length >= 6) break;
+    if (unique.length >= maxCount) break;
   }
   return unique;
 }
@@ -390,6 +380,7 @@ export async function callGeminiGenerate({
     basePayload.systemInstruction = { parts: [{ text: systemInstruction }] };
   }
 
+  const attemptErrors = [];
   let lastError = new Error('No Gemini model available');
   for (const model of candidates) {
     const remaining = deadline - Date.now();
@@ -421,7 +412,8 @@ export async function callGeminiGenerate({
       data = await resp.json().catch(() => ({}));
     } catch (err) {
       const msg = err?.name === 'AbortError' ? 'timeout' : (err?.message || String(err));
-      lastError = new Error(`${model}: ${msg}`);
+      attemptErrors.push(`${model}: ${msg}`);
+      lastError = new Error(attemptErrors.join(' | '));
       if (_lastWorkingFullFlashModel === model) _lastWorkingFullFlashModel = '';
       if (_lastWorkingModel === model) _lastWorkingModel = '';
       continue;
@@ -440,7 +432,8 @@ export async function callGeminiGenerate({
     }
 
     const msg = data?.error?.message || `Gemini HTTP ${resp.status}`;
-    lastError = new Error(`${model}: ${msg}`);
+    attemptErrors.push(`${model}: ${msg}`);
+    lastError = new Error(attemptErrors.join(' | '));
     if (isRetryableStatus(resp.status)) {
       if (_lastWorkingFullFlashModel === model) _lastWorkingFullFlashModel = '';
       if (_lastWorkingModel === model) _lastWorkingModel = '';
