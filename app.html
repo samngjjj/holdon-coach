@@ -15125,7 +15125,11 @@ function selectObVoiceLang(lang) {
   obState.voiceLang = (typeof HoldOnVoiceEngine !== 'undefined') ? HoldOnVoiceEngine.normalizeLang(lang) : lang;
   if (typeof HoldOnVoiceEngine !== 'undefined') {
     HoldOnVoiceEngine.outputLang = obState.voiceLang;
-    HoldOnVoiceEngine.sttLang = obState.voiceLang === 'en' ? 'en-US' : 'cmn-Hant-TW';
+    if (obState.voiceLang === 'en') {
+      HoldOnVoiceEngine.sttLang = 'en-US';
+    } else if (!HoldOnVoiceEngine.sttLang || HoldOnVoiceEngine.sttLang === 'en-US') {
+      HoldOnVoiceEngine.sttLang = 'auto';
+    }
   }
   updateObVoiceLabels();
 }
@@ -15441,7 +15445,7 @@ async function submitOnboardingProfile() {
     if (typeof HoldOnVoiceEngine !== 'undefined') {
       HoldOnVoiceEngine.outputLang = prefLang;
       HoldOnVoiceEngine.neuralGender = prefGender;
-      HoldOnVoiceEngine.sttLang = prefLang === 'en' ? 'en-US' : 'cmn-Hant-TW';
+      HoldOnVoiceEngine.sttLang = prefLang === 'en' ? 'en-US' : (HoldOnVoiceEngine.sttLang && HoldOnVoiceEngine.sttLang !== 'en-US' ? HoldOnVoiceEngine.sttLang : 'auto');
       HoldOnVoiceEngine.persistUserVoicePrefs(currentActiveUser.id);
       HoldOnVoiceEngine.updateLanguageUI();
     }
@@ -15502,7 +15506,7 @@ async function submitOnboardingProfile() {
   if (typeof HoldOnVoiceEngine !== 'undefined') {
     HoldOnVoiceEngine.outputLang = prefLang;
     HoldOnVoiceEngine.neuralGender = prefGender;
-    HoldOnVoiceEngine.sttLang = prefLang === 'en' ? 'en-US' : 'cmn-Hant-TW';
+    HoldOnVoiceEngine.sttLang = prefLang === 'en' ? 'en-US' : (HoldOnVoiceEngine.sttLang && HoldOnVoiceEngine.sttLang !== 'en-US' ? HoldOnVoiceEngine.sttLang : 'auto');
     HoldOnVoiceEngine.persistUserVoicePrefs(newUser.id);
   }
 
@@ -22713,7 +22717,7 @@ const HoldOnVoiceEngine = {
 
     this.persistUserVoicePrefs(activeUid);
     if (this.recognition) {
-      this.recognition.lang = this.sttLang;
+      this.recognition.lang = this.resolveWebSpeechLocale();
     }
     this.initVoices();
     this.updateLanguageUI();
@@ -23948,7 +23952,7 @@ const HoldOnVoiceEngine = {
       this.startAudioCapture({ holdToTalk: false });
       return;
     }
-    this.recognition.lang = this.sttLang || 'cmn-Hant-TW';
+    this.recognition.lang = this.resolveWebSpeechLocale();
     try {
       this.recognition.start();
     } catch (e) {
