@@ -689,6 +689,10 @@ async function handleStt(req, res) {
         ],
         temperature: 0.0,
         preferFullFlash: true,
+        disableThinking: true,
+        maxOutputTokens: 256,
+        timeoutMs: 8500,
+        maxTotalMs: 20000,
       })
     ).trim();
 

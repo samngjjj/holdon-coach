@@ -29,6 +29,7 @@ export const VALID_SEMANTIC_INTENTS = new Set([
 
 const STATIC_FALLBACK_MODELS = [
   'gemini-2.5-flash-lite',
+  'gemini-2.5-flash',
   'gemini-flash-lite-latest',
   'gemini-flash-latest',
   'gemini-3.8-flash',
@@ -74,7 +75,7 @@ export async function discoverFlashModels(apiKey) {
     return _discoveredModels;
   }
   const ctrl = new AbortController();
-  const tid = setTimeout(() => ctrl.abort(), 5000);
+  const tid = setTimeout(() => ctrl.abort(), 2500);
   try {
     const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}&pageSize=100`;
     const resp = await fetch(url, { signal: ctrl.signal });
@@ -358,7 +359,17 @@ function isRetryableStatus(status) {
   return status === 404 || status === 429 || status === 500 || status === 503;
 }
 
-export async function callGeminiGenerate({ contents, systemInstruction, temperature = 0.4, responseMimeType, preferFullFlash = false }) {
+export async function callGeminiGenerate({
+  contents,
+  systemInstruction,
+  temperature = 0.4,
+  responseMimeType,
+  preferFullFlash = false,
+  disableThinking = false,
+  maxOutputTokens = null,
+  timeoutMs = 12000,
+  maxTotalMs = 22000,
+}) {
   const apiKey = getGeminiKey();
   if (!apiKey) {
     const err = new Error('GEMINI_API_KEY is not configured');
@@ -366,6 +377,7 @@ export async function callGeminiGenerate({ contents, systemInstruction, temperat
     throw err;
   }
 
+  const deadline = Date.now() + maxTotalMs;
   const candidates = await getCandidateModels(apiKey, { preferFullFlash });
   const basePayload = {
     contents,
@@ -380,14 +392,43 @@ export async function callGeminiGenerate({ contents, systemInstruction, temperat
 
   let lastError = new Error('No Gemini model available');
   for (const model of candidates) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const resp = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(basePayload),
-    });
+    const remaining = deadline - Date.now();
+    if (remaining < 1500) break;
 
-    const data = await resp.json().catch(() => ({}));
+    const payload = {
+      ...basePayload,
+      generationConfig: { ...basePayload.generationConfig },
+    };
+    if (maxOutputTokens) {
+      payload.generationConfig.maxOutputTokens = maxOutputTokens;
+    }
+    if (disableThinking && /2\.5/i.test(model)) {
+      payload.generationConfig.thinkingConfig = { thinkingBudget: 0 };
+    }
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const ctrl = new AbortController();
+    const tid = setTimeout(() => ctrl.abort(), Math.min(timeoutMs, remaining));
+    let resp;
+    let data = {};
+    try {
+      resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal,
+      });
+      data = await resp.json().catch(() => ({}));
+    } catch (err) {
+      const msg = err?.name === 'AbortError' ? 'timeout' : (err?.message || String(err));
+      lastError = new Error(`${model}: ${msg}`);
+      if (_lastWorkingFullFlashModel === model) _lastWorkingFullFlashModel = '';
+      if (_lastWorkingModel === model) _lastWorkingModel = '';
+      continue;
+    } finally {
+      clearTimeout(tid);
+    }
+
     if (resp.ok) {
       if (preferFullFlash && !isFlashLiteModel(model)) {
         _lastWorkingFullFlashModel = model;
