@@ -539,6 +539,99 @@ async function handleCoachChat(req, res) {
   });
 }
 
+const STT_HALLUCINATION_RE = /^(?:謝謝觀看|感謝觀看|感謝收看|謝謝收看|請訂閱|記得訂閱|按讚訂閱|字幕|由.*提供|amara\.org|thank you for watching\.?|thanks for watching\.?|please subscribe\.?|subscribe\.?|\[(?:silence|music|noise|applause|無聲|音樂|噪音|空白)\]|\((?:無聲|空白|沉默|noise|silence)\)|[.。,，!！?？\s\-—_'"`~]+)$/i;
+
+const STT_SIMPLIFIED_MAP = {
+  '这': '這', '个': '個', '吗': '嗎', '减': '減', '饭': '飯', '卧': '臥', '举': '舉', '钟': '鐘',
+  '头': '頭', '轻': '輕', '动': '動', '换': '換', '组': '組', '练': '練', '块': '塊', '鸡': '雞',
+  '热': '熱', '边': '邊', '几': '幾', '时': '時', '点': '點', '样': '樣', '说': '說', '听': '聽',
+  '讲': '講', '给': '給', '帮': '幫', '问': '問', '对': '對', '错': '錯', '过': '過', '来': '來',
+  '现': '現', '还': '還', '没': '沒', '为': '為', '觉': '覺', '两': '兩', '万': '萬', '体': '體',
+  '标': '標', '准': '準', '备': '備', '划': '劃', '杠': '槓', '铃': '鈴', '压': '壓', '机': '機',
+  '飞': '飛', '鸟': '鳥', '面': '麵', '麦': '麥', '劳': '勞', '烧': '燒', '猪': '豬', '鱼': '魚',
+  '虾': '蝦', '饿': '餓', '酸': '痠', '饱': '飽', '够': '夠', '净': '淨', '系': '係', '关': '關', '节': '節',
+  '哑': '啞', '肩': '肩', '腕': '腕', '腰': '腰', '背': '背', '胸': '胸', '腿': '腿', '训': '訓', '觉': '覺',
+};
+
+function refineGymTranscript(rawText, sttLang = 'auto') {
+  let t = String(rawText || '').trim();
+  if (!t) return '';
+  t = t.replace(/^["'「『]+|["'」』]+$/g, '').trim();
+  if (!t || STT_HALLUCINATION_RE.test(t)) return '';
+
+  if (!String(sttLang || '').toLowerCase().startsWith('en')) {
+    t = t.replace(/./g, (ch) => STT_SIMPLIFIED_MAP[ch] || ch);
+  }
+
+  const rules = [
+    [/減\s*[飯番翻]/g, '減返'],
+    [/加\s*[飯番翻]/g, '加返'],
+    [/(重|輕|大|細|少|多|好)\s*[番翻]/g, '$1返'],
+    [/(?:生蹲|心蹲|新蹲|申蹲|深敦|申敦|神蹲|真蹲)/g, '深蹲'],
+    [/(?:我推|餓推|俄推|火推|活推|或推|窩推|[握餓]\s*推)/g, '臥推'],
+    [/(?:應舉|映舉|硬具|硬居|硬拒)/g, '硬舉'],
+    [/(?:堅推|間推|肩追)/g, '肩推'],
+    [/(?:華船|滑船|畫船)/g, '划船'],
+    [/[化畫]\s*輪/g, '滑輪'],
+    [/(?:氣械|器戒|機戒)/g, '器械'],
+    [/(?:腿推雞|退推機|腿推幾|退推雞)/g, '腿推機'],
+    [/(?:非鳥|飛了|飛尿)/g, '飛鳥'],
+    [/(?:三頭雞|山頭肌|衫頭肌)/g, '三頭肌'],
+    [/(?:二頭雞|已頭肌|耳頭肌)/g, '二頭肌'],
+    [/(?:亞鈴|呀鈴|雅鈴|鴨鈴)/g, '啞鈴'],
+    [/(?:降鈴|剛鈴|港鈴)/g, '槓鈴'],
+    [/(?:手碗|手晚|手宛)/g, '手腕'],
+    [/(?:足間|組肩|阻間)/g, '組間'],
+    [/(?:唔夠訓|五夠訓|吾夠訓|沒夠訓)/g, '唔夠瞓'],
+    [/(尋晚|琴晚|昨晚|噚晚|今晚)\s*訓/g, '$1瞓'],
+    [/(?:訓覺|訓教|順覺|瞓教)/g, '瞓覺'],
+    [/好鬼累/g, '好攰'],
+    [/熱生/g, '熱身'],
+    [/(做|完|食|飲|加|減|瞓|換|跳|推|蹲|練|搞|收)\s*左(?![手邊腳側])/g, '$1咗'],
+    [/[五吾吳](?=[好使該知夠想得係會要])/g, '唔'],
+    [/(?:系唔系|系唔係|係唔系)/g, '係唔係'],
+    [/系咪/g, '係咪'],
+    [/(?:點計|典解)/g, '點解'],
+    [/(?:典算|電算)/g, '點算'],
+    [/(?:與清|魚清|乳輕)/g, '乳清'],
+    [/(?:蛋百|但白)/g, '蛋白'],
+    [/(?:卡路裡|卡路理|卡努里|卡洛里)/g, '卡路里'],
+    [/((?:加|減|重|輕|推|蹲|舉|調到|改成)[^，。,.]{0,6}\d+|[一二兩三四五六七八九十半\d]+)\s*(?:公升|公里)/g, '$1公斤'],
+    [/(呢|這|那|一|兩|三|四|五|幾|\d+)\s*租/g, '$1組'],
+  ];
+
+  for (const [pat, rep] of rules) {
+    t = t.replace(pat, rep);
+  }
+  t = t.replace(/\s+/g, ' ').trim();
+  if (!t || STT_HALLUCINATION_RE.test(t)) return '';
+  return t;
+}
+
+function buildSttPrompt(sttLang, activeExercise) {
+  const norm = String(sttLang || 'auto').trim();
+  let langHint = 'Language: Auto-detect between Hong Kong Cantonese (香港廣東話口語), Taiwan Mandarin (台灣繁體中文), and English. Users frequently code-switch English exercise names or kg units inside Cantonese/Mandarin sentences.';
+  if (norm === 'zh-HK' || norm.toLowerCase().includes('yue')) {
+    langHint = 'Language: Hong Kong Cantonese spoken colloquially (香港廣東話口語用字如：唔、係、冇、咗、啲、攰、瞓、返、好幼), written strictly in Traditional Chinese (with natural mixed English terms if spoken).';
+  } else if (norm === 'cmn-Hant-TW' || norm === 'zh-TW') {
+    langHint = 'Language: Taiwan Mandarin spoken naturally, written strictly in Traditional Chinese (繁體中文，絕不使用簡體字) with natural mixed English fitness terms if spoken.';
+  } else if (norm.toLowerCase().startsWith('en')) {
+    langHint = 'Language: Spoken English fitness and nutrition commands.';
+  }
+
+  return [
+    'Transcribe ONLY the exact words clearly spoken in the audio. Strictly use Traditional Chinese (繁體中文) for all Chinese characters — NEVER output Simplified Chinese.',
+    langHint,
+    activeExercise ? `Current workout exercise context: ${activeExercise}.` : '',
+    'Fitness & nutrition domain vocabulary (prefer accurate fitness terms over generic homophones): 臥推, 深蹲, 硬舉, 肩推, 划船, 滑輪下拉, 飛鳥, 啞鈴, 槓鈴, 器械, 公斤 (kg), 組, 下, 休息, 蛋白質, 卡路里, 乳清, 雞胸肉, 手腕, 護腕, 拉力帶, 好攰, 唔夠瞓.',
+    'Keep exact weights, sets, and reps (e.g., 62.5 公斤, 8 下, 3 組).',
+    'Output ONLY the verbatim transcript text with no quotes, timestamps, explanations, or commentary.',
+    'CRITICAL ANTI-HALLUCINATION RULE: If the audio is silent, faint background noise, breathing, microphone tap, music, or unintelligible, return an empty string "" — NEVER invent filler text such as 謝謝觀看, 請訂閱, Thank you, or random words.',
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
 async function handleStt(req, res) {
   if (!getGeminiKey()) {
     return res.status(503).json({
@@ -551,7 +644,7 @@ async function handleStt(req, res) {
   const ctype = String(req.headers['content-type'] || '').toLowerCase();
   let audioBase64 = '';
   let mimeType = 'audio/wav';
-  let sttLang = urlObj.searchParams.get('sttLang') || 'zh-HK';
+  let sttLang = urlObj.searchParams.get('sttLang') || 'auto';
   let activeExercise = urlObj.searchParams.get('activeExercise') || '';
 
   if (ctype.includes('audio/') || ctype.includes('application/octet-stream')) {
@@ -581,16 +674,9 @@ async function handleStt(req, res) {
   }
 
   try {
-    const prompt = [
-      'Transcribe the spoken fitness voice command verbatim in Traditional Chinese (Hong Kong Cantonese or Taiwan Mandarin) and/or English.',
-      `Preferred speech hint: ${sttLang}.`,
-      activeExercise ? `Active exercise context: ${activeExercise}.` : '',
-      'Preserve exact kg numbers, sets, and reps (e.g. 62.5 kg, 8 下). Output ONLY the transcribed text with zero commentary or quotes. If silent/inaudible, return an empty string.',
-    ]
-      .filter(Boolean)
-      .join(' ');
+    const prompt = buildSttPrompt(sttLang, activeExercise);
 
-    const text = (
+    const rawText = (
       await callGeminiGenerate({
         contents: [
           {
@@ -602,13 +688,16 @@ async function handleStt(req, res) {
           },
         ],
         temperature: 0.0,
+        preferFullFlash: true,
       })
     ).trim();
+
+    const text = refineGymTranscript(rawText, sttLang);
 
     return res.status(200).json({
       success: true,
       text,
-      rawText: text,
+      rawText,
       empty: !text,
     });
   } catch (err) {
@@ -619,10 +708,8 @@ async function handleStt(req, res) {
 function handleSttRefine(req, res) {
   return readJsonBody(req).then((data) => {
     const rawTxt = String(data.text || '').trim();
-    const cleaned = rawTxt
-      .replace(/\s+/g, ' ')
-      .replace(/(\d+(?:\.\d+)?)\s*(公斤|kg)/gi, '$1 kg')
-      .trim();
+    const sttLang = String(data.sttLang || 'auto');
+    const cleaned = refineGymTranscript(rawTxt, sttLang);
     return res.status(200).json({
       success: true,
       text: cleaned,

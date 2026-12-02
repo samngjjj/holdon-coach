@@ -52,6 +52,7 @@ const EXCLUDE_MODEL_TOKENS = [
 ];
 
 let _lastWorkingModel = '';
+let _lastWorkingFullFlashModel = '';
 let _discoveredModels = [];
 let _discoveredAt = 0;
 
@@ -107,15 +108,44 @@ export async function discoverFlashModels(apiKey) {
   }
 }
 
-async function getCandidateModels(apiKey) {
+function isFlashLiteModel(id) {
+  return String(id || '').toLowerCase().includes('flash-lite');
+}
+
+function scoreFullFlashFirst(id) {
+  const s = String(id || '').toLowerCase();
+  if (s === 'gemini-2.5-flash') return 0;
+  if (s === 'gemini-flash-latest') return 1;
+  if (s.includes('flash') && !isFlashLiteModel(s) && !s.includes('preview') && !s.includes('exp')) return 2;
+  if (s.includes('flash') && !isFlashLiteModel(s)) return 3;
+  if (isFlashLiteModel(s) && !s.includes('preview') && !s.includes('exp')) return 4;
+  return 5;
+}
+
+async function getCandidateModels(apiKey, { preferFullFlash = false } = {}) {
   const discovered = await discoverFlashModels(apiKey);
   const envExplicit = (process.env.GEMINI_MODEL || '').trim();
-  const ordered = [
-    _lastWorkingModel,
-    envExplicit,
-    ...discovered,
-    ...STATIC_FALLBACK_MODELS,
-  ].filter(Boolean);
+
+  let ordered;
+  if (preferFullFlash) {
+    const pool = [...discovered, ...STATIC_FALLBACK_MODELS].filter(Boolean);
+    const fullPool = pool.filter((m) => !isFlashLiteModel(m));
+    fullPool.sort((a, b) => scoreFullFlashFirst(a) - scoreFullFlashFirst(b) || b.localeCompare(a));
+    const litePool = pool.filter((m) => isFlashLiteModel(m));
+    ordered = [
+      _lastWorkingFullFlashModel,
+      ...fullPool,
+      envExplicit,
+      ...litePool,
+    ].filter(Boolean);
+  } else {
+    ordered = [
+      _lastWorkingModel,
+      envExplicit,
+      ...discovered,
+      ...STATIC_FALLBACK_MODELS,
+    ].filter(Boolean);
+  }
 
   const unique = [];
   for (const m of ordered) {
@@ -328,7 +358,7 @@ function isRetryableStatus(status) {
   return status === 404 || status === 429 || status === 500 || status === 503;
 }
 
-export async function callGeminiGenerate({ contents, systemInstruction, temperature = 0.4, responseMimeType }) {
+export async function callGeminiGenerate({ contents, systemInstruction, temperature = 0.4, responseMimeType, preferFullFlash = false }) {
   const apiKey = getGeminiKey();
   if (!apiKey) {
     const err = new Error('GEMINI_API_KEY is not configured');
@@ -336,7 +366,7 @@ export async function callGeminiGenerate({ contents, systemInstruction, temperat
     throw err;
   }
 
-  const candidates = await getCandidateModels(apiKey);
+  const candidates = await getCandidateModels(apiKey, { preferFullFlash });
   const basePayload = {
     contents,
     generationConfig: {
@@ -359,7 +389,11 @@ export async function callGeminiGenerate({ contents, systemInstruction, temperat
 
     const data = await resp.json().catch(() => ({}));
     if (resp.ok) {
-      _lastWorkingModel = model;
+      if (preferFullFlash && !isFlashLiteModel(model)) {
+        _lastWorkingFullFlashModel = model;
+      } else {
+        _lastWorkingModel = model;
+      }
       const parts = data?.candidates?.[0]?.content?.parts || [];
       return parts.map((p) => p.text || '').join('').trim();
     }
@@ -367,6 +401,7 @@ export async function callGeminiGenerate({ contents, systemInstruction, temperat
     const msg = data?.error?.message || `Gemini HTTP ${resp.status}`;
     lastError = new Error(`${model}: ${msg}`);
     if (isRetryableStatus(resp.status)) {
+      if (_lastWorkingFullFlashModel === model) _lastWorkingFullFlashModel = '';
       if (_lastWorkingModel === model) _lastWorkingModel = '';
       continue;
     }

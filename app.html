@@ -10314,12 +10314,18 @@
 
             <!-- STT Input Picker -->
             <label class="form-label" style="margin-bottom:6px; margin-top:12px;">語音輸入語言</label>
-            <div class="settings-segmented-group">
+            <div class="settings-segmented-group" style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px;">
+              <button type="button" class="settings-segment-btn" id="stt-lang-btn-auto" onclick="HoldOnVoiceEngine.setSttLanguage('auto')">
+                <span>自動（粵／國／英）</span>
+              </button>
+              <button type="button" class="settings-segment-btn" id="stt-lang-btn-yue" onclick="HoldOnVoiceEngine.setSttLanguage('zh-HK')">
+                <span>廣東話</span>
+              </button>
               <button type="button" class="settings-segment-btn" id="stt-lang-btn-zh" onclick="HoldOnVoiceEngine.setSttLanguage('cmn-Hant-TW')">
-                <span>廣東話／普通話＋英文</span>
+                <span>國語</span>
               </button>
               <button type="button" class="settings-segment-btn" id="stt-lang-btn-en" onclick="HoldOnVoiceEngine.setSttLanguage('en-US')">
-                <span>純英文 (English)</span>
+                <span>English</span>
               </button>
             </div>
 
@@ -22586,8 +22592,25 @@ const HoldOnVoiceEngine = {
   selectedVoice: null,
   outputLang: 'zh',       // 'zh' | 'en'
   neuralGender: 'female', // 'female' | 'male'
-  sttLang: 'cmn-Hant-TW', // 'cmn-Hant-TW' | 'en-US'
+  sttLang: 'auto',        // 'auto' | 'zh-HK' | 'cmn-Hant-TW' | 'en-US'
   sttMode: localStorage.getItem('holdon_stt_mode') || 'auto', // 'auto' | 'whisper' | 'webspeech'
+
+  normalizeSttLang(lang) {
+    const val = String(lang || '').trim();
+    if (val === 'zh-HK' || val === 'yue' || val === 'yue-Hant-HK') return 'zh-HK';
+    if (val === 'cmn-Hant-TW' || val === 'zh-TW') return 'cmn-Hant-TW';
+    if (val === 'en-US' || val === 'en') return 'en-US';
+    return 'auto';
+  },
+
+  resolveWebSpeechLocale() {
+    if (this.sttLang === 'zh-HK' || this.sttLang === 'cmn-Hant-TW' || this.sttLang === 'en-US') {
+      return this.sttLang;
+    }
+    if (this.outputLang === 'en') return 'en-US';
+    const navLang = (typeof navigator !== 'undefined' && navigator.language) ? navigator.language : '';
+    return /^zh[-_](hk|mo)|yue/i.test(navLang) ? 'zh-HK' : 'cmn-Hant-TW';
+  },
   voiceMuted: false,
   voiceVolume: 1.0,
   speechRate: '1.0',      // '0.8' | '1.0' | '1.2'
@@ -22667,11 +22690,10 @@ const HoldOnVoiceEngine = {
       if (raw) prefs = JSON.parse(raw);
     } catch (e) {}
 
-    const isHkLocale = /^zh[-_](hk|mo)|yue/i.test(navigator.language || '');
     if (prefs && typeof prefs === 'object') {
       this.outputLang = this.normalizeLang(prefs.outputLang || 'zh');
       this.neuralGender = prefs.neuralGender === 'male' ? 'male' : 'female';
-      this.sttLang = prefs.sttLang && prefs.sttLang !== 'zh-HK' ? prefs.sttLang : (this.outputLang === 'en' ? 'en-US' : 'cmn-Hant-TW');
+      this.sttLang = prefs.sttLang ? this.normalizeSttLang(prefs.sttLang) : (this.outputLang === 'en' ? 'en-US' : 'auto');
       this.sttMode = prefs.sttMode || localStorage.getItem('holdon_stt_mode') || 'auto';
       this.voiceMuted = Boolean(prefs.voiceMuted);
       this.voiceVolume = prefs.voiceVolume !== undefined ? Math.max(0, Math.min(1, parseFloat(prefs.voiceVolume))) : 1.0;
@@ -22681,7 +22703,7 @@ const HoldOnVoiceEngine = {
       this.outputLang = this.normalizeLang(localStorage.getItem('holdon_output_lang') || 'zh');
       this.neuralGender = (localStorage.getItem('holdon_voice_gender') === 'male') ? 'male' : 'female';
       const savedStt = localStorage.getItem('holdon_stt_lang');
-      this.sttLang = (savedStt && savedStt !== 'zh-HK') ? savedStt : (this.outputLang === 'en' ? 'en-US' : 'cmn-Hant-TW');
+      this.sttLang = savedStt ? this.normalizeSttLang(savedStt) : (this.outputLang === 'en' ? 'en-US' : 'auto');
       this.sttMode = localStorage.getItem('holdon_stt_mode') || 'auto';
       this.voiceMuted = localStorage.getItem('holdon_voice_muted') === 'true';
       this.voiceVolume = parseFloat(localStorage.getItem('holdon_voice_volume') || '1.0');
@@ -22770,9 +22792,13 @@ const HoldOnVoiceEngine = {
 
   setOutputLanguage(lang) {
     this.outputLang = this.normalizeLang(lang);
-    this.sttLang = this.outputLang === 'en' ? 'en-US' : 'cmn-Hant-TW';
+    if (this.outputLang === 'en') {
+      this.sttLang = 'en-US';
+    } else if (this.sttLang === 'en-US') {
+      this.sttLang = 'auto';
+    }
     if (this.recognition) {
-      this.recognition.lang = this.sttLang;
+      this.recognition.lang = this.resolveWebSpeechLocale();
     }
     this.persistUserVoicePrefs();
     this.initVoices();
@@ -22794,9 +22820,9 @@ const HoldOnVoiceEngine = {
   },
 
   setSttLanguage(sttLocale) {
-    this.sttLang = sttLocale || 'cmn-Hant-TW';
+    this.sttLang = this.normalizeSttLang(sttLocale || 'auto');
     if (this.recognition) {
-      this.recognition.lang = this.sttLang;
+      this.recognition.lang = this.resolveWebSpeechLocale();
     }
     this.persistUserVoicePrefs();
     this.updateLanguageUI();
@@ -22852,10 +22878,15 @@ const HoldOnVoiceEngine = {
     if (enBtn) enBtn.classList.toggle('active', lang === 'en');
 
     // Sync STT chips
+    const sttAuto = document.getElementById('stt-lang-btn-auto');
+    const sttYue = document.getElementById('stt-lang-btn-yue');
     const sttZh = document.getElementById('stt-lang-btn-zh');
     const sttEn = document.getElementById('stt-lang-btn-en');
-    if (sttZh) sttZh.classList.toggle('active', this.sttLang !== 'en-US');
-    if (sttEn) sttEn.classList.toggle('active', this.sttLang === 'en-US');
+    const normStt = this.normalizeSttLang(this.sttLang);
+    if (sttAuto) sttAuto.classList.toggle('active', normStt === 'auto');
+    if (sttYue) sttYue.classList.toggle('active', normStt === 'zh-HK');
+    if (sttZh) sttZh.classList.toggle('active', normStt === 'cmn-Hant-TW');
+    if (sttEn) sttEn.classList.toggle('active', normStt === 'en-US');
 
     const modeAuto = document.getElementById('stt-mode-btn-auto');
     const modeWhisper = document.getElementById('stt-mode-btn-whisper');
@@ -23000,7 +23031,14 @@ const HoldOnVoiceEngine = {
       [/(?:蛋百|但白)/g, '蛋白'],
       [/(?:卡路裡|卡路理|卡努里|卡洛里)/g, '卡路里'],
       [/((?:加|減|重|輕|推|蹲|舉|調到|改成)[^，。,.]{0,6}\d+|[一二兩三四五六七八九十半\d]+)\s*(?:公升|公里)/g, '$1公斤'],
-      [/呢租/g, '呢組']
+      [/呢租/g, '呢組'],
+      [/[握餓]\s*推/g, '臥推'],
+      [/[化畫]\s*輪/g, '滑輪'],
+      [/(?:氣械|器戒|機戒)/g, '器械'],
+      [/(?:手碗|手晚|手宛)/g, '手腕'],
+      [/(?:足間|組肩|阻間)/g, '組間'],
+      [/好鬼累/g, '好攰'],
+      [/熱生/g, '熱身']
     ];
     rules.forEach(([pat, rep]) => { t = t.replace(pat, rep); });
     return t.replace(/\s+/g, ' ').trim();
@@ -23028,12 +23066,15 @@ const HoldOnVoiceEngine = {
           ? (HoldOnMcpTools.get_workout_state().exerciseName || '') : '';
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), 1400);
+        const headers = (typeof HoldOnMemoryEngine !== 'undefined' && typeof HoldOnMemoryEngine.getUserHeaders === 'function')
+          ? HoldOnMemoryEngine.getUserHeaders()
+          : { 'Content-Type': 'application/json' };
         const r = await fetch(`${apiBase}/api/stt/refine`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers,
           body: JSON.stringify({
             text: cleaned,
-            sttLang: this.sttLang || 'cmn-Hant-TW',
+            sttLang: this.sttLang || 'auto',
             activeExercise: activeEx,
             useLlm: false
           }),
@@ -23062,7 +23103,7 @@ const HoldOnVoiceEngine = {
     const rec = new SpeechRec();
     rec.continuous = true;
     rec.interimResults = true;
-    rec.lang = this.sttLang || 'cmn-Hant-TW';
+    rec.lang = this.resolveWebSpeechLocale();
 
     rec.onstart = () => {
       this.isListening = true;
@@ -23465,26 +23506,139 @@ const HoldOnVoiceEngine = {
     this.speak(previewText);
   },
 
-  encodeWavBase64(chunks, inputSampleRate) {
+  prepareCleanWavPayload(chunks, inputSampleRate, options = {}) {
+    const allowSilent = Boolean(options && options.allowSilent);
     let totalLen = 0;
     for (let i = 0; i < chunks.length; i++) totalLen += chunks[i].length;
+    const sr = (inputSampleRate && inputSampleRate > 0) ? inputSampleRate : 16000;
+    if (totalLen === 0) {
+      return { base64: '', empty: !allowSilent, durationSec: 0, peak: 0, rms: 0 };
+    }
+
     const merged = new Float32Array(totalLen);
     let off = 0;
     for (let i = 0; i < chunks.length; i++) {
       merged.set(chunks[i], off);
       off += chunks[i].length;
     }
-    const targetRate = 16000;
-    let resampled = merged;
-    if (inputSampleRate !== targetRate && inputSampleRate > 0) {
-      const ratio = inputSampleRate / targetRate;
-      const newLen = Math.max(1, Math.round(merged.length / ratio));
-      resampled = new Float32Array(newLen);
-      for (let i = 0; i < newLen; i++) {
-        const srcIdx = Math.min(merged.length - 1, Math.round(i * ratio));
-        resampled[i] = merged[srcIdx];
+
+    // 1. Remove DC offset so silent floor & normalization are unbiased
+    let mean = 0;
+    for (let i = 0; i < totalLen; i++) mean += merged[i];
+    mean /= totalLen;
+    if (Math.abs(mean) > 1e-5) {
+      for (let i = 0; i < totalLen; i++) merged[i] -= mean;
+    }
+
+    // 2. Measure peak + RMS energy and reject pure silence/ambient hiss
+    let peak = 0;
+    let sumSq = 0;
+    for (let i = 0; i < totalLen; i++) {
+      const v = merged[i];
+      const av = Math.abs(v);
+      if (av > peak) peak = av;
+      sumSq += v * v;
+    }
+    const rms = Math.sqrt(sumSq / totalLen);
+    if (!allowSilent && peak < 0.008 && rms < 0.0025) {
+      return { base64: '', empty: true, durationSec: totalLen / sr, peak, rms };
+    }
+
+    // 3. Trim leading & trailing silence while preserving +-180ms speech padding
+    let startIdx = 0;
+    let endIdx = totalLen;
+    if (!allowSilent) {
+      const frameLen = Math.max(1, Math.round(sr * 0.02));
+      const frameCount = Math.ceil(totalLen / frameLen);
+      const rmsThresh = Math.max(0.004, peak * 0.045);
+      const peakThresh = Math.max(0.012, peak * 0.10);
+      let firstActive = -1;
+      let lastActive = -1;
+      for (let f = 0; f < frameCount; f++) {
+        const fs = f * frameLen;
+        const fe = Math.min(totalLen, fs + frameLen);
+        let fSumSq = 0;
+        let fPeak = 0;
+        for (let i = fs; i < fe; i++) {
+          const v = merged[i];
+          const av = Math.abs(v);
+          if (av > fPeak) fPeak = av;
+          fSumSq += v * v;
+        }
+        const fRms = Math.sqrt(fSumSq / Math.max(1, fe - fs));
+        if (fRms > rmsThresh || fPeak > peakThresh) {
+          if (firstActive === -1) firstActive = f;
+          lastActive = f;
+        }
+      }
+      if (firstActive !== -1) {
+        const padSamples = Math.round(sr * 0.18);
+        const candStart = Math.max(0, firstActive * frameLen - padSamples);
+        const candEnd = Math.min(totalLen, (lastActive + 1) * frameLen + padSamples);
+        if ((candEnd - candStart) >= Math.round(sr * 0.15)) {
+          startIdx = candStart;
+          endIdx = candEnd;
+        }
       }
     }
+    const trimmed = merged.subarray(startIdx, endIdx);
+
+    // 4. Anti-aliased resampling to 16kHz (boxcar averaging on downsample, linear on upsample)
+    const targetRate = 16000;
+    let resampled;
+    if (Math.abs(sr - targetRate) < 1) {
+      resampled = new Float32Array(trimmed);
+    } else if (sr > targetRate) {
+      const ratio = sr / targetRate;
+      const newLen = Math.max(1, Math.round(trimmed.length / ratio));
+      resampled = new Float32Array(newLen);
+      const halfW = ratio * 0.5;
+      for (let i = 0; i < newLen; i++) {
+        const center = i * ratio;
+        const startF = Math.max(0, center - halfW);
+        const endF = Math.min(trimmed.length - 1, center + halfW);
+        const s0 = Math.floor(startF);
+        const e0 = Math.ceil(endF);
+        let acc = 0;
+        let wSum = 0;
+        for (let k = s0; k <= e0; k++) {
+          const overlap = Math.min(endF, k + 0.5) - Math.max(startF, k - 0.5);
+          if (overlap > 0) {
+            acc += trimmed[k] * overlap;
+            wSum += overlap;
+          }
+        }
+        resampled[i] = wSum > 0 ? (acc / wSum) : trimmed[Math.min(trimmed.length - 1, Math.round(center))];
+      }
+    } else {
+      const ratio = sr / targetRate;
+      const newLen = Math.max(1, Math.round(trimmed.length / ratio));
+      resampled = new Float32Array(newLen);
+      for (let i = 0; i < newLen; i++) {
+        const pos = i * ratio;
+        const idx0 = Math.floor(pos);
+        const idx1 = Math.min(trimmed.length - 1, idx0 + 1);
+        const frac = pos - idx0;
+        resampled[i] = trimmed[idx0] * (1 - frac) + trimmed[idx1] * frac;
+      }
+    }
+
+    // 5. Gentle peak normalization to 0.72 with tanh soft clipping
+    let resPeak = 0;
+    for (let i = 0; i < resampled.length; i++) {
+      const av = Math.abs(resampled[i]);
+      if (av > resPeak) resPeak = av;
+    }
+    if (resPeak > 0.005) {
+      const gain = Math.min(5.0, 0.72 / resPeak);
+      if (gain > 1.02 || resPeak > 0.90) {
+        for (let i = 0; i < resampled.length; i++) {
+          const y = resampled[i] * gain;
+          resampled[i] = Math.abs(y) > 0.9 ? Math.tanh(y) : y;
+        }
+      }
+    }
+
     const buffer = new ArrayBuffer(44 + resampled.length * 2);
     const view = new DataView(buffer);
     const writeStr = (pos, s) => { for (let i = 0; i < s.length; i++) view.setUint8(pos + i, s.charCodeAt(i)); };
@@ -23512,7 +23666,17 @@ const HoldOnVoiceEngine = {
     for (let i = 0; i < bytes.length; i += 0x8000) {
       bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
     }
-    return btoa(bin);
+    return {
+      base64: btoa(bin),
+      empty: false,
+      durationSec: resampled.length / targetRate,
+      peak,
+      rms
+    };
+  },
+
+  encodeWavBase64(chunks, inputSampleRate) {
+    return this.prepareCleanWavPayload(chunks, inputSampleRate, { allowSilent: true }).base64;
   },
 
   async startAudioCapture(options = {}) {
@@ -23532,9 +23696,11 @@ const HoldOnVoiceEngine = {
       return;
     }
     this._holdAwaitingMic = true;
+    HoldOnAiCoach.updateVoiceUI('listening');
+    HoldOnAiCoach.updateInterimTranscript(holdToTalk ? '正在啟動麥克風...' : '正在準備 AI 語音收音...');
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 }
       });
       this._holdAwaitingMic = false;
       if (this._holdPendingCancel) {
@@ -23554,7 +23720,7 @@ const HoldOnVoiceEngine = {
       analyser.smoothingTimeConstant = 0.65;
       source.connect(analyser);
 
-      const processor = ctx.createScriptProcessor(4096, 1, 1);
+      const processor = ctx.createScriptProcessor(2048, 1, 1);
       const silentGain = ctx.createGain();
       silentGain.gain.value = 0;
 
@@ -23574,7 +23740,7 @@ const HoldOnVoiceEngine = {
 
       HoldOnAiCoach.updateVoiceUI('listening');
       if (holdToTalk) {
-        HoldOnAiCoach.updateInterimTranscript('按住說話中...');
+        HoldOnAiCoach.updateInterimTranscript('🎙️ 正在收音，請說話...');
       } else {
         HoldOnAiCoach.updateInterimTranscript('AI 語音聽寫準備好，請講話（停頓或按「完成送出」）');
       }
@@ -23660,16 +23826,26 @@ const HoldOnVoiceEngine = {
 
     HoldOnAiCoach.updateVoiceUI('transcribing');
     try {
-      const b64Wav = this.encodeWavBase64(chunks, sr);
+      const wavPayload = this.prepareCleanWavPayload(chunks, sr);
+      if (wavPayload.empty || !wavPayload.base64) {
+        HoldOnAiCoach.updateVoiceUI('idle');
+        if (typeof showSafetyBanner === 'function') {
+          showSafetyBanner('未聽到清晰語音，請貼近咪高峰再講一次', 'info');
+        }
+        return;
+      }
       const apiBase = (typeof HoldOnMemoryEngine !== 'undefined') ? HoldOnMemoryEngine.getApiBase() : ((window.location && /^https?:$/i.test(window.location.protocol)) ? '' : 'http://localhost:3000');
       const activeEx = (typeof HoldOnMcpTools !== 'undefined' && HoldOnMcpTools.get_workout_state().inWorkout)
         ? (HoldOnMcpTools.get_workout_state().exerciseName || '') : '';
+      const headers = (typeof HoldOnMemoryEngine !== 'undefined' && typeof HoldOnMemoryEngine.getUserHeaders === 'function')
+        ? HoldOnMemoryEngine.getUserHeaders()
+        : { 'Content-Type': 'application/json' };
       const res = await fetch(`${apiBase}/api/stt`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
-          audioBase64: b64Wav,
-          sttLang: this.sttLang || 'cmn-Hant-TW',
+          audioBase64: wavPayload.base64,
+          sttLang: this.sttLang || 'auto',
           outputLang: this.normalizeLang(this.outputLang),
           activeExercise: activeEx
         })
@@ -23692,16 +23868,25 @@ const HoldOnVoiceEngine = {
   },
 
   startHoldToTalk() {
+    if (this._holdStopTimer) {
+      clearTimeout(this._holdStopTimer);
+      this._holdStopTimer = null;
+    }
     this._recognitionManualStop = false;
     if (this.isSpeaking) this.stopSpeaking();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     this.isSpeaking = false;
     HoldOnAiCoach.updateVoiceUI('listening');
+    HoldOnAiCoach.updateInterimTranscript('正在啟動麥克風...');
     this.startAudioCapture({ holdToTalk: true });
   },
 
   stopHoldToTalk(submit = true) {
     this._recognitionManualStop = true;
+    if (this._holdStopTimer) {
+      clearTimeout(this._holdStopTimer);
+      this._holdStopTimer = null;
+    }
     if (this._holdAwaitingMic && !this._isCapturingAudio) {
       this._holdPendingCancel = true;
       this._holdToTalkActive = false;
@@ -23709,7 +23894,16 @@ const HoldOnVoiceEngine = {
       return;
     }
     if (this._isCapturingAudio) {
-      this.stopAudioCapture(submit);
+      if (submit) {
+        // Keep a 180ms tail buffer so the final syllable isn't clipped on finger release
+        HoldOnAiCoach.updateInterimTranscript('收尾辨識中...');
+        this._holdStopTimer = setTimeout(() => {
+          this._holdStopTimer = null;
+          this.stopAudioCapture(true);
+        }, 180);
+      } else {
+        this.stopAudioCapture(false);
+      }
       return;
     }
     this._holdToTalkActive = false;
